@@ -29,7 +29,7 @@ git push
 2. 원하는 상위 폴더에서 비공개 저장소를 복제한다.
 
 ```powershell
-git clone <GitHub에서 복사한 비공개 저장소 URL>
+git clone https://github.com/baby407/LogicCube_Handoff.git
 cd LogicCube_Handoff
 ```
 
