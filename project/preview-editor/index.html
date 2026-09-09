@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogicCube 미리보기</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='12' y='12' width='76' height='76' rx='14' fill='%2335e1d2'/%3E%3Cpath d='M30 32h40v36H30z' fill='%230c141b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">LOGICCUBE / UI LAB</p>
+      <h1>펌웨어 화면 미리보기</h1>
+    </div>
+    <div class="topbar-actions">
+      <span id="edit-status" class="status-pill">편집 가능 · 2단계</span>
+      <label class="toggle-control">
+        <input id="pixel-grid-toggle" type="checkbox">
+        픽셀 격자
+      </label>
+      <label class="zoom-control">보기
+        <select id="compare-mode" aria-label="변경 전후 보기 방식">
+          <option value="edited" selected>편집본</option>
+          <option value="original">기준본</option>
+          <option value="compare">전후 비교</option>
+        </select>
+      </label>
+      <label class="zoom-control">확대
+        <select id="zoom-select" aria-label="미리보기 확대 배율">
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="3">3×</option>
+        </select>
+      </label>
+      <button id="reset-button" class="secondary-button" type="button">상태 초기화</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <nav class="panel screen-panel" aria-labelledby="screen-heading">
+      <div class="panel-heading">
+        <p class="section-kicker">SCREENS</p>
+        <h2 id="screen-heading">화면</h2>
+      </div>
+      <div id="screen-list" class="screen-list"></div>
+      <div class="connection-note">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <div><strong>로컬 편집 세션</strong><span>실제 장치 미연결</span></div>
+      </div>
+    </nav>
+
+    <section class="preview-column" aria-labelledby="preview-heading">
+      <div class="preview-heading-row">
+        <div>
+          <p class="section-kicker">480 × 320 / RGB565</p>
+          <h2 id="preview-heading">LCD Canvas</h2>
+        </div>
+        <div class="current-state" aria-live="polite" aria-atomic="true">
+          <span>현재 화면</span><strong id="current-screen">홈</strong>
+          <span>선택</span><strong id="current-selection">WiFi Scan</strong>
+        </div>
+      </div>
+      <div id="compare-controls" class="compare-controls" hidden>
+        <span>기준본</span>
+        <label>분할 위치
+          <input id="compare-position" type="range" min="0" max="100" value="50">
+        </label>
+        <span>편집본</span>
+      </div>
+      <div id="canvas-viewport" class="canvas-viewport" data-view="edited">
+        <div id="canvas-stage" class="canvas-stage">
+          <canvas id="lcd-canvas" width="480" height="320" aria-label="LogicCube LCD 미리보기" aria-describedby="lcd-description"></canvas>
+          <canvas id="baseline-canvas" class="baseline-canvas" width="480" height="320" aria-hidden="true"></canvas>
+          <div id="compare-divider" class="compare-divider" aria-hidden="true"></div>
+          <div id="pixel-grid" class="pixel-grid" aria-hidden="true"></div>
+          <span class="canvas-label canvas-label-original">기준본</span>
+          <span class="canvas-label canvas-label-edited">편집본</span>
+        </div>
+        <p id="lcd-description" class="sr-only"></p>
+      </div>
+      <div class="controller-card">
+        <div class="controller-copy">
+          <p class="section-kicker">DEVICE INPUT</p>
+          <h2>5개 버튼</h2>
+          <p>화살표·Enter 또는 W/S/A/D/E도 사용할 수 있습니다.</p>
+        </div>
+        <div class="dpad" aria-label="LogicCube 버튼 조작">
+          <button type="button" data-button="up" class="key key-up"><span>↑</span>UP</button>
+          <button type="button" data-button="left" class="key key-left"><span>←</span>LEFT</button>
+          <button type="button" data-button="ok" class="key key-ok"><span>●</span>OK</button>
+          <button type="button" data-button="right" class="key key-right"><span>→</span>RIGHT</button>
+          <button type="button" data-button="down" class="key key-down"><span>↓</span>DOWN</button>
+        </div>
+      </div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <aside class="panel inspector" aria-labelledby="inspector-heading">
+      <div class="panel-heading">
+        <p class="section-kicker">DESIGN</p>
+        <h2 id="inspector-heading">디자인 속성</h2>
+      </div>
+      <p class="inspector-intro">검증된 범위 안에서 값을 바꾸면 모든 화면에 즉시 반영됩니다.</p>
+      <div class="inspector-toolbar">
+        <span id="change-summary">기본 디자인</span>
+        <button id="reset-design-button" type="button" disabled>디자인 초기화</button>
+      </div>
+      <div id="design-validation" class="validation-message is-valid" role="status" aria-live="polite">현재 값이 유효합니다.</div>
+      <ul id="design-warnings" class="design-warnings" aria-label="디자인 경고"></ul>
+
+      <details class="property-group" open>
+        <summary>색상 <span>9</span></summary>
+        <div id="color-fields" class="color-fields"></div>
+      </details>
+      <details class="property-group" open>
+        <summary>공통 프레임 <span>px</span></summary>
+        <div id="frame-fields" class="range-fields"></div>
+      </details>
+      <details class="property-group">
+        <summary>홈 메뉴 <span>px</span></summary>
+        <div id="home-fields" class="range-fields"></div>
+      </details>
+      <details class="property-group">
+        <summary>검색 목록 <span>px</span></summary>
+        <div id="list-fields" class="range-fields"></div>
+      </details>
+      <details class="property-group">
+        <summary>USB 메뉴 <span>px</span></summary>
+        <div id="usb-fields" class="range-fields"></div>
+      </details>
+      <details class="property-group">
+        <summary>글자 배율 <span>1× / 2×</span></summary>
+        <div id="font-fields" class="font-fields"></div>
+      </details>
+
+      <details class="fixture-panel">
+        <summary>예제 데이터·동작 기록</summary>
+        <div class="fixture-content">
+          <p class="inspector-intro">검색 상태를 예제 데이터로 렌더링합니다. OK 검색은 브라우저 안에서만 모의 처리됩니다.</p>
+          <label class="field">Wi-Fi 상태
+            <select id="wifi-scenario"></select>
+          </label>
+          <label class="field">BLE 상태
+            <select id="ble-scenario"></select>
+          </label>
+          <div class="facts">
+            <div><span>보관 상한</span><strong>6개</strong></div>
+            <div><span>페이지</span><strong>3행</strong></div>
+            <div><span>USB</span><strong>모의 실행</strong></div>
+            <div><span>모듈 버스</span><strong>PLANNED</strong></div>
+          </div>
+          <div class="log-heading">
+            <h3>동작 기록</h3>
+            <button id="clear-log" type="button">지우기</button>
+          </div>
+          <ol id="activity-log" class="activity-log"></ol>
+          <p id="activity-announcement" class="sr-only" aria-live="polite"></p>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="page-footer">
+    <span>기준: LogicCube firmware v4.1 UI</span>
+    <span>편집값은 이 세션의 미리보기에만 적용됩니다. 무선·GPIO·PC 키 입력은 실행하지 않습니다.</span>
+  </footer>
+  <script type="module" src="./src/app.js?v=4"></script>
+</body>
+</html>

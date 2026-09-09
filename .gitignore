@@ -1,0 +1,32 @@
+# Windows and editor state
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Dependency and language caches
+node_modules/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local Arduino/ESP32 build products
+*.o
+*.d
+*.a
+*.elf
+*.map
+*.exe
+*.bin
+*.bak
+build_snapshots/logiccube-build/
+build_snapshots/logiccube-link-check/
+build_snapshots/logiccube-ui-final/
+build_snapshots/logiccube-ui-v41/
+project/output/build-menu-redraw/
+project/output/ui-redesign/host/
+
+# Machine-specific compilation database
+environment/compile_commands.original.json
+

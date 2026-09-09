@@ -1,0 +1,481 @@
+#pragma once
+
+// The display primitives and Arduino String are supplied by the sketch.
+// This same file is compiled by tests/ui_host.cpp with a framebuffer backend.
+// No radio, GPIO or USB operation is performed by any drawing function.
+
+enum ScreenState {
+  SCREEN_MAIN_MENU, SCREEN_MODULE_SCAN, SCREEN_BADUSB, SCREEN_WIFI_SCAN,
+  SCREEN_BLE_SCAN, SCREEN_BOARD_INFO, SCREEN_MENU_INFO,
+  SCREEN_WIFI_DETAIL, SCREEN_BLE_DETAIL
+};
+enum ScanStage { SCAN_IDLE, SCAN_RUNNING, SCAN_READY, SCAN_FAILED };
+constexpr int SCAN_MAX = 6;
+struct ScanEntry {
+  String name;
+  String address;
+  String security;
+  int rssi = 0;
+  int channel = 0;
+};
+struct ScanView {
+  ScanEntry entries[SCAN_MAX];
+  int count = 0;
+  int total = 0;
+  int selected = 0;
+  unsigned revision = 0;
+  ScanStage stage = SCAN_IDLE;
+};
+struct RenderCache {
+  int selected = -1;
+  int page = -1;
+  int stage = -1;
+  int status = -1;
+  unsigned revision = 0;
+};
+
+ScreenState currentScreen = SCREEN_MAIN_MENU;
+ScreenState lastDrawnScreen = SCREEN_MAIN_MENU;
+bool screenDrawn = false;
+bool needRedraw = true;
+RenderCache renderCache;
+ScanView wifiScan;
+ScanView bleScan;
+int menuIndex = 0;
+constexpr int menuCount = 5;
+const char* menuTitles[menuCount] = {
+  "WiFi Scan", "BLE Scan", "USB HID Demo", "Modules", "Board Info"
+};
+const char* menuCategories[menuCount] = {
+  "DISCOVERY", "DISCOVERY", "USB EDUCATION", "EXPANSION", "SYSTEM"
+};
+const char* menuDescriptions[menuCount][3] = {
+  {"Find nearby networks.", "Compare signal strength.", "Read channel and security."},
+  {"Find advertising devices.", "Compare signal strength.", "Read names and addresses."},
+  {"See keyboard input in action.", "Choose a harmless demo.", "Use your practice PC only."},
+  {"Module bus is planned.", "Pin map is not confirmed.", "No detection is performed."},
+  {"Review board and firmware.", "Check display and buttons.", "View available memory."}
+};
+const char* menuBadges[menuCount] = {"2.4 GHz", "Bluetooth LE", "MANUAL", "PLANNED", "ESP32-S3"};
+const ScreenState menuScreens[menuCount] = {
+  SCREEN_WIFI_SCAN, SCREEN_BLE_SCAN, SCREEN_BADUSB, SCREEN_MODULE_SCAN, SCREEN_BOARD_INFO
+};
+
+#define BADUSB_NOTEPAD 0
+#define BADUSB_CMDPING 1
+int badUsbPayloadIndex = BADUSB_NOTEPAD;
+const char* badUsbPayloadNames[] = {"Notepad Test", "CMD Ping Test"};
+bool badUsbRunning = false;
+
+void performWiFiScan();
+void performBLEScan();
+void executeBadUSB();
+uint32_t boardFreeHeap();
+
+String asciiText(const String &value) {
+  String result;
+  result.reserve(value.length());
+  for (unsigned i = 0; i < value.length(); ++i) {
+    const uint8_t c = static_cast<uint8_t>(value[i]);
+    // One '?' per unsupported UTF-8 sequence; never interpret control characters.
+    if (c >= 128) {
+      result += '?';
+      while (i + 1 < value.length() &&
+             (static_cast<uint8_t>(value[i + 1]) & 0xC0) == 0x80) ++i;
+    } else {
+      result += (c >= 32 && c <= 126) ? static_cast<char>(c) : '?';
+    }
+  }
+  return result;
+}
+
+void uiText(int x, int y, const String &value, uint16_t color, uint16_t bg,
+            int scale, int width) {
+  drawText(x, y, fitText(asciiText(value), width / (6 * scale)), color, bg, scale);
+}
+
+void textRight(int edge, int y, const String &value, uint16_t color, uint16_t bg,
+               int scale, int width) {
+  const String text = fitText(asciiText(value), width / (6 * scale));
+  drawText(edge - text.length() * 6 * scale, y, text, color, bg, scale);
+}
+
+void drawTopBar(const String &title) {
+  fillRect(0, 0, TFT_W, UiTheme::headerHeight, C_BG);
+  drawFastHLine(0, UiTheme::headerHeight - 1, TFT_W, C_LINE);
+  uiText(UiTheme::margin, 10, "LogicCube", C_ACCENT, C_BG, UiTheme::titleScale, 150);
+  textRight(TFT_W - UiTheme::margin, 10, title, C_WHITE, C_BG,
+            title == "MAIN MENU" ? 1 : UiTheme::titleScale, 288);
+}
+
+void drawBottomBar(const String &left, const String &center, const String &right) {
+  const int y = TFT_H - UiTheme::footerHeight;
+  fillRect(0, y, TFT_W, UiTheme::footerHeight, C_BG);
+  drawFastHLine(0, y, TFT_W, C_LINE);
+  uiText(UiTheme::margin, y + 9, left, C_MUTED, C_BG, 2, 150);
+  const String middle = fitText(asciiText(center), left.length() || right.length() ? 14 : 36);
+  drawText((TFT_W - middle.length() * 12) / 2, y + 9, middle, C_WHITE, C_BG, 2);
+  textRight(TFT_W - UiTheme::margin, y + 9, right, C_ACCENT, C_BG, 2, 132);
+}
+
+void beginScreen(const String &title) {
+  fillScreen(C_BG);
+  drawTopBar(title);
+}
+
+void drawBadge(int x, int y, const String &text, uint16_t color, uint16_t bg) {
+  const int width = text.length() * 6 + 12;
+  drawRect(x, y, width, 18, color);
+  drawText(x + 6, y + 5, text, color, bg, 1);
+}
+
+void drawKeyboardMark(int x, int y, uint16_t color, uint16_t bg) {
+  drawRect(x, y, 36, 24, color);
+  for (int row = 0; row < 2; ++row)
+    for (int col = 0; col < 5; ++col)
+      fillRect(x + 4 + col * 6, y + 4 + row * 6, 3, 3, color);
+  fillRect(x + 10, y + 17, 16, 3, color);
+  (void)bg;
+}
+
+void drawWifiMark(int x, int y) {
+  drawFastHLine(x + 8, y, 24, C_ACCENT);
+  fillRect(x + 2, y + 3, 6, 3, C_ACCENT);
+  fillRect(x + 32, y + 3, 6, 3, C_ACCENT);
+  drawFastHLine(x + 12, y + 10, 16, C_ACCENT);
+  fillRect(x + 8, y + 13, 4, 3, C_ACCENT);
+  fillRect(x + 28, y + 13, 4, 3, C_ACCENT);
+  fillRect(x + 17, y + 22, 6, 6, C_ACCENT);
+}
+
+void drawSignalBars(int x, int bottom, int rssi, uint16_t bg) {
+  const int bars = rssi >= -50 ? 4 : rssi >= -65 ? 3 : rssi >= -75 ? 2 : 1;
+  for (int i = 0; i < 4; ++i) {
+    const int h = 4 + i * 4;
+    fillRect(x + i * 12, bottom - h, 8, h, bg);
+    if (i < bars) fillRect(x + i * 12, bottom - h, 8, h, C_ACCENT);
+    else drawRect(x + i * 12, bottom - h, 8, h, C_MUTED);
+  }
+}
+
+void drawHomeRow(int index) {
+  const int x = UiTheme::margin;
+  const int y = UiTheme::homeTop + index * (UiTheme::homeRowHeight + UiTheme::homeRowGap);
+  const bool selected = index == menuIndex;
+  const uint16_t bg = selected ? C_PANEL_HI : C_PANEL;
+  fillRect(x, y, UiTheme::homeListWidth, UiTheme::homeRowHeight, bg);
+  drawRect(x, y, UiTheme::homeListWidth, UiTheme::homeRowHeight, selected ? C_ACCENT : C_LINE);
+  if (selected) {
+    fillRect(x, y, 4, UiTheme::homeRowHeight, C_ACCENT);
+    drawText(x + 8, y + 12, ">", C_ACCENT, bg, UiTheme::nameScale);
+  }
+  uiText(x + 30, y + 12, menuTitles[index], selected ? C_ACCENT : C_WHITE,
+         bg, UiTheme::nameScale, index == 3 ? 104 : UiTheme::homeListWidth - 36);
+  if (index == 3) drawBadge(x + UiTheme::homeListWidth - 60, y + 11, "PLANNED", C_WARNING, bg);
+}
+
+void drawHomeDescription() {
+  const int x = UiTheme::margin + UiTheme::homeListWidth + UiTheme::homeColumnGap;
+  const int w = TFT_W - UiTheme::margin - x;
+  const int y = UiTheme::homeTop;
+  const int h = 5 * UiTheme::homeRowHeight + 4 * UiTheme::homeRowGap;
+  fillRect(x, y, w, h, C_BG);
+  drawFastVLine(x - 5, y, h, C_LINE);
+  uiText(x + 10, y + 10, menuCategories[menuIndex], C_ACCENT, C_BG, 1, w - 20);
+  uiText(x + 10, y + 36, menuTitles[menuIndex], C_WHITE, C_BG, UiTheme::titleScale, w - 20);
+  for (int line = 0; line < 3; ++line)
+    uiText(x + 10, y + 80 + line * 20, menuDescriptions[menuIndex][line], C_MUTED, C_BG, 1, w - 20);
+  if (menuIndex == 0) drawWifiMark(x + w - 52, y + 148);
+  if (menuIndex == 2) drawKeyboardMark(x + w - 48, y + 146, C_ACCENT, C_BG);
+  drawBadge(x + 10, y + h - 24, menuBadges[menuIndex], menuIndex == 3 ? C_WARNING : C_ACCENT, C_BG);
+  textRight(x + w - 4, y + h - 17, "OK OPEN", C_WHITE, C_BG, 1, 48);
+}
+
+void drawMainMenu(bool full) {
+  if (full) {
+    beginScreen("MAIN MENU");
+    drawBottomBar("UP/DOWN Move", "RIGHT Info", "OK Open");
+  }
+  if (full || renderCache.selected != menuIndex) {
+    for (int i = 0; i < menuCount; ++i)
+      if (full || i == menuIndex || i == renderCache.selected) drawHomeRow(i);
+    drawHomeDescription();
+  }
+  renderCache.selected = menuIndex;
+}
+
+void drawModuleScan(bool full) {
+  if (!full) return;
+  beginScreen("Modules");
+  drawBottomBar("LEFT Back", "", "");
+  drawBadge(24, 58, "PLANNED", C_WARNING, C_BG);
+  drawText(24, 104, "Module bus not configured.", C_WHITE, C_BG, 2);
+  drawText(24, 144, "Pin map and protocol are not confirmed.", C_MUTED, C_BG, 1);
+  drawText(24, 164, "No module GPIO is configured or read.", C_MUTED, C_BG, 1);
+  drawRect(24, 206, 432, 48, C_LINE);
+  drawText(40, 226, "Planned: NFC / Radio / GPS / Crypto", C_MUTED, C_BG, 1);
+}
+
+void drawBadUSBScreen(bool full) {
+  if (full) {
+    beginScreen("USB HID Demo");
+    drawText(16, 52, "Choose a demo", C_WHITE, C_BG, UiTheme::titleScale);
+    fillRect(16, 226, 6, 8, C_WARNING);
+    drawText(28, 226, "Use only on your practice PC.", C_WARNING, C_BG, 1);
+  }
+  if (full || renderCache.selected != badUsbPayloadIndex) {
+    for (int i = 0; i < 2; ++i) {
+      const int y = UiTheme::usbTop + i * (UiTheme::usbRowHeight + UiTheme::usbRowGap);
+      const bool selected = i == badUsbPayloadIndex;
+      const uint16_t bg = selected ? C_PANEL_HI : C_PANEL;
+      fillRect(16, y, 448, UiTheme::usbRowHeight, bg);
+      drawRect(16, y, 448, UiTheme::usbRowHeight, selected ? C_ACCENT : C_LINE);
+      if (selected) {
+        fillRect(16, y, 4, UiTheme::usbRowHeight, C_ACCENT);
+        drawText(24, y + 18, ">", C_ACCENT, bg, UiTheme::nameScale);
+      }
+      uiText(46, y + 18, badUsbPayloadNames[i], selected ? C_ACCENT : C_WHITE,
+             bg, UiTheme::nameScale, 348);
+      drawKeyboardMark(412, y + 14, C_WHITE, bg);
+    }
+  }
+  const int status = badUsbRunning ? 2 : badUsbExecuted ? 1 : 0;
+  if (full || renderCache.status != status) {
+    fillRect(16, 246, 448, 8, C_BG);
+    drawText(16, 246, status == 2 ? "Running the selected demo..." :
+             status == 1 ? "Demo sequence finished." : "Runs only after pressing OK.",
+             status == 0 ? C_MUTED : C_ACCENT, C_BG, 1);
+    if (badUsbRunning) drawBottomBar("", "Running... please wait", "");
+    else drawBottomBar("LEFT Back", "UP/DOWN Select", "OK Run");
+  }
+  renderCache.selected = badUsbPayloadIndex;
+  renderCache.status = status;
+}
+
+void drawScanRow(const ScanView &view, int index, bool wifi) {
+  const int row = index % UiTheme::rowsPerPage;
+  const int x = UiTheme::margin;
+  const int y = UiTheme::listTop + row * (UiTheme::listRowHeight + UiTheme::listRowGap);
+  const int w = TFT_W - 2 * x;
+  const bool selected = index == view.selected;
+  const uint16_t bg = selected ? C_PANEL_HI : C_PANEL;
+  const ScanEntry &entry = view.entries[index];
+  fillRect(x, y, w, UiTheme::listRowHeight, bg);
+  drawRect(x, y, w, UiTheme::listRowHeight, selected ? C_ACCENT : C_LINE);
+  if (selected) fillRect(x, y, 4, UiTheme::listRowHeight, C_ACCENT);
+  uiText(x + 16, y + 10, entry.name, C_WHITE, bg, UiTheme::nameScale, 288);
+  textRight(x + w - 14, y + 12, String(entry.rssi) + " dBm", C_WHITE, bg, 2, 120);
+  if (wifi) {
+    drawText(x + 16, y + 38, String("CH ") + String(entry.channel), C_MUTED, bg, 2);
+    uiText(x + 94, y + 38, entry.security, entry.security == "OPEN" ? C_WARNING : C_MUTED, bg, 2, 170);
+  } else {
+    uiText(x + 16, y + 38, entry.address, C_MUTED, bg, 2, 280);
+  }
+  drawSignalBars(x + w - 60, y + UiTheme::listRowHeight - 10, entry.rssi, bg);
+}
+
+void drawScanScreen(ScanView &view, bool wifi, bool full) {
+  if (full) beginScreen(wifi ? "WiFi Scan" : "BLE Scan");
+  const int page = view.selected / UiTheme::rowsPerPage;
+  const bool newData = full || renderCache.revision != view.revision || renderCache.stage != view.stage;
+  const bool newPage = newData || renderCache.page != page;
+  if (newPage) {
+    fillRect(UiTheme::margin, 46, TFT_W - 2 * UiTheme::margin, 24, C_BG);
+    String summary;
+    if (view.stage == SCAN_READY) {
+      summary = String(view.total) + (wifi ? " AP found" : " devices found");
+      if (view.count > 0) summary += String("   ") + String(page * 3 + 1) + "-" +
+          String(min(page * 3 + 3, view.count)) + "/" + String(view.count) + " stored";
+    } else summary = view.stage == SCAN_RUNNING ? "Searching nearby..." :
+                          view.stage == SCAN_FAILED ? "Scan failed" : "Ready to scan";
+    uiText(UiTheme::margin, 48, summary, C_MUTED, C_BG, 1, 360);
+    textRight(TFT_W - UiTheme::margin, 48, view.stage == SCAN_READY ? "DONE" :
+              view.stage == SCAN_RUNNING ? "SCAN" : view.stage == SCAN_FAILED ? "ERROR" : "IDLE",
+              view.stage == SCAN_FAILED ? C_DANGER : C_ACCENT, C_BG, 1, 54);
+    if (view.stage == SCAN_READY && view.count > 0)
+      drawText(UiTheme::margin, 60, "UP/DOWN Select", C_MUTED, C_BG, 1);
+    const int h = 3 * UiTheme::listRowHeight + 2 * UiTheme::listRowGap;
+    fillRect(UiTheme::margin, UiTheme::listTop, TFT_W - 2 * UiTheme::margin, h, C_BG);
+    if (view.stage == SCAN_READY && view.count > 0) {
+      for (int i = page * 3; i < min(page * 3 + 3, view.count); ++i) drawScanRow(view, i, wifi);
+    } else {
+      const char* message = view.stage == SCAN_RUNNING ? "Scanning..." :
+          view.stage == SCAN_FAILED ? "Unable to scan." :
+          view.stage == SCAN_READY ? (wifi ? "No networks found." : "No devices found.") : "Press OK to scan.";
+      drawText(28, 116, message, view.stage == SCAN_FAILED ? C_DANGER : C_WHITE, C_BG, 2);
+      drawText(28, 152, view.stage == SCAN_RUNNING ?
+          (wifi ? "Passive 2.4 GHz scan. Please wait." : "BLE advertising scan: 4 seconds.") :
+          view.stage == SCAN_FAILED ? "Press OK to retry." :
+          view.stage == SCAN_READY ? "Press OK to scan again." : "Results will appear here.", C_MUTED, C_BG, 1);
+    }
+  } else if (renderCache.selected != view.selected) {
+    if (renderCache.selected >= page * 3 && renderCache.selected < min(page * 3 + 3, view.count))
+      drawScanRow(view, renderCache.selected, wifi);
+    if (view.count > 0) drawScanRow(view, view.selected, wifi);
+  }
+  if (newData) {
+    if (view.stage == SCAN_RUNNING) drawBottomBar("", "Scanning... please wait", "");
+    else drawBottomBar("LEFT Back", view.count > 0 ? "RIGHT Detail" : "", "OK Scan");
+  }
+  renderCache.page = page;
+  renderCache.selected = view.selected;
+  renderCache.revision = view.revision;
+  renderCache.stage = view.stage;
+}
+
+void drawDetail(ScanView &view, bool wifi, bool full) {
+  if (full) {
+    beginScreen(wifi ? "WiFi Detail" : "BLE Detail");
+    drawBottomBar("LEFT List", "UP/DOWN Move", "OK List");
+  }
+  if (!full && renderCache.selected == view.selected && renderCache.revision == view.revision) return;
+  fillRect(24, 48, 432, 222, C_BG);
+  if (view.count <= 0) {
+    drawText(24, 64, "No result selected.", C_WHITE, C_BG, 2);
+    return;
+  }
+  const ScanEntry &entry = view.entries[view.selected];
+  const String name = asciiText(entry.name);
+  uiText(24, 56, name.substring(0, 34), C_WHITE, C_BG, 2, 432);
+  uiText(24, 80, name.substring(34), C_WHITE, C_BG, 2, 432);
+  drawText(24, 124, "Signal", C_MUTED, C_BG, 2);
+  drawText(144, 124, String(entry.rssi) + " dBm", C_WHITE, C_BG, 3);
+  drawText(24, 158, wifi ? "Channel" : "Address", C_MUTED, C_BG, 2);
+  uiText(144, 158, wifi ? String(entry.channel) : entry.address, C_WHITE, C_BG, 3, 312);
+  if (wifi) {
+    drawText(24, 188, "Security", C_MUTED, C_BG, 2);
+    uiText(144, 188, entry.security, entry.security == "OPEN" ? C_WARNING : C_ACCENT, C_BG, 3, 312);
+    drawText(24, 218, "BSSID", C_MUTED, C_BG, 2);
+    uiText(144, 218, entry.address, C_WHITE, C_BG, 3, 312);
+  }
+  drawText(24, 252, wifi ? "Discovery only; no connection." : "Advertising devices only.", C_MUTED, C_BG, 2);
+  renderCache.selected = view.selected;
+  renderCache.revision = view.revision;
+}
+
+void drawMenuInfo(bool full) {
+  if (!full) return;
+  beginScreen("About this activity");
+  drawBottomBar("LEFT Back", "", "OK Open");
+  uiText(24, 58, menuTitles[menuIndex], C_WHITE, C_BG, 2, 432);
+  drawBadge(24, 98, menuIndex == 3 ? "PLANNED" : "IMPLEMENTED", menuIndex == 3 ? C_WARNING : C_ACCENT, C_BG);
+  for (int line = 0; line < 3; ++line)
+    uiText(24, 142 + line * 26, menuDescriptions[menuIndex][line], C_MUTED, C_BG, 1, 432);
+  uiText(24, 246, menuIndex == 2 ? "OK opens the demo menu; it does not run it." :
+         "OK opens the activity screen.", C_MUTED, C_BG, 1, 432);
+}
+
+void drawBoardInfo(bool full) {
+  if (full) {
+    beginScreen("Board Info");
+    drawBottomBar("LEFT Back", "", "OK Refresh");
+    drawText(24, 54, "LogicCube Hardware", C_WHITE, C_BG, 2);
+    drawRect(24, 86, 432, 182, C_LINE);
+    const char* labels[] = {"Board", "Firmware", "Display", "Buttons", "Module bus", "Power", "Free heap"};
+    const char* values[] = {"ESP32-S3 N16R8", FIRMWARE_VER, "ILI9488 480x320", "4/5/6/7/15", "PLANNED", "Physical switch"};
+    for (int i = 0; i < 7; ++i) {
+      drawText(40, 102 + i * 23, labels[i], C_MUTED, C_BG, 1);
+      if (i < 6) drawText(176, 102 + i * 23, values[i], i == 4 ? C_WARNING : C_WHITE, C_BG, 1);
+    }
+  }
+  fillRect(176, 240, 260, 8, C_BG);
+  drawText(176, 240, String(boardFreeHeap() / 1024) + " KB", C_ACCENT, C_BG, 1);
+}
+
+void drawCurrentScreen() {
+  const bool full = !screenDrawn || lastDrawnScreen != currentScreen;
+  if (full) renderCache = RenderCache();
+  switch (currentScreen) {
+    case SCREEN_MAIN_MENU: drawMainMenu(full); break;
+    case SCREEN_MODULE_SCAN: drawModuleScan(full); break;
+    case SCREEN_BADUSB: drawBadUSBScreen(full); break;
+    case SCREEN_WIFI_SCAN: drawScanScreen(wifiScan, true, full); break;
+    case SCREEN_BLE_SCAN: drawScanScreen(bleScan, false, full); break;
+    case SCREEN_BOARD_INFO: drawBoardInfo(full); break;
+    case SCREEN_MENU_INFO: drawMenuInfo(full); break;
+    case SCREEN_WIFI_DETAIL: drawDetail(wifiScan, true, full); break;
+    case SCREEN_BLE_DETAIL: drawDetail(bleScan, false, full); break;
+  }
+  lastDrawnScreen = currentScreen;
+  screenDrawn = true;
+  needRedraw = false;
+}
+
+void goToScreen(ScreenState screen) {
+  currentScreen = screen;
+  needRedraw = true;
+}
+
+int movedIndex(int value, int count) {
+  if (count <= 0) return 0;
+  if (keyUp && !keyDown) return (value + count - 1) % count;
+  if (keyDown && !keyUp) return (value + 1) % count;
+  return value;
+}
+
+void handleScan(ScanView &view, bool wifi) {
+  if (view.stage == SCAN_RUNNING) return;
+  if (keyLeft) { goToScreen(SCREEN_MAIN_MENU); return; }
+  const int next = movedIndex(view.selected, view.count);
+  if (next != view.selected) { view.selected = next; needRedraw = true; }
+  if (keyRight && view.count > 0) {
+    goToScreen(wifi ? SCREEN_WIFI_DETAIL : SCREEN_BLE_DETAIL);
+    return;
+  }
+  if (keyOk) {
+    if (wifi) performWiFiScan();
+    else performBLEScan();
+  }
+}
+
+void handleDetail(ScanView &view, bool wifi) {
+  if (keyLeft || keyOk) { goToScreen(wifi ? SCREEN_WIFI_SCAN : SCREEN_BLE_SCAN); return; }
+  const int next = movedIndex(view.selected, view.count);
+  if (next != view.selected) { view.selected = next; needRedraw = true; }
+}
+
+void handleCurrentScreen() {
+  switch (currentScreen) {
+    case SCREEN_MAIN_MENU: {
+      const int next = movedIndex(menuIndex, menuCount);
+      if (next != menuIndex) { menuIndex = next; needRedraw = true; }
+      if (keyRight) goToScreen(SCREEN_MENU_INFO);
+      else if (keyOk) goToScreen(menuScreens[menuIndex]);
+      // LEFT intentionally does nothing at the root.
+      break;
+    }
+    case SCREEN_MENU_INFO:
+      if (keyLeft) goToScreen(SCREEN_MAIN_MENU);
+      else if (keyOk) goToScreen(menuScreens[menuIndex]);
+      break;
+    case SCREEN_MODULE_SCAN:
+      if (keyLeft) goToScreen(SCREEN_MAIN_MENU);
+      break;
+    case SCREEN_BOARD_INFO:
+      if (keyLeft) goToScreen(SCREEN_MAIN_MENU);
+      else if (keyOk) needRedraw = true;
+      break;
+    case SCREEN_WIFI_SCAN: handleScan(wifiScan, true); break;
+    case SCREEN_BLE_SCAN: handleScan(bleScan, false); break;
+    case SCREEN_WIFI_DETAIL: handleDetail(wifiScan, true); break;
+    case SCREEN_BLE_DETAIL: handleDetail(bleScan, false); break;
+    case SCREEN_BADUSB: {
+      if (badUsbRunning) break;
+      if (keyLeft) { badUsbExecuted = false; goToScreen(SCREEN_MAIN_MENU); break; }
+      const int next = movedIndex(badUsbPayloadIndex, 2);
+      if (next != badUsbPayloadIndex) {
+        badUsbPayloadIndex = next;
+        badUsbExecuted = false;
+        needRedraw = true;
+      }
+      if (keyOk) {
+        badUsbRunning = true;
+        drawCurrentScreen();
+        executeBadUSB();
+        badUsbRunning = false;
+        needRedraw = true;
+      }
+      break;
+    }
+  }
+}

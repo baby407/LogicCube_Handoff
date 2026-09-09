@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "target": {"width": 480, "height": 320, "font": "logiccube-5x7-ascii"},
+  "colors": {
+    "background": "#0C141B", "panel": "#16232D", "selected": "#123B40",
+    "line": "#304450", "accent": "#35E1D2", "text": "#F1F5F6",
+    "muted": "#A9BAC6", "warning": "#F3C76A", "danger": "#F07178"
+  },
+  "layout": {
+    "margin": 12, "headerHeight": 36, "footerHeight": 34,
+    "homeTop": 48, "homeListWidth": 210, "homeColumnGap": 14,
+    "homeRowHeight": 40, "homeRowGap": 6,
+    "listTop": 74, "listRowHeight": 62, "listRowGap": 6,
+    "usbTop": 90, "usbRowHeight": 52, "usbRowGap": 10
+  },
+  "font": {"titleScale": 2, "nameScale": 2, "metaScale": 1}
+}
