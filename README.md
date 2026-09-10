@@ -26,6 +26,7 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 | `project/LogicCube_main/` | 최신 Arduino 펌웨어와 UI 헤더 |
 | `project/ATtiny85_IR_Module/` | IR 포고핀 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | 암호 포고핀 모듈 펌웨어 |
+| `project/ATtiny85_WiFi_Module/` | 주소 0x32 Wi-Fi 식별 모듈 펌웨어 |
 | `project/circuit-diagrams/` | 공통 포고 버스와 모듈별 텍스트 회로도 모음 |
 | `project/ESP32_IR_Module_Test/` | IR 모듈 단독 I²C 검사 스케치 |
 | `project/libraries/TinyWireS/` | ATtiny85 I²C 슬레이브 의존 라이브러리 |

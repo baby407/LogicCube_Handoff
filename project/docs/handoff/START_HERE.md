@@ -17,6 +17,7 @@
 | `project/LogicCube_main/` | 지금 수정·빌드할 최신 펌웨어와 헤더 |
 | `project/ATtiny85_IR_Module/` | I²C 주소 0x30 IR 송수신 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | I²C 주소 0x31 XTEA 교육용 암호 모듈 펌웨어 |
+| `project/ATtiny85_WiFi_Module/` | I²C 주소 0x32 Wi-Fi 기능 식별 모듈 펌웨어 |
 | `project/circuit-diagrams/` | 공통 포고 버스, IR·암호 모듈 및 ISP 프로그래밍 텍스트 회로도 |
 | `project/ESP32_IR_Module_Test/` | 포고핀과 IR 모듈 단독 통신 검사 코드 |
 | `project/libraries/TinyWireS/` | ATtiny85 슬레이브 펌웨어 빌드 의존성 |

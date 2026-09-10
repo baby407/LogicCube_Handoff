@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-10",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 154,
+  "file_count": 156,
   "files": [
     {
       "path": ".gitignore",
@@ -126,8 +126,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 8632,
-      "sha256": "712c3f54e58ad1deb68ac16e288b38aca9c387246f93d1d4744e4f525ef7fd33"
+      "size": 8844,
+      "sha256": "245a96d9b426e9cb1dee127440d2c2b99fab68de1121c7be71863494d410994a"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -141,8 +141,8 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 7989,
-      "sha256": "e13cbe445fd0c8f33dcac68df8a0946ad7aacbb4ce9dfa4c32fd83cae02898fc"
+      "size": 8127,
+      "sha256": "b80f5525132d819cbd9f687dc27c48f24b52dfbc82f2555ff12f962d0a841633"
     },
     {
       "path": "project/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
@@ -168,6 +168,11 @@
       "path": "project/ATtiny85_Upload_Test/ATtiny85_Upload_Test.ino",
       "size": 370,
       "sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7"
+    },
+    {
+      "path": "project/ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino",
+      "size": 2051,
+      "sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c"
     },
     {
       "path": "project/circuit-diagrams/00-common-pogo-bus.md",
@@ -200,14 +205,19 @@
       "sha256": "4d80acb17470e1a6c25a4318e61ba8282fdedff0a58047ca84f7eb89216a5876"
     },
     {
+      "path": "project/circuit-diagrams/06-wifi-identity-module.md",
+      "size": 2280,
+      "sha256": "1df9f37662c475d66f5bc82f5e7c69a23eb146c9616f6b24377649d32c2afab4"
+    },
+    {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
       "size": 1385,
       "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b"
     },
     {
       "path": "project/circuit-diagrams/README.md",
-      "size": 2324,
-      "sha256": "ecf9f2e961c79c41b62fcb1c1cbc4fff545f723be4ec2e10cfc51db948205eaf"
+      "size": 2459,
+      "sha256": "681a6cc6afdca425007269a71c501ba277f17d94564b2f975931ecd845b50eef"
     },
     {
       "path": "project/design/ir-module-pogo-schematic.png",
@@ -261,13 +271,13 @@
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 8632,
-      "sha256": "712c3f54e58ad1deb68ac16e288b38aca9c387246f93d1d4744e4f525ef7fd33"
+      "size": 8844,
+      "sha256": "245a96d9b426e9cb1dee127440d2c2b99fab68de1121c7be71863494d410994a"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 4945,
-      "sha256": "47711acb37efcf6389d6b6cc5397f313027fdc6fa8ae1be3050bfed17647694b"
+      "size": 5037,
+      "sha256": "dd89e3f1b02c4efebfa076ab4e84d921e3fdd09eb02b0e5910ae78daa477732e"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -671,8 +681,8 @@
     },
     {
       "path": "README.md",
-      "size": 3733,
-      "sha256": "f38af3e3bb17865f00abd4d5ca750e6c4b43517efcac283bf21172cc250ea5e0"
+      "size": 3813,
+      "sha256": "0a53f67385c2358deca807396dac2c61ab339f168061dcd8df55b6ca52017893"
     },
     {
       "path": "references/images/01-wiring-breadboard.png",
@@ -771,8 +781,8 @@
     },
     {
       "path": "START_HERE.md",
-      "size": 4945,
-      "sha256": "47711acb37efcf6389d6b6cc5397f313027fdc6fa8ae1be3050bfed17647694b"
+      "size": 5037,
+      "sha256": "dd89e3f1b02c4efebfa076ab4e84d921e3fdd09eb02b0e5910ae78daa477732e"
     }
   ]
 }

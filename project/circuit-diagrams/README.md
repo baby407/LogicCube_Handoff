@@ -13,6 +13,7 @@ LogicCube의 실제 제작 회로만 모아 둔 폴더다. 모든 핀 번호는 
 | [04-main-module-physical-switch.md](04-main-module-physical-switch.md) | LTC2954/AO3401/BACK 전원 회로를 제거한 메인 모듈 물리 스위치 배선 |
 | [05-main-module-wiring-guide-ko.md](05-main-module-wiring-guide-ko.md) | 넷리스트를 읽지 않아도 따라 할 수 있는 한국어 그림·단계별 메인 배선 안내 |
 | [Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel](Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel) | 최신 LCD·5버튼·3.3V 포고 버스가 반영된 EasyEDA용 메인 넷리스트 |
+| [06-wifi-identity-module.md](06-wifi-identity-module.md) | ESP32-S3의 Wi-Fi 기능을 활성화하는 ATtiny85 식별 모듈 회로 |
 
 ## 공통 규칙
 
