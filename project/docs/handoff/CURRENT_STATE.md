@@ -121,6 +121,7 @@
 | `project/LogicCube_main/` | 최신 ESP32-S3 v4.3 메인 펌웨어 |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
+| `project/circuit-diagrams/` | 공통 포고 버스, IR·Crypto 모듈, UNO ISP 회로도 전용 폴더 |
 | `project/ESP32_IR_Module_Test/` | IR 포고핀 단독 검사 펌웨어 |
 | `project/ATtiny85_Upload_Test/` | ATtiny85 PB4 점멸 프로그래밍 검사 |
 | `project/ATtiny85_IR_Receiver_Test/` | KY-022 입력 기초 검사 |
