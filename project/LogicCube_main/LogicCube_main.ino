@@ -53,7 +53,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.3 Crypto"
+#define FIRMWARE_VER "v4.4 WiFi Module"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -923,7 +923,8 @@ bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
   }
 
   detected.connected = true;
-  detected.kind = expectedType == 0x49 ? MODULE_IR : MODULE_CRYPTO;
+  detected.kind = expectedType == 0x49 ? MODULE_IR :
+                  expectedType == 0x43 ? MODULE_CRYPTO : MODULE_WIFI;
   detected.address = address;
   detected.version = version;
   detected.flags = flags;
@@ -936,7 +937,8 @@ bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
 
 bool detectKnownModule(ModuleView &detected) {
   if (readModulePacket(IR_MODULE_ADDRESS, 0x49, 5, detected)) return true;
-  return readModulePacket(CRYPTO_MODULE_ADDRESS, 0x43, 8, detected);
+  if (readModulePacket(CRYPTO_MODULE_ADDRESS, 0x43, 8, detected)) return true;
+  return readModulePacket(WIFI_MODULE_ADDRESS, 0x57, 5, detected);
 }
 
 void publishModuleState(const ModuleView &next) {
@@ -961,8 +963,10 @@ void publishModuleState(const ModuleView &next) {
   if (identityChanged) {
     const String message = !moduleView.connected ? "Module disconnected" :
                            moduleView.kind == MODULE_IR ? "IR module connected at 0x30" :
-                           "Crypto module connected at 0x31";
+                           moduleView.kind == MODULE_CRYPTO ? "Crypto module connected at 0x31" :
+                           "WiFi module connected at 0x32";
     serialLog("MODULE", message);
+    moduleActionIndex = 0;
     moduleActionStatus = MODULE_ACTION_NONE;
   }
 }
@@ -1022,6 +1026,15 @@ bool clearCryptoModuleState() {
   moduleActionStatus = sent ? MODULE_ACTION_CLEARED : MODULE_ACTION_FAILED;
   needRedraw = true;
   serialLog("MODULE", sent ? "Crypto results cleared" : "Crypto clear command failed");
+  return sent;
+}
+
+bool requestWiFiModuleBlink() {
+  const bool sent = sendModuleCommand(MODULE_WIFI, WIFI_MODULE_COMMAND_BLINK_STATUS);
+  moduleActionStatus = sent ? MODULE_ACTION_WIFI_BLINK_SENT : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "WiFi module status LED command sent" :
+                             "WiFi module status LED command failed");
   return sent;
 }
 
@@ -1285,7 +1298,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.3 Crypto / Physical Power",
+    "v4.4 WiFi Module / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1322,7 +1335,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.3 Crypto"
+    "LogicCube v4.4 WiFi Module"
   );
 
   Serial.println(
@@ -1402,7 +1415,7 @@ void setup() {
     MODULE_I2C_HZ
   );
 
-  serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31");
+  serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31 WiFi=0x32");
 
   // ---------------------------------
   // LCD

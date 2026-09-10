@@ -1,17 +1,17 @@
 {
   "recorded_at": "2026-09-10",
   "main_firmware": {
-    "version": "v4.3 Crypto",
+    "version": "v4.4 WiFi Module",
     "compile_result": "PASS",
-    "flash_bytes": 1228303,
+    "flash_bytes": 1229807,
     "flash_limit": 1310720,
     "ram_bytes": 78936,
     "ram_limit": 327680,
-    "binary_size": 1228448,
-    "binary_sha256": "1ed173098d317076faa04d6260093962cba539b60a72179e1438460c76d9996f",
+    "binary_size": 1229952,
+    "binary_sha256": "1778d8121afab15cb5b79e5b4f78fba49151cce82b3100c17008962095ff4236",
     "uploaded_and_hardware_tested": false,
-    "build_method": "fresh sketch translation unit + cached unchanged ESP32 core/libraries + official link/image recipes",
-    "hardware_context": "The module integration behavior was tested on the prior v4.3 board build; this merged source additionally restores the newer 3x Wi-Fi/BLE detail UI and was not uploaded during repository consolidation."
+    "build_method": "full Arduino CLI build with ESP32 core 3.3.8 and the production FQBN",
+    "hardware_context": "IR behavior was tested on an earlier board build. The v4.4 Wi-Fi module integration has not yet been uploaded to the ESP32-S3 or hardware-tested."
   },
   "attiny85_crypto": {
     "compile_result": "PASS",
@@ -34,16 +34,29 @@
     "node_preview": "28/28 PASS",
     "python_theme": "5/5 PASS",
     "generated_theme_check": "PASS",
-    "cpp_ui_host": "PASS after merging v4.3 modules with newer 3x detail UI, using ASCII temporary build path",
+    "cpp_ui_host": "PASS with IR, Crypto, and WiFi module screens, navigation, and framebuffer parity",
     "cpp_korean_path_attempt": "FAILED due to MinGW path encoding, not source compilation"
   },
   "artifacts_policy": "Generated .bin/.elf/.hex build cache is not committed; sizes and SHA-256 are recorded here.",
   "sources": {
-    "project/LogicCube_main/LogicCube_main.ino": "017d5c8e2dc9f9af2f59953fce57603104dad3d45915988a08f00eeecef6ce0e",
-    "project/LogicCube_main/hardware_config.h": "828637a5ab343df802e6813d8163d884d86ef3afefd4c0ead763582f26e7c445",
-    "project/LogicCube_main/ui_screens.h": "55934b78c2f51a30649f056ed7fb8afcf6e6da62b7969a8f0696f36026bce32e",
+    "project/LogicCube_main/LogicCube_main.ino": "b4a37905558421d0115e7bb772ba73a09d4fa4a4f8e86817899053150c4ba599",
+    "project/LogicCube_main/hardware_config.h": "8c0cde7bbec50eb9f956a9bda76d571b71c1a567f58a67b5f12fdf269049f8d3",
+    "project/LogicCube_main/ui_screens.h": "3a8a4c967608c492148d2bcd4ebafb1b27daea3cad2a602937f5afdff3973227",
     "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino": "fab0f39e3ff7cdbf86787b63ed42607493dcf974642fa951a741338c4a54cd21",
     "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino": "e60afeecc819a8a1fa2b88fd29fb2975510260db534590a5296707486198c570",
-    "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
+    "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b",
+    "project/ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c"
+  },
+  "wifi_module": {
+    "compile_result": "PASS",
+    "flash_bytes": 1340,
+    "flash_limit": 8192,
+    "ram_bytes": 91,
+    "ram_limit": 512,
+    "i2c_address": "0x32",
+    "identity": "LW",
+    "main_auto_detection": "SOFTWARE PASS",
+    "hardware_upload": "BLOCKED by invalid ATtiny85 ISP signature",
+    "standalone_pogo_test": "NOT TESTED"
   }
 }

@@ -4,13 +4,13 @@
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.3 Crypto 통합본**이다. 별도 작업 폴더의 IR/Crypto 기능과 저장소의 더 최신인 Wi-Fi/BLE 상세 3× 글꼴 개선을 병합했다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.4 WiFi Module 통합본**이다. IR/Crypto 기능과 Wi-Fi/BLE 상세 UI에 주소 0x32 Wi-Fi 식별 모듈 지원을 추가했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - GPIO1(SDA)·GPIO2(SCL), 3.3V, GND의 4접점 포고핀 I²C 버스가 구현되어 있다.
-- IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`로 식별한다.
+- IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
 - IR 모듈의 단독 I²C 통신, 시험 송신, 메인 UI 자동 인식은 사용자가 실물에서 성공을 확인했다.
 - Crypto 모듈 코드와 메인 UI 통합은 빌드·PC UI 테스트를 통과했다. 그러나 현재 실물은 UNO ISP의 D10~D13을 제거하면 Crypto 모듈이 사라지는 배선 문제가 남아 있어 독립 동작은 아직 통과로 기록하지 않는다.
-- Wi-Fi 식별 모듈은 ATtiny85 주소 `0x32`, 식별자 `LW` 펌웨어와 텍스트 회로도를 추가했고 컴파일을 통과했다. 메인 펌웨어 자동 인식과 전용 UI는 아직 구현 전이다.
+- Wi-Fi 식별 모듈은 ATtiny85 주소 `0x32`, 식별자 `LW` 펌웨어와 텍스트 회로도를 추가했고 컴파일을 통과했다. 메인 펌웨어의 자동 인식, 동적 메뉴, LED 시험 명령과 Wi-Fi Scan 진입 UI도 구현·빌드됐다. 실물 업로드와 포고핀 시험은 아직 남아 있다.
 
 ## 하드웨어 기준
 
@@ -48,14 +48,14 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.3
+### 메인 펌웨어 v4.4
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
 - Wi-Fi 수동 탐색과 BLE 광고 탐색, 최대 6개 결과 및 상세 화면.
 - Notepad/CMD Ping USB HID 교육 데모는 명시적 OK 입력에서만 실행한다.
-- 0.5초마다 IR/Crypto 주소를 확인하고 유효한 식별 패킷을 검사한다.
-- 모듈이 연결되면 홈 메뉴 `Modules`가 `IR Module` 또는 `Crypto Module`로 바뀐다.
+- 0.5초마다 IR/Crypto/WiFi 주소를 확인하고 유효한 식별 패킷을 검사한다.
+- 모듈이 연결되면 홈 메뉴 `Modules`가 `IR Module`, `Crypto Module` 또는 `WiFi Module`로 바뀐다.
 - 세 번 연속 응답 실패 시 약 1.5초 뒤 연결 해제로 반영한다.
 
 ### IR 모듈
@@ -76,6 +76,14 @@
 - `0x01`: 결과, 횟수와 TAG를 초기화한다.
 - 키는 교육용 공개 값이며 보안 키 저장소로 사용하지 않는다.
 
+### Wi-Fi 식별 모듈
+
+- 소스: `project/ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino`.
+- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x32`.
+- 상태 패킷: `4C 57 version flags profileCount` 5바이트.
+- `0x01`: PB4 상태 LED를 250ms 동안 켠다.
+- 실제 AP 검색은 메인 ESP32-S3의 내장 Wi-Fi가 수행한다.
+
 ## 실제 하드웨어에서 확인된 사실
 
 | 항목 | 상태 | 근거 |
@@ -89,6 +97,8 @@
 | 메인 펌웨어 IR 자동 인식 | TESTED | 포고핀 연결 시 IR 기능이 추가되는 것을 사용자가 확인 |
 | Crypto 소스 업로드 | PARTIAL | 2184 bytes/8192, RAM 112/512 컴파일 성공. ISP 서명은 정상/오류 사례가 혼재 |
 | Crypto 독립 포고핀 동작 | BLOCKED | UNO D10~D13 연결 시에만 Crypto Module이 나타남. RESET/SDA/SCL 풀업 또는 접촉 문제 확인 필요 |
+| Wi-Fi ATtiny85 펌웨어 | PARTIAL | Flash 1340/8192, RAM 91/512 컴파일 성공. 현재 ISP 서명 오류로 실물 업로드 미완료 |
+| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트와 ESP32 전체 빌드 통과 |
 
 `Device signature = 1E 93 0B`는 정상 ATtiny85 응답이다. `00 FF 00`, `FF 00 FF`, `00 00 FF`는 업로드 성공이 아니며 ISP 배선·접촉·주변 회로 간섭을 확인한다. `-F` 강제 업로드는 사용하지 않는다.
 
@@ -101,27 +111,29 @@
 | 브라우저 편집기 Node 테스트 | 28/28 통과 |
 | Python 디자인/생성기 테스트 | 5/5 통과 |
 | `generate_ui_theme.py --check` | 통과 |
-| v4.3 C++ UI 경계·이동·부분/전체 렌더링 동등성 | 통과 |
+| v4.4 C++ UI 경계·이동·부분/전체 렌더링 동등성 | 통과 |
 | C++ 테스트의 한글 작업 경로 직접 링크 | MinGW 경로 인코딩으로 실패 |
 | 같은 C++ 테스트의 ASCII 임시 경로 실행 | 통과 |
 
-2026-09-10 병합본 Arduino 빌드 기록:
+2026-09-10 현재 Arduino 빌드 기록:
 
-- ESP32 메인 v4.3: 새 스케치 번역 단위와 동일 설정의 캐시된 ESP32 코어·라이브러리를 사용한 링크/이미지 생성 통과. Flash `1,228,303 / 1,310,720` bytes, 정적 RAM `78,936 / 327,680` bytes.
+- ESP32 메인 v4.4: Arduino CLI와 ESP32 코어 3.3.8을 사용한 전체 클린 빌드 통과. Flash `1,229,807 / 1,310,720` bytes, 정적 RAM `78,936 / 327,680` bytes.
 - ATtiny85 Crypto: Flash `2,184 / 8,192` bytes, RAM `112 / 512` bytes, 컴파일 성공.
+- ATtiny85 Wi-Fi: Flash `1,340 / 8,192` bytes, RAM `91 / 512` bytes, 컴파일 성공.
 - 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
 - 생성 바이너리와 로컬 빌드 캐시는 저장소에 넣지 않고 소스와 해시만 기록한다.
-- 병합 전 v4.3의 IR 자동 인식은 사용자가 실물에서 확인했다. 최신 상세 UI까지 병합한 이 저장소 소스는 다시 빌드했지만 이번 정리 과정에서 보드에 업로드하지 않았다.
+- IR 자동 인식은 사용자가 실물에서 확인했다. v4.4 Wi-Fi 모듈 통합본은 빌드했지만 아직 ESP32-S3에 업로드하지 않았다.
 
-브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.3 IR/Crypto 화면 PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 v4.3으로 확장되지 않았다.
+브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.4 IR/Crypto/WiFi 화면 PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 최신 모듈 화면으로 확장되지 않았다.
 
 ## 주요 파일
 
 | 경로 | 역할 |
 |---|---|
-| `project/LogicCube_main/` | 최신 ESP32-S3 v4.3 메인 펌웨어 |
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.4 메인 펌웨어 |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
+| `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
 | `project/circuit-diagrams/` | 공통 포고 버스, IR·Crypto 모듈, UNO ISP 회로도 전용 폴더 |
 | `project/ESP32_IR_Module_Test/` | IR 포고핀 단독 검사 펌웨어 |
 | `project/ATtiny85_Upload_Test/` | ATtiny85 PB4 점멸 프로그래밍 검사 |
@@ -139,5 +151,6 @@
 1. Crypto 모듈 전원을 끄고 UNO ISP 선을 모두 제거한 최소 회로에서 RESET 10kΩ, SDA/SCL 4.7kΩ, 포고핀 연속성을 확인한다.
 2. UNO D10, D11, D12, D13을 하나씩 제거해 어느 선이 독립 회로의 누락을 대신하는지 분리한다. D10이면 RESET 풀업, D11이면 SDA, D13이면 SCL을 우선 확인한다. D12는 정상 실행에 필요하지 않아야 한다.
 3. Crypto가 UNO 없이 인식되고 `Run Cipher Demo` → `SELF TEST PASS` → `Clear Results`까지 동작하는지 실물 확인한다.
-4. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
-5. 편집기 상태 모델과 픽셀 비교를 v4.3 IR/Crypto 화면까지 확장한다.
+4. Wi-Fi ATtiny85 업로드에서 정상 서명 `1E 93 0B`를 확보하고 포고핀 연결 시 `WiFi Module` 자동 인식과 LED 점멸을 실물 확인한다.
+5. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
+6. 편집기 상태 모델과 픽셀 비교를 v4.4 IR/Crypto/WiFi 화면까지 확장한다.

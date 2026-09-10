@@ -1,20 +1,20 @@
 {
   "result": "PASS",
-  "method": "fresh sketch compile + cached unchanged core/libraries + official link/image recipes",
+  "method": "full Arduino CLI compile with installed ESP32 core and production FQBN",
   "fqbn": "esp32:esp32:esp32s3:UploadSpeed=115200,USBMode=hwcdc,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=240,FlashMode=qio,FlashSize=4M,PartitionScheme=default,DebugLevel=none,PSRAM=opi,LoopCore=1,EventsCore=1,EraseFlash=none,JTAGAdapter=default,ZigbeeMode=default",
   "core_version": "3.3.8",
-  "flash_bytes": 1228303,
+  "flash_bytes": 1229807,
   "flash_limit": 1310720,
   "ram_bytes": 78936,
   "hardware_tested": false,
   "uploaded": false,
-  "elapsed_seconds": 56.6,
-  "arduino_cli_preprocess": "stopped during redundant library dependency discovery; explicit forward declarations supplied",
+  "elapsed_seconds": 1113.0,
+  "arduino_cli_preprocess": "completed in the full Arduino CLI build",
   "sources": {
     "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
-    "hardware_config.h": "828637a5ab343df802e6813d8163d884d86ef3afefd4c0ead763582f26e7c445",
-    "LogicCube_main.ino": "017d5c8e2dc9f9af2f59953fce57603104dad3d45915988a08f00eeecef6ce0e",
-    "ui_screens.h": "55934b78c2f51a30649f056ed7fb8afcf6e6da62b7969a8f0696f36026bce32e",
+    "hardware_config.h": "8c0cde7bbec50eb9f956a9bda76d571b71c1a567f58a67b5f12fdf269049f8d3",
+    "LogicCube_main.ino": "b4a37905558421d0115e7bb772ba73a09d4fa4a4f8e86817899053150c4ba599",
+    "ui_screens.h": "3a8a4c967608c492148d2bcd4ebafb1b27daea3cad2a602937f5afdff3973227",
     "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9"
   }
 }

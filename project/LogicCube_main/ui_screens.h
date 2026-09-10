@@ -10,11 +10,12 @@ enum ScreenState {
   SCREEN_WIFI_DETAIL, SCREEN_BLE_DETAIL
 };
 enum ScanStage { SCAN_IDLE, SCAN_RUNNING, SCAN_READY, SCAN_FAILED };
-enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO };
+enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI };
 enum ModuleActionStatus {
   MODULE_ACTION_NONE,
   MODULE_ACTION_TX_SENT,
   MODULE_ACTION_CRYPTO_STARTED,
+  MODULE_ACTION_WIFI_BLINK_SENT,
   MODULE_ACTION_CLEARED,
   MODULE_ACTION_FAILED
 };
@@ -96,6 +97,7 @@ bool requestIRTestTransmission();
 bool clearIRModuleActivity();
 bool requestCryptoDemo();
 bool clearCryptoModuleState();
+bool requestWiFiModuleBlink();
 
 String asciiText(const String &value) {
   String result;
@@ -183,6 +185,20 @@ void drawSignalBars(int x, int bottom, int rssi, uint16_t bg) {
   }
 }
 
+String moduleDisplayName() {
+  if (moduleView.kind == MODULE_IR) return "IR Module";
+  if (moduleView.kind == MODULE_CRYPTO) return "Crypto Module";
+  if (moduleView.kind == MODULE_WIFI) return "WiFi Module";
+  return "Modules";
+}
+
+const char *moduleOnlineBadge() {
+  if (moduleView.kind == MODULE_IR) return "IR ONLINE";
+  if (moduleView.kind == MODULE_CRYPTO) return "CRYPTO ONLINE";
+  if (moduleView.kind == MODULE_WIFI) return "WIFI ONLINE";
+  return "AUTO DETECT";
+}
+
 void drawHomeRow(int index) {
   const int x = UiTheme::margin;
   const int y = UiTheme::homeTop + index * (UiTheme::homeRowHeight + UiTheme::homeRowGap);
@@ -194,8 +210,7 @@ void drawHomeRow(int index) {
     fillRect(x, y, 4, UiTheme::homeRowHeight, C_ACCENT);
     drawText(x + 8, y + 12, ">", C_ACCENT, bg, UiTheme::nameScale);
   }
-  const String title = index == 3 && moduleView.kind == MODULE_IR ? "IR Module" :
-                       index == 3 && moduleView.kind == MODULE_CRYPTO ? "Crypto Module" : menuTitles[index];
+  const String title = index == 3 && moduleView.connected ? moduleDisplayName() : menuTitles[index];
   uiText(x + 30, y + 12, title, selected ? C_ACCENT : C_WHITE,
          bg, UiTheme::nameScale,
          index == 3 && moduleView.connected ? UiTheme::homeListWidth - 36 :
@@ -216,18 +231,21 @@ void drawHomeDescription() {
   fillRect(x, y, w, h, C_BG);
   drawFastVLine(x - 5, y, h, C_LINE);
   uiText(x + 10, y + 10, menuCategories[menuIndex], C_ACCENT, C_BG, 1, w - 20);
-  const String title = menuIndex == 3 && moduleView.kind == MODULE_IR ? "IR Module" :
-                       menuIndex == 3 && moduleView.kind == MODULE_CRYPTO ? "Crypto Module" : menuTitles[menuIndex];
+  const String title = menuIndex == 3 && moduleView.connected ? moduleDisplayName() : menuTitles[menuIndex];
   uiText(x + 10, y + 36, title, C_WHITE, C_BG, UiTheme::titleScale, w - 20);
   if (menuIndex == 3 && moduleView.connected) {
     if (moduleView.kind == MODULE_IR) {
       uiText(x + 10, y + 80, "IR module connected.", C_ACCENT, C_BG, 1, w - 20);
       uiText(x + 10, y + 100, "Receive IR activity.", C_MUTED, C_BG, 1, w - 20);
       uiText(x + 10, y + 120, "Send a 38 kHz test.", C_MUTED, C_BG, 1, w - 20);
-    } else {
+    } else if (moduleView.kind == MODULE_CRYPTO) {
       uiText(x + 10, y + 80, "Crypto module connected.", C_ACCENT, C_BG, 1, w - 20);
       uiText(x + 10, y + 100, "Run an XTEA cipher demo.", C_MUTED, C_BG, 1, w - 20);
       uiText(x + 10, y + 120, "Verify the result tag.", C_MUTED, C_BG, 1, w - 20);
+    } else {
+      uiText(x + 10, y + 80, "WiFi module connected.", C_ACCENT, C_BG, 1, w - 20);
+      uiText(x + 10, y + 100, "Use the ESP32-S3 radio.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 120, "Open WiFi discovery tools.", C_MUTED, C_BG, 1, w - 20);
     }
   } else {
     for (int line = 0; line < 3; ++line)
@@ -235,8 +253,8 @@ void drawHomeDescription() {
   }
   if (menuIndex == 0) drawWifiMark(x + w - 52, y + 148);
   if (menuIndex == 2) drawKeyboardMark(x + w - 48, y + 146, C_ACCENT, C_BG);
-  const String badge = menuIndex == 3 && moduleView.kind == MODULE_IR ? "IR ONLINE" :
-                       menuIndex == 3 && moduleView.kind == MODULE_CRYPTO ? "CRYPTO ONLINE" : menuBadges[menuIndex];
+  const String badge = menuIndex == 3 && moduleView.connected ?
+                       String(moduleOnlineBadge()) : menuBadges[menuIndex];
   drawBadge(x + 10, y + h - 24, badge,
             menuIndex == 3 && !moduleView.connected ? C_MUTED : C_ACCENT, C_BG);
   textRight(x + w - 4, y + h - 17, "OK OPEN", C_WHITE, C_BG, 1, 48);
@@ -270,9 +288,7 @@ void drawModuleActionRow(int index, int y, const String &label) {
 }
 
 String moduleScreenTitle() {
-  if (moduleView.kind == MODULE_IR) return "IR Module";
-  if (moduleView.kind == MODULE_CRYPTO) return "Crypto Module";
-  return "Modules";
+  return moduleDisplayName();
 }
 
 String hexByte(uint8_t value) {
@@ -300,14 +316,17 @@ void drawModuleScan(bool full) {
     drawText(24, 154, "3.3V / GND / SDA / SCL", C_ACCENT, C_BG, 1);
     drawRect(24, 194, 432, 58, C_LINE);
     drawText(40, 211, "The menu updates automatically.", C_MUTED, C_BG, 1);
-    drawText(40, 231, "Current supported module: IR", C_MUTED, C_BG, 1);
+    drawText(40, 231, "Supported: IR / Crypto / WiFi", C_MUTED, C_BG, 1);
     drawBottomBar("LEFT Back", "Auto detecting", "");
   } else {
     drawBadge(24, 48, "CONNECTED", C_ACCENT, C_BG);
-    drawText(24, 76, moduleView.kind == MODULE_IR ? "IR Transceiver" : "XTEA Demo Engine",
+    drawText(24, 76, moduleView.kind == MODULE_IR ? "IR Transceiver" :
+             moduleView.kind == MODULE_CRYPTO ? "XTEA Demo Engine" : "WiFi Feature Module",
              C_WHITE, C_BG, 2);
     drawText(24, 100,
-             String(moduleView.kind == MODULE_IR ? "I2C 0x30   Protocol v" : "I2C 0x31   Protocol v") +
+             String(moduleView.kind == MODULE_IR ? "I2C 0x30   Protocol v" :
+                    moduleView.kind == MODULE_CRYPTO ? "I2C 0x31   Protocol v" :
+                                                       "I2C 0x32   Protocol v") +
              String(moduleView.version), C_MUTED, C_BG, 1);
 
     drawRect(24, 120, 432, 46, C_LINE);
@@ -315,7 +334,7 @@ void drawModuleScan(bool full) {
       drawText(38, 134, (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? "IR SEEN" : "IR IDLE",
                (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? C_ACCENT : C_MUTED, C_BG, 2);
       textRight(442, 134, String("EVENTS ") + String(moduleView.events), C_WHITE, C_BG, 2, 180);
-    } else {
+    } else if (moduleView.kind == MODULE_CRYPTO) {
       const bool passed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_PASS;
       const bool failed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_FAIL;
       drawText(38, 128, failed ? "SELF TEST FAIL" : passed ? "SELF TEST PASS" : "READY",
@@ -325,15 +344,24 @@ void drawModuleScan(bool full) {
                          hexByte(moduleView.resultTag[1]) + " " + hexByte(moduleView.resultTag[2]);
       drawText(38, 148, (moduleView.flags & CRYPTO_MODULE_FLAG_RESULT_READY) ? tag : "TAG -- -- --",
                C_MUTED, C_BG, 1);
+    } else {
+      const bool ready = moduleView.flags & WIFI_MODULE_FLAG_READY;
+      drawText(38, 134, ready ? "WIFI READY" : "NOT READY",
+               ready ? C_ACCENT : C_WARNING, C_BG, 2);
+      textRight(442, 134, String("PROFILES ") + String(moduleView.events),
+                C_WHITE, C_BG, 1, 130);
     }
 
     drawModuleActionRow(0, 176,
-                        moduleView.kind == MODULE_IR ? "Send IR Test" : "Run Cipher Demo");
+                        moduleView.kind == MODULE_IR ? "Send IR Test" :
+                        moduleView.kind == MODULE_CRYPTO ? "Run Cipher Demo" : "Blink Status LED");
     drawModuleActionRow(1, 224,
-                        moduleView.kind == MODULE_IR ? "Clear Activity" : "Clear Results");
+                        moduleView.kind == MODULE_IR ? "Clear Activity" :
+                        moduleView.kind == MODULE_CRYPTO ? "Clear Results" : "Open WiFi Scan");
 
     const char *message = moduleActionStatus == MODULE_ACTION_TX_SENT ? "IR test command sent." :
                           moduleActionStatus == MODULE_ACTION_CRYPTO_STARTED ? "Cipher demo command sent." :
+                          moduleActionStatus == MODULE_ACTION_WIFI_BLINK_SENT ? "Status LED command sent." :
                           moduleActionStatus == MODULE_ACTION_CLEARED ? "Module results cleared." :
                           moduleActionStatus == MODULE_ACTION_FAILED ? "Command failed; check pogo pins." : "Ready.";
     drawText(24, 270, message,
@@ -486,22 +514,24 @@ void drawMenuInfo(bool full) {
   if (!full) return;
   beginScreen("About this activity");
   drawBottomBar("LEFT Back", "", "OK Open");
-  const String title = menuIndex == 3 && moduleView.kind == MODULE_IR ? "IR Module" :
-                       menuIndex == 3 && moduleView.kind == MODULE_CRYPTO ? "Crypto Module" : menuTitles[menuIndex];
+  const String title = menuIndex == 3 && moduleView.connected ? moduleDisplayName() : menuTitles[menuIndex];
   uiText(24, 58, title, C_WHITE, C_BG, 2, 432);
   drawBadge(24, 98, menuIndex == 3 ?
-            (moduleView.kind == MODULE_IR ? "IR ONLINE" :
-             moduleView.kind == MODULE_CRYPTO ? "CRYPTO ONLINE" : "AUTO DETECT") : "IMPLEMENTED",
+            moduleOnlineBadge() : "IMPLEMENTED",
             menuIndex == 3 && !moduleView.connected ? C_MUTED : C_ACCENT, C_BG);
   if (menuIndex == 3 && moduleView.connected) {
     if (moduleView.kind == MODULE_IR) {
       uiText(24, 142, "IR transceiver detected at I2C 0x30.", C_ACCENT, C_BG, 1, 432);
       uiText(24, 168, "Read activity and event count.", C_MUTED, C_BG, 1, 432);
       uiText(24, 194, "Send a 38 kHz transmitter test.", C_MUTED, C_BG, 1, 432);
-    } else {
+    } else if (moduleView.kind == MODULE_CRYPTO) {
       uiText(24, 142, "Crypto module detected at I2C 0x31.", C_ACCENT, C_BG, 1, 432);
       uiText(24, 168, "Run the XTEA round-trip self test.", C_MUTED, C_BG, 1, 432);
       uiText(24, 194, "Read operation count and result tag.", C_MUTED, C_BG, 1, 432);
+    } else {
+      uiText(24, 142, "WiFi module detected at I2C 0x32.", C_ACCENT, C_BG, 1, 432);
+      uiText(24, 168, "Blink its LED to verify the pogo link.", C_MUTED, C_BG, 1, 432);
+      uiText(24, 194, "Use ESP32-S3 for WiFi discovery.", C_MUTED, C_BG, 1, 432);
     }
   } else {
     for (int line = 0; line < 3; ++line)
@@ -525,8 +555,7 @@ void drawBoardInfo(bool full) {
     }
   }
   fillRect(300, 194, 136, 8, C_BG);
-  textRight(436, 194, moduleView.kind == MODULE_IR ? "IR ONLINE" :
-            moduleView.kind == MODULE_CRYPTO ? "CRYPTO ONLINE" : "READY",
+  textRight(436, 194, moduleView.connected ? moduleOnlineBadge() : "READY",
             moduleView.connected ? C_ACCENT : C_MUTED, C_BG, 1, 120);
   fillRect(176, 240, 260, 8, C_BG);
   drawText(176, 240, String(boardFreeHeap() / 1024) + " KB", C_ACCENT, C_BG, 1);
@@ -617,6 +646,9 @@ void handleCurrentScreen() {
           } else if (moduleView.kind == MODULE_CRYPTO) {
             if (moduleActionIndex == 0) requestCryptoDemo();
             else clearCryptoModuleState();
+          } else if (moduleView.kind == MODULE_WIFI) {
+            if (moduleActionIndex == 0) requestWiFiModuleBlink();
+            else goToScreen(SCREEN_WIFI_SCAN);
           }
         }
       }

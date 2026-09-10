@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-10",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 156,
+  "file_count": 158,
   "files": [
     {
       "path": ".gitignore",
@@ -16,8 +16,8 @@
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 16238,
-      "sha256": "53b1e3e09f5f4f37625d5d54bc6d88ff1b70f6f54fd129a00a12c3e36c2b0aea"
+      "size": 16550,
+      "sha256": "a975866487b114eb599b5f848cda55304acd3ddb7366bdedb6f65d6de01b9689"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
@@ -126,8 +126,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 8844,
-      "sha256": "245a96d9b426e9cb1dee127440d2c2b99fab68de1121c7be71863494d410994a"
+      "size": 9866,
+      "sha256": "11a0e456e7858ae9c9c296b0f43a54d642c6d9016a829d2efe86fccd6c1d3f44"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -141,8 +141,8 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 8127,
-      "sha256": "b80f5525132d819cbd9f687dc27c48f24b52dfbc82f2555ff12f962d0a841633"
+      "size": 8901,
+      "sha256": "b008ba514f943f3d39d8259f9f8727ddca2936623bd26b8f244f1cc977662729"
     },
     {
       "path": "project/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
@@ -256,28 +256,28 @@
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 1916,
-      "sha256": "10e0f8ffdf19340f11fd569384b9481383482653d4853302582e2848cad675c6"
+      "size": 1921,
+      "sha256": "40459a018e737d337d9642bbc360167bbe479b236f085e20b046fc846c3b1670"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 16238,
-      "sha256": "53b1e3e09f5f4f37625d5d54bc6d88ff1b70f6f54fd129a00a12c3e36c2b0aea"
+      "size": 16550,
+      "sha256": "a975866487b114eb599b5f848cda55304acd3ddb7366bdedb6f65d6de01b9689"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
-      "size": 3262,
-      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
+      "size": 3272,
+      "sha256": "2784f1236a3480b8eaefd52bef8a56a17aa2e0a6376f61e5e4240a0e3079a5dd"
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 8844,
-      "sha256": "245a96d9b426e9cb1dee127440d2c2b99fab68de1121c7be71863494d410994a"
+      "size": 9866,
+      "sha256": "11a0e456e7858ae9c9c296b0f43a54d642c6d9016a829d2efe86fccd6c1d3f44"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
       "size": 5037,
-      "sha256": "dd89e3f1b02c4efebfa076ab4e84d921e3fdd09eb02b0e5910ae78daa477732e"
+      "sha256": "06c1a4803142ace6197ab14376c05bb57d448b9787ca7dd9103282d567ec796a"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -296,8 +296,8 @@
     },
     {
       "path": "project/docs/module-bus-protocol.md",
-      "size": 1968,
-      "sha256": "03f3cfeeba398ed168f68930495ca775ed8461a2c0c597cc884d56c77dc4c1a0"
+      "size": 2395,
+      "sha256": "e1116cc77df04f41c7f8c32ab7e552e854f4e3761e7d4d8f76517a487f4c729a"
     },
     {
       "path": "project/docs/ui-redesign.md",
@@ -381,18 +381,18 @@
     },
     {
       "path": "project/LogicCube_main/hardware_config.h",
-      "size": 1514,
-      "sha256": "828637a5ab343df802e6813d8163d884d86ef3afefd4c0ead763582f26e7c445"
+      "size": 1625,
+      "sha256": "a16f0e95b2064f88000093485aae62576e56e457554e9e6f18dca51152c8799d"
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 24996,
-      "sha256": "017d5c8e2dc9f9af2f59953fce57603104dad3d45915988a08f00eeecef6ce0e"
+      "size": 25657,
+      "sha256": "b4a37905558421d0115e7bb772ba73a09d4fa4a4f8e86817899053150c4ba599"
     },
     {
       "path": "project/LogicCube_main/ui_screens.h",
-      "size": 28236,
-      "sha256": "55934b78c2f51a30649f056ed7fb8afcf6e6da62b7969a8f0696f36026bce32e"
+      "size": 29766,
+      "sha256": "3a8a4c967608c492148d2bcd4ebafb1b27daea3cad2a602937f5afdff3973227"
     },
     {
       "path": "project/LogicCube_main/ui_theme.h",
@@ -451,8 +451,8 @@
     },
     {
       "path": "project/output/module-integration/verification.json",
-      "size": 2636,
-      "sha256": "b500d6ca52812df5c3e910ab4582863cf16a638ebaf62c46ebe9e39ffa1c3678"
+      "size": 3036,
+      "sha256": "40d480dde8cbe7a325a241191b85e0267107f241c4901c38bf1fd6d293207f22"
     },
     {
       "path": "project/output/ui-redesign/activity-info.png",
@@ -471,8 +471,8 @@
     },
     {
       "path": "project/output/ui-redesign/board-info.png",
-      "size": 3972,
-      "sha256": "a6235449f06df6fab91adc5942a96e5bc8734fb25799f00b963f83a024e3793e"
+      "size": 3993,
+      "sha256": "d9df1d727a3342867d3892ed05a9c4351460bff37325f9b21d4aeb61d8cece74"
     },
     {
       "path": "project/output/ui-redesign/build-verification-v4.1.json",
@@ -481,8 +481,13 @@
     },
     {
       "path": "project/output/ui-redesign/build-verification.json",
-      "size": 1215,
-      "sha256": "1a8380801f5e25a5fbce4f2fe48f3f89435c4334cf545808cdef88d443746c1c"
+      "size": 1150,
+      "sha256": "a40ca57a0899806633637394d66fc1dd40b4d8611939a9f90c693a3060d14ef2"
+    },
+    {
+      "path": "project/output/ui-redesign/home-wifi.png",
+      "size": 4215,
+      "sha256": "dfed44ef9e72fb22f352e0b15508a34c6becd1894865187dd36fcdd26b08ca35"
     },
     {
       "path": "project/output/ui-redesign/home.png",
@@ -501,13 +506,18 @@
     },
     {
       "path": "project/output/ui-redesign/modules-empty.png",
-      "size": 3333,
-      "sha256": "98771e9049e57d56cd862eac9abd776ecf3fb88846c5c805058a8d6a78e11816"
+      "size": 3358,
+      "sha256": "e968b1431a66a2400d2245e191d3a26a6c10d707e451e59c3266479e9d44ff7f"
     },
     {
       "path": "project/output/ui-redesign/modules-ir.png",
       "size": 3386,
       "sha256": "2ee3768710dab4e728faf4f3039c45cce320edd6cd831493623cc72230c347c0"
+    },
+    {
+      "path": "project/output/ui-redesign/modules-wifi.png",
+      "size": 3564,
+      "sha256": "53a18d1bd09aa8f73ca867d8c5d716608d3e9a869450fc236c6b3a4ab72e2ce2"
     },
     {
       "path": "project/output/ui-redesign/modules.png",
@@ -646,8 +656,8 @@
     },
     {
       "path": "project/tests/ui_host.cpp",
-      "size": 10238,
-      "sha256": "d892b1600687d60e3c355b99d8a6c35f2d25cef29723ec8a617bf3f6d519bb19"
+      "size": 11049,
+      "sha256": "0d5f0741e1fda615c49d3fa4350e7a09000a1519e506efedfe67a97d6841fb16"
     },
     {
       "path": "project/tools/build_ui_cached.py",
@@ -681,8 +691,8 @@
     },
     {
       "path": "README.md",
-      "size": 3813,
-      "sha256": "0a53f67385c2358deca807396dac2c61ab339f168061dcd8df55b6ca52017893"
+      "size": 3843,
+      "sha256": "54ba7d1438e17238b9a37f76fcf8e8d37f34c2ce3d304649c9c66db1afcf26c6"
     },
     {
       "path": "references/images/01-wiring-breadboard.png",
@@ -782,7 +792,7 @@
     {
       "path": "START_HERE.md",
       "size": 5037,
-      "sha256": "dd89e3f1b02c4efebfa076ab4e84d921e3fdd09eb02b0e5910ae78daa477732e"
+      "sha256": "06c1a4803142ace6197ab14376c05bb57d448b9787ca7dd9103282d567ec796a"
     }
   ]
 }

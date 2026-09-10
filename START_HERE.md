@@ -24,8 +24,8 @@
 | `project/design/` | 디자인 JSON |
 | `project/docs/` | UI 적용 내역, 브라우저 편집기 제작 명세, 인수인계 문서 원본 |
 | `project/tools/`, `project/tests/` | 설정 변환·렌더링·빌드 보조 도구와 테스트 |
-| `project/output/ui-redesign/` | v4.3 UI 화면 PNG와 과거 v4.1 빌드 검증 기록 |
-| `project/output/module-integration/` | v4.3 모듈 통합 검증 기록과 소스 해시 |
+| `project/output/ui-redesign/` | v4.4 UI 화면 PNG와 과거 v4.1 빌드 검증 기록 |
+| `project/output/module-integration/` | v4.4 모듈 통합 검증 기록과 소스 해시 |
 | `project/output/diagnostics/` | 동영상 진단 이미지·스크립트, 초기 메뉴 수정 전 백업 |
 | `project/output/build-menu-redraw/` | 이전 빌드 중간 파일 |
 | `project/sketch_may7a/` | 기존 작업공간의 과거 GPIO10 감지 실험 코드. 현재 메인 펌웨어 아님 |

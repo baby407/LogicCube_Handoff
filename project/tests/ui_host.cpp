@@ -27,7 +27,7 @@ public:
 #include "hardware_config.h"
 #include "ui_theme.h"
 #include "font5x7.h"
-#define FIRMWARE_VER "v4.3 Crypto"
+#define FIRMWARE_VER "v4.4 WiFi Module"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -70,7 +70,7 @@ bool badUsbExecuted = false;
 bool keyUp=false, keyDown=false, keyLeft=false, keyRight=false, keyOk=false;
 #include "ui_screens.h"
 int wifiCalls=0, bleCalls=0, hidCalls=0, irTxCalls=0, irClearCalls=0;
-int cryptoCalls=0, cryptoClearCalls=0;
+int cryptoCalls=0, cryptoClearCalls=0, wifiBlinkCalls=0;
 void performWiFiScan() { ++wifiCalls; }
 void performBLEScan() { ++bleCalls; }
 void executeBadUSB() { ++hidCalls; badUsbExecuted=true; }
@@ -108,6 +108,12 @@ bool clearCryptoModuleState() {
   moduleView.flags = 0; moduleView.events = 0;
   moduleView.resultTag[0]=moduleView.resultTag[1]=moduleView.resultTag[2]=0;
   ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool requestWiFiModuleBlink() {
+  ++wifiBlinkCalls;
+  moduleActionStatus = MODULE_ACTION_WIFI_BLINK_SENT;
   needRedraw = true;
   return true;
 }
@@ -209,6 +215,14 @@ int main() {
   save("modules-crypto-result"); parity("Crypto demo result");
   press('D'); press('O'); assert(cryptoClearCalls==1 && moduleView.events==0);
   parity("Crypto clear result"); press('L');
+  moduleView.connected=true; moduleView.kind=MODULE_WIFI; moduleView.address=WIFI_MODULE_ADDRESS;
+  moduleView.version=1; moduleView.flags=WIFI_MODULE_FLAG_READY; moduleView.events=0;
+  ++moduleView.revision; moduleActionIndex=0; moduleActionStatus=MODULE_ACTION_NONE;
+  menuIndex=3; fresh(SCREEN_MAIN_MENU); save("home-wifi"); parity("WiFi module home menu");
+  fresh(SCREEN_MODULE_SCAN); save("modules-wifi"); parity("WiFi module connected");
+  press('O'); assert(wifiBlinkCalls==1 && moduleActionStatus==MODULE_ACTION_WIFI_BLINK_SENT);
+  parity("WiFi module blink status");
+  press('D'); press('O'); assert(currentScreen==SCREEN_WIFI_SCAN);
   fresh(SCREEN_BOARD_INFO); save("board-info"); clears=fullClears; press('O'); assert(fullClears==clears); parity("board refresh");
   for(int i=0;i<menuCount;++i) { menuIndex=i; fresh(SCREEN_MAIN_MENU); fresh(SCREEN_MENU_INFO); }
   std::cout << "PASS: UI bounds, navigation, state transitions, explicit execution, partial/full framebuffer parity\n";

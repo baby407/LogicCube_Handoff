@@ -15,7 +15,7 @@
 #define BTN_OK    15
 
 // Four-contact pogo module bus. Modules use 3.3 V I2C and identify themselves
-// with a fixed packet. The first supported module is the IR transceiver at 0x30.
+// with a fixed packet. IR, Crypto, and Wi-Fi identity modules are supported.
 #define MODULE_SDA_PIN 1
 #define MODULE_SCL_PIN 2
 #define MODULE_I2C_HZ 25000
@@ -30,6 +30,9 @@
 #define CRYPTO_MODULE_FLAG_SELF_TEST_PASS 0x01
 #define CRYPTO_MODULE_FLAG_RESULT_READY 0x02
 #define CRYPTO_MODULE_FLAG_SELF_TEST_FAIL 0x04
+#define WIFI_MODULE_ADDRESS 0x32
+#define WIFI_MODULE_COMMAND_BLINK_STATUS 0x01
+#define WIFI_MODULE_FLAG_READY 0x01
 
 constexpr bool logicCubePinsUnique() {
   constexpr int pins[] = {BTN_UP, BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_OK,
