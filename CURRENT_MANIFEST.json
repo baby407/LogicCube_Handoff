@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-10",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 149,
+  "file_count": 154,
   "files": [
     {
       "path": ".gitignore",
@@ -190,9 +190,24 @@
       "sha256": "4ddffc92a7895b601a978d50008987752d0825d69c562d542fe36de682bf9339"
     },
     {
+      "path": "project/circuit-diagrams/04-main-module-physical-switch.md",
+      "size": 3404,
+      "sha256": "e88c1f402b7f638eb5ea14b73bb6bfccf7886424f3bdacd7a105644b18d06dd1"
+    },
+    {
+      "path": "project/circuit-diagrams/05-main-module-wiring-guide-ko.md",
+      "size": 3861,
+      "sha256": "4d80acb17470e1a6c25a4318e61ba8282fdedff0a58047ca84f7eb89216a5876"
+    },
+    {
+      "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
+      "size": 1385,
+      "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b"
+    },
+    {
       "path": "project/circuit-diagrams/README.md",
-      "size": 1737,
-      "sha256": "eb2ec6c2bc26af2baa7b127a01ff105eb2fe8520422216ecd4c4f116ea5c3f50"
+      "size": 2324,
+      "sha256": "ecf9f2e961c79c41b62fcb1c1cbc4fff545f723be4ec2e10cfc51db948205eaf"
     },
     {
       "path": "project/design/ir-module-pogo-schematic.png",
@@ -208,6 +223,16 @@
       "path": "project/design/logiccube-ui.json",
       "size": 672,
       "sha256": "418efddb6989573fdb915b97ec4919b4227444838699bdbb1234b6e18a549772"
+    },
+    {
+      "path": "project/design/main-module-physical-switch-wiring-ko.png",
+      "size": 206641,
+      "sha256": "14d985c64f141cdb661075d6df558700705fe6715bcfef7e53d7b20f69bd73ef"
+    },
+    {
+      "path": "project/design/main-module-physical-switch-wiring-ko.svg",
+      "size": 10123,
+      "sha256": "f4fdac8a266e9886bbbcc7a74a583618b9de7f47fce31d8ab1e45d3c465fc639"
     },
     {
       "path": "project/docs/browser-preview-editor-spec.md",
