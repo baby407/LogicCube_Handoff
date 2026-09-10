@@ -26,6 +26,9 @@ build_snapshots/logiccube-ui-final/
 build_snapshots/logiccube-ui-v41/
 project/output/build-menu-redraw/
 project/output/ui-redesign/host/
+project/**/build/
+project/output/build-*/
+project/exports/
 
 # Machine-specific compilation database
 environment/compile_commands.original.json

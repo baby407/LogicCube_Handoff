@@ -27,7 +27,7 @@ public:
 #include "hardware_config.h"
 #include "ui_theme.h"
 #include "font5x7.h"
-#define FIRMWARE_VER "v4.1 UI"
+#define FIRMWARE_VER "v4.3 Crypto"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -69,11 +69,48 @@ void drawChar(int x, int y, char c, uint16_t color, uint16_t bg, int scale) {
 bool badUsbExecuted = false;
 bool keyUp=false, keyDown=false, keyLeft=false, keyRight=false, keyOk=false;
 #include "ui_screens.h"
-int wifiCalls=0, bleCalls=0, hidCalls=0;
+int wifiCalls=0, bleCalls=0, hidCalls=0, irTxCalls=0, irClearCalls=0;
+int cryptoCalls=0, cryptoClearCalls=0;
 void performWiFiScan() { ++wifiCalls; }
 void performBLEScan() { ++bleCalls; }
 void executeBadUSB() { ++hidCalls; badUsbExecuted=true; }
 uint32_t boardFreeHeap() { return 192 * 1024; }
+bool requestIRTestTransmission() {
+  ++irTxCalls;
+  moduleActionStatus = MODULE_ACTION_TX_SENT;
+  moduleView.flags |= IR_MODULE_FLAG_TX_TESTED;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool clearIRModuleActivity() {
+  ++irClearCalls;
+  moduleActionStatus = MODULE_ACTION_CLEARED;
+  moduleView.flags &= ~IR_MODULE_FLAG_ACTIVITY;
+  moduleView.events = 0;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool requestCryptoDemo() {
+  ++cryptoCalls;
+  moduleActionStatus = MODULE_ACTION_CRYPTO_STARTED;
+  moduleView.flags = CRYPTO_MODULE_FLAG_SELF_TEST_PASS | CRYPTO_MODULE_FLAG_RESULT_READY;
+  moduleView.events++;
+  moduleView.resultTag[0]=0x12; moduleView.resultTag[1]=0x34; moduleView.resultTag[2]=0x56;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool clearCryptoModuleState() {
+  ++cryptoClearCalls;
+  moduleActionStatus = MODULE_ACTION_CLEARED;
+  moduleView.flags = 0; moduleView.events = 0;
+  moduleView.resultTag[0]=moduleView.resultTag[1]=moduleView.resultTag[2]=0;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
 
 void press(char key) {
   keyUp=key=='U'; keyDown=key=='D'; keyLeft=key=='L'; keyRight=key=='R'; keyOk=key=='O';
@@ -151,7 +188,27 @@ int main() {
     if (stage==SCAN_RUNNING) { int calls=wifiCalls; press('O'); press('L'); assert(wifiCalls==calls && currentScreen==SCREEN_WIFI_SCAN); }
     press('R'); assert(currentScreen==SCREEN_WIFI_SCAN);
   }
-  fresh(SCREEN_MODULE_SCAN); save("modules"); press('O'); assert(currentScreen==SCREEN_MODULE_SCAN); press('L');
+  fresh(SCREEN_MODULE_SCAN); save("modules-empty");
+  press('O'); assert(currentScreen==SCREEN_MODULE_SCAN && irTxCalls==0);
+  moduleView.connected=true; moduleView.kind=MODULE_IR; moduleView.address=IR_MODULE_ADDRESS;
+  moduleView.version=1; ++moduleView.revision; needRedraw=true;
+  drawCurrentScreen(); save("modules-ir"); parity("IR module connected");
+  press('O'); assert(irTxCalls==1 && moduleActionStatus==MODULE_ACTION_TX_SENT);
+  parity("IR transmit status");
+  moduleView.flags|=IR_MODULE_FLAG_ACTIVITY; moduleView.events=7; ++moduleView.revision; needRedraw=true;
+  drawCurrentScreen(); parity("IR activity update");
+  press('D'); press('O'); assert(irClearCalls==1 && moduleView.events==0);
+  parity("IR clear status");
+  moduleView.connected=false; moduleView.kind=MODULE_NONE; moduleView.version=0; moduleView.flags=0;
+  ++moduleView.revision; needRedraw=true;
+  drawCurrentScreen(); parity("IR module disconnected");
+  moduleView.connected=true; moduleView.kind=MODULE_CRYPTO; moduleView.address=CRYPTO_MODULE_ADDRESS;
+  moduleView.version=1; ++moduleView.revision; moduleActionIndex=0; moduleActionStatus=MODULE_ACTION_NONE;
+  needRedraw=true; drawCurrentScreen(); save("modules-crypto"); parity("Crypto module connected");
+  press('O'); assert(cryptoCalls==1 && moduleActionStatus==MODULE_ACTION_CRYPTO_STARTED);
+  save("modules-crypto-result"); parity("Crypto demo result");
+  press('D'); press('O'); assert(cryptoClearCalls==1 && moduleView.events==0);
+  parity("Crypto clear result"); press('L');
   fresh(SCREEN_BOARD_INFO); save("board-info"); clears=fullClears; press('O'); assert(fullClears==clears); parity("board refresh");
   for(int i=0;i<menuCount;++i) { menuIndex=i; fresh(SCREEN_MAIN_MENU); fresh(SCREEN_MENU_INFO); }
   std::cout << "PASS: UI bounds, navigation, state transitions, explicit execution, partial/full framebuffer parity\n";

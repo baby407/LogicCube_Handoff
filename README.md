@@ -1,17 +1,21 @@
 # LogicCube
 
-ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 펌웨어, 브라우저 UI 미리보기, 테스트 및 하드웨어 참고 자료를 함께 관리하는 비공개 프로젝트다.
+ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨어, ATtiny85 포고핀 모듈, 브라우저 UI 미리보기, 테스트 및 하드웨어 참고 자료를 함께 관리하는 비공개 프로젝트다.
 
 ![LogicCube UI 화면 모음](project/output/ui-redesign/ui-contact-sheet.png)
 
 ## 현재 상태
 
-- 펌웨어 UI v4.1 구현: 2열 홈, 5개 버튼 이동, Wi-Fi/BLE 검색·상세, USB HID 데모, 보드 정보
+- 메인 펌웨어 v4.3 Crypto 구현: 2열 홈, 5개 버튼 이동, Wi-Fi/BLE 검색·상세, USB HID 데모, 보드 정보
 - Wi-Fi/BLE 상세 값 가독성 개선: RSSI·채널/주소·보안·BSSID는 3× 글꼴, 라벨·안내는 2× 글꼴
+- GPIO1/2의 3.3V I²C 포고핀 버스와 IR(0x30)·Crypto(0x31) 모듈 자동 인식 및 동적 메뉴 구현
+- ATtiny85 IR 송수신 모듈과 XTEA 교육용 암호 모듈 펌웨어, UNO ISP/포고핀 배선 문서 추가
 - 브라우저 미리보기 편집기 1~2단계 완료: 480×320 Canvas, 예제 상태, 디자인 속성 편집, 즉시 갱신, 픽셀 격자, 전후 비교
-- 자동 검증 완료: Node 테스트 28개, Python 테스트 5개, 화면 경계 및 픽셀 회귀 검사
-- ESP32 cached build 통과: Flash 1,198,011 bytes, 정적 RAM 77,512 bytes
-- 아직 수행하지 않음: 현재 v4.1의 보드 업로드·실물 검사, 편집기 3~4단계, 실제 모듈 버스 구현
+- 자동 검증 완료: Node 테스트 28개, Python 테스트 5개, v4.3 C++ 화면 경계·이동·부분 갱신 검사
+- ESP32 v4.3 빌드 통과 기록: Flash 1,228,303 bytes, 정적 RAM 78,936 bytes
+- 실물 확인: LCD와 버튼, IR 모듈 I²C 인식·시험 송신, 메인 펌웨어의 IR 자동 인식
+- 최신 상세 UI와 v4.3 모듈 기능을 합친 저장소 병합본은 재빌드 통과, 보드 재업로드는 아직 미수행
+- 현재 미해결: Crypto 모듈이 UNO ISP 선을 제거하면 인식되지 않는 독립 배선 문제
 
 상세한 최신 기록은 [CURRENT_STATE.md](CURRENT_STATE.md), 처음 이어서 작업할 때는 [START_HERE.md](START_HERE.md)를 확인한다.
 
@@ -20,11 +24,16 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 펌웨어, 브�
 | 경로 | 내용 |
 |---|---|
 | `project/LogicCube_main/` | 최신 Arduino 펌웨어와 UI 헤더 |
+| `project/ATtiny85_IR_Module/` | IR 포고핀 모듈 펌웨어 |
+| `project/ATtiny85_Crypto_Module/` | 암호 포고핀 모듈 펌웨어 |
+| `project/ESP32_IR_Module_Test/` | IR 모듈 단독 I²C 검사 스케치 |
+| `project/libraries/TinyWireS/` | ATtiny85 I²C 슬레이브 의존 라이브러리 |
 | `project/preview-editor/` | 브라우저 UI 미리보기 편집기와 Node 테스트 |
 | `project/design/` | UI 테마·레이아웃 JSON 원본 |
 | `project/tools/`, `project/tests/` | 생성·렌더링·빌드 검증 도구와 Python/C++ 테스트 |
 | `project/output/ui-redesign/` | UI PNG와 최신 빌드 검증 기록 |
 | `references/` | 배선 사진, UI 시안, 로그와 원본 참고 자료 |
+| `PROJECT_HISTORY_KO.md` | 초기 하드웨어 구성부터 v4.3 모듈 통합까지 작업 이력 |
 | `build_snapshots/logiccube-ui-host/` | 픽셀 회귀 검사용 기준 프레임 |
 
 ## 브라우저 미리보기 실행

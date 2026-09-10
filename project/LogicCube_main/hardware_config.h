@@ -14,16 +14,27 @@
 #define BTN_RIGHT  7
 #define BTN_OK    15
 
-// Module identification wiring/protocol is not confirmed.
-// Legacy GPIO13/14/16/17/18 inputs are intentionally not configured or read.
-#define ENABLE_MODULE_BUS 0
-#if ENABLE_MODULE_BUS
-#error "Confirm and implement the module bus before enabling it."
-#endif
+// Four-contact pogo module bus. Modules use 3.3 V I2C and identify themselves
+// with a fixed packet. The first supported module is the IR transceiver at 0x30.
+#define MODULE_SDA_PIN 1
+#define MODULE_SCL_PIN 2
+#define MODULE_I2C_HZ 25000
+#define IR_MODULE_ADDRESS 0x30
+#define IR_MODULE_COMMAND_CLEAR 0x01
+#define IR_MODULE_COMMAND_TEST_TX 0x02
+#define IR_MODULE_FLAG_ACTIVITY 0x01
+#define IR_MODULE_FLAG_TX_TESTED 0x02
+#define CRYPTO_MODULE_ADDRESS 0x31
+#define CRYPTO_MODULE_COMMAND_CLEAR 0x01
+#define CRYPTO_MODULE_COMMAND_RUN_DEMO 0x10
+#define CRYPTO_MODULE_FLAG_SELF_TEST_PASS 0x01
+#define CRYPTO_MODULE_FLAG_RESULT_READY 0x02
+#define CRYPTO_MODULE_FLAG_SELF_TEST_FAIL 0x04
 
 constexpr bool logicCubePinsUnique() {
   constexpr int pins[] = {BTN_UP, BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_OK,
-                          TFT_SCK, TFT_MOSI, TFT_RST, TFT_DC};
+                          TFT_SCK, TFT_MOSI, TFT_RST, TFT_DC,
+                          MODULE_SDA_PIN, MODULE_SCL_PIN};
   for (unsigned i = 0; i < sizeof(pins) / sizeof(pins[0]); ++i)
     for (unsigned j = i + 1; j < sizeof(pins) / sizeof(pins[0]); ++j)
       if (pins[i] == pins[j]) return false;

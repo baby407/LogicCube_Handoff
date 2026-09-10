@@ -10,6 +10,14 @@ enum ScreenState {
   SCREEN_WIFI_DETAIL, SCREEN_BLE_DETAIL
 };
 enum ScanStage { SCAN_IDLE, SCAN_RUNNING, SCAN_READY, SCAN_FAILED };
+enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO };
+enum ModuleActionStatus {
+  MODULE_ACTION_NONE,
+  MODULE_ACTION_TX_SENT,
+  MODULE_ACTION_CRYPTO_STARTED,
+  MODULE_ACTION_CLEARED,
+  MODULE_ACTION_FAILED
+};
 constexpr int SCAN_MAX = 6;
 struct ScanEntry {
   String name;
@@ -26,6 +34,16 @@ struct ScanView {
   unsigned revision = 0;
   ScanStage stage = SCAN_IDLE;
 };
+struct ModuleView {
+  bool connected = false;
+  ModuleKind kind = MODULE_NONE;
+  uint8_t address = IR_MODULE_ADDRESS;
+  uint8_t version = 0;
+  uint8_t flags = 0;
+  uint8_t events = 0;
+  uint8_t resultTag[3] = {0, 0, 0};
+  unsigned revision = 0;
+};
 struct RenderCache {
   int selected = -1;
   int page = -1;
@@ -41,6 +59,9 @@ bool needRedraw = true;
 RenderCache renderCache;
 ScanView wifiScan;
 ScanView bleScan;
+ModuleView moduleView;
+int moduleActionIndex = 0;
+ModuleActionStatus moduleActionStatus = MODULE_ACTION_NONE;
 int menuIndex = 0;
 constexpr int menuCount = 5;
 const char* menuTitles[menuCount] = {
@@ -53,10 +74,10 @@ const char* menuDescriptions[menuCount][3] = {
   {"Find nearby networks.", "Compare signal strength.", "Read channel and security."},
   {"Find advertising devices.", "Compare signal strength.", "Read names and addresses."},
   {"See keyboard input in action.", "Choose a harmless demo.", "Use your practice PC only."},
-  {"Module bus is planned.", "Pin map is not confirmed.", "No detection is performed."},
+  {"Connect a pogo module.", "Auto detection is active.", "Use installed module tools."},
   {"Review board and firmware.", "Check display and buttons.", "View available memory."}
 };
-const char* menuBadges[menuCount] = {"2.4 GHz", "Bluetooth LE", "MANUAL", "PLANNED", "ESP32-S3"};
+const char* menuBadges[menuCount] = {"2.4 GHz", "Bluetooth LE", "MANUAL", "AUTO DETECT", "ESP32-S3"};
 const ScreenState menuScreens[menuCount] = {
   SCREEN_WIFI_SCAN, SCREEN_BLE_SCAN, SCREEN_BADUSB, SCREEN_MODULE_SCAN, SCREEN_BOARD_INFO
 };
@@ -71,6 +92,10 @@ void performWiFiScan();
 void performBLEScan();
 void executeBadUSB();
 uint32_t boardFreeHeap();
+bool requestIRTestTransmission();
+bool clearIRModuleActivity();
+bool requestCryptoDemo();
+bool clearCryptoModuleState();
 
 String asciiText(const String &value) {
   String result;
@@ -169,9 +194,18 @@ void drawHomeRow(int index) {
     fillRect(x, y, 4, UiTheme::homeRowHeight, C_ACCENT);
     drawText(x + 8, y + 12, ">", C_ACCENT, bg, UiTheme::nameScale);
   }
-  uiText(x + 30, y + 12, menuTitles[index], selected ? C_ACCENT : C_WHITE,
-         bg, UiTheme::nameScale, index == 3 ? 104 : UiTheme::homeListWidth - 36);
-  if (index == 3) drawBadge(x + UiTheme::homeListWidth - 60, y + 11, "PLANNED", C_WARNING, bg);
+  const String title = index == 3 && moduleView.kind == MODULE_IR ? "IR Module" :
+                       index == 3 && moduleView.kind == MODULE_CRYPTO ? "Crypto Module" : menuTitles[index];
+  uiText(x + 30, y + 12, title, selected ? C_ACCENT : C_WHITE,
+         bg, UiTheme::nameScale,
+         index == 3 && moduleView.connected ? UiTheme::homeListWidth - 36 :
+         index == 3 ? 104 : UiTheme::homeListWidth - 36);
+  if (index == 3 && !moduleView.connected) {
+    const String badge = "AUTO";
+    const int badgeWidth = badge.length() * 6 + 12;
+    drawBadge(x + UiTheme::homeListWidth - badgeWidth - 6, y + 11, badge,
+              C_MUTED, bg);
+  }
 }
 
 void drawHomeDescription() {
@@ -182,12 +216,29 @@ void drawHomeDescription() {
   fillRect(x, y, w, h, C_BG);
   drawFastVLine(x - 5, y, h, C_LINE);
   uiText(x + 10, y + 10, menuCategories[menuIndex], C_ACCENT, C_BG, 1, w - 20);
-  uiText(x + 10, y + 36, menuTitles[menuIndex], C_WHITE, C_BG, UiTheme::titleScale, w - 20);
-  for (int line = 0; line < 3; ++line)
-    uiText(x + 10, y + 80 + line * 20, menuDescriptions[menuIndex][line], C_MUTED, C_BG, 1, w - 20);
+  const String title = menuIndex == 3 && moduleView.kind == MODULE_IR ? "IR Module" :
+                       menuIndex == 3 && moduleView.kind == MODULE_CRYPTO ? "Crypto Module" : menuTitles[menuIndex];
+  uiText(x + 10, y + 36, title, C_WHITE, C_BG, UiTheme::titleScale, w - 20);
+  if (menuIndex == 3 && moduleView.connected) {
+    if (moduleView.kind == MODULE_IR) {
+      uiText(x + 10, y + 80, "IR module connected.", C_ACCENT, C_BG, 1, w - 20);
+      uiText(x + 10, y + 100, "Receive IR activity.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 120, "Send a 38 kHz test.", C_MUTED, C_BG, 1, w - 20);
+    } else {
+      uiText(x + 10, y + 80, "Crypto module connected.", C_ACCENT, C_BG, 1, w - 20);
+      uiText(x + 10, y + 100, "Run an XTEA cipher demo.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 120, "Verify the result tag.", C_MUTED, C_BG, 1, w - 20);
+    }
+  } else {
+    for (int line = 0; line < 3; ++line)
+      uiText(x + 10, y + 80 + line * 20, menuDescriptions[menuIndex][line], C_MUTED, C_BG, 1, w - 20);
+  }
   if (menuIndex == 0) drawWifiMark(x + w - 52, y + 148);
   if (menuIndex == 2) drawKeyboardMark(x + w - 48, y + 146, C_ACCENT, C_BG);
-  drawBadge(x + 10, y + h - 24, menuBadges[menuIndex], menuIndex == 3 ? C_WARNING : C_ACCENT, C_BG);
+  const String badge = menuIndex == 3 && moduleView.kind == MODULE_IR ? "IR ONLINE" :
+                       menuIndex == 3 && moduleView.kind == MODULE_CRYPTO ? "CRYPTO ONLINE" : menuBadges[menuIndex];
+  drawBadge(x + 10, y + h - 24, badge,
+            menuIndex == 3 && !moduleView.connected ? C_MUTED : C_ACCENT, C_BG);
   textRight(x + w - 4, y + h - 17, "OK OPEN", C_WHITE, C_BG, 1, 48);
 }
 
@@ -196,24 +247,102 @@ void drawMainMenu(bool full) {
     beginScreen("MAIN MENU");
     drawBottomBar("UP/DOWN Move", "RIGHT Info", "OK Open");
   }
-  if (full || renderCache.selected != menuIndex) {
+  const bool moduleChanged = renderCache.revision != moduleView.revision;
+  if (full || renderCache.selected != menuIndex || moduleChanged) {
     for (int i = 0; i < menuCount; ++i)
-      if (full || i == menuIndex || i == renderCache.selected) drawHomeRow(i);
+      if (full || i == menuIndex || i == renderCache.selected || (moduleChanged && i == 3)) drawHomeRow(i);
     drawHomeDescription();
   }
   renderCache.selected = menuIndex;
+  renderCache.revision = moduleView.revision;
+}
+
+void drawModuleActionRow(int index, int y, const String &label) {
+  const bool selected = index == moduleActionIndex;
+  const uint16_t bg = selected ? C_PANEL_HI : C_PANEL;
+  fillRect(24, y, 432, 40, bg);
+  drawRect(24, y, 432, 40, selected ? C_ACCENT : C_LINE);
+  if (selected) {
+    fillRect(24, y, 4, 40, C_ACCENT);
+    drawText(34, y + 12, ">", C_ACCENT, bg, 2);
+  }
+  uiText(58, y + 12, label, selected ? C_ACCENT : C_WHITE, bg, 2, 330);
+}
+
+String moduleScreenTitle() {
+  if (moduleView.kind == MODULE_IR) return "IR Module";
+  if (moduleView.kind == MODULE_CRYPTO) return "Crypto Module";
+  return "Modules";
+}
+
+String hexByte(uint8_t value) {
+  const char digits[] = "0123456789ABCDEF";
+  String result;
+  result += digits[(value >> 4) & 0x0F];
+  result += digits[value & 0x0F];
+  return result;
 }
 
 void drawModuleScan(bool full) {
-  if (!full) return;
-  beginScreen("Modules");
-  drawBottomBar("LEFT Back", "", "");
-  drawBadge(24, 58, "PLANNED", C_WARNING, C_BG);
-  drawText(24, 104, "Module bus not configured.", C_WHITE, C_BG, 2);
-  drawText(24, 144, "Pin map and protocol are not confirmed.", C_MUTED, C_BG, 1);
-  drawText(24, 164, "No module GPIO is configured or read.", C_MUTED, C_BG, 1);
-  drawRect(24, 206, 432, 48, C_LINE);
-  drawText(40, 226, "Planned: NFC / Radio / GPS / Crypto", C_MUTED, C_BG, 1);
+  const bool changed = full || renderCache.revision != moduleView.revision ||
+                       renderCache.selected != moduleActionIndex ||
+                       renderCache.status != moduleActionStatus;
+  if (!changed) return;
+  if (full) beginScreen(moduleScreenTitle());
+  else drawTopBar(moduleScreenTitle());
+  fillRect(0, UiTheme::headerHeight, TFT_W,
+           TFT_H - UiTheme::headerHeight - UiTheme::footerHeight, C_BG);
+
+  if (!moduleView.connected) {
+    drawBadge(24, 54, "WAITING", C_MUTED, C_BG);
+    drawText(24, 94, "No module connected.", C_WHITE, C_BG, 2);
+    drawText(24, 132, "Attach a module to the 4-pin pogo port.", C_MUTED, C_BG, 1);
+    drawText(24, 154, "3.3V / GND / SDA / SCL", C_ACCENT, C_BG, 1);
+    drawRect(24, 194, 432, 58, C_LINE);
+    drawText(40, 211, "The menu updates automatically.", C_MUTED, C_BG, 1);
+    drawText(40, 231, "Current supported module: IR", C_MUTED, C_BG, 1);
+    drawBottomBar("LEFT Back", "Auto detecting", "");
+  } else {
+    drawBadge(24, 48, "CONNECTED", C_ACCENT, C_BG);
+    drawText(24, 76, moduleView.kind == MODULE_IR ? "IR Transceiver" : "XTEA Demo Engine",
+             C_WHITE, C_BG, 2);
+    drawText(24, 100,
+             String(moduleView.kind == MODULE_IR ? "I2C 0x30   Protocol v" : "I2C 0x31   Protocol v") +
+             String(moduleView.version), C_MUTED, C_BG, 1);
+
+    drawRect(24, 120, 432, 46, C_LINE);
+    if (moduleView.kind == MODULE_IR) {
+      drawText(38, 134, (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? "IR SEEN" : "IR IDLE",
+               (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? C_ACCENT : C_MUTED, C_BG, 2);
+      textRight(442, 134, String("EVENTS ") + String(moduleView.events), C_WHITE, C_BG, 2, 180);
+    } else {
+      const bool passed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_PASS;
+      const bool failed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_FAIL;
+      drawText(38, 128, failed ? "SELF TEST FAIL" : passed ? "SELF TEST PASS" : "READY",
+               failed ? C_DANGER : passed ? C_ACCENT : C_MUTED, C_BG, 1);
+      textRight(442, 128, String("OPS ") + String(moduleView.events), C_WHITE, C_BG, 1, 100);
+      const String tag = String("TAG ") + hexByte(moduleView.resultTag[0]) + " " +
+                         hexByte(moduleView.resultTag[1]) + " " + hexByte(moduleView.resultTag[2]);
+      drawText(38, 148, (moduleView.flags & CRYPTO_MODULE_FLAG_RESULT_READY) ? tag : "TAG -- -- --",
+               C_MUTED, C_BG, 1);
+    }
+
+    drawModuleActionRow(0, 176,
+                        moduleView.kind == MODULE_IR ? "Send IR Test" : "Run Cipher Demo");
+    drawModuleActionRow(1, 224,
+                        moduleView.kind == MODULE_IR ? "Clear Activity" : "Clear Results");
+
+    const char *message = moduleActionStatus == MODULE_ACTION_TX_SENT ? "IR test command sent." :
+                          moduleActionStatus == MODULE_ACTION_CRYPTO_STARTED ? "Cipher demo command sent." :
+                          moduleActionStatus == MODULE_ACTION_CLEARED ? "Module results cleared." :
+                          moduleActionStatus == MODULE_ACTION_FAILED ? "Command failed; check pogo pins." : "Ready.";
+    drawText(24, 270, message,
+             moduleActionStatus == MODULE_ACTION_FAILED ? C_DANGER : C_MUTED, C_BG, 1);
+    drawBottomBar("LEFT Back", "UP/DOWN Select", "OK Run");
+  }
+  renderCache.revision = moduleView.revision;
+  renderCache.selected = moduleActionIndex;
+  renderCache.status = moduleActionStatus;
 }
 
 void drawBadUSBScreen(bool full) {
@@ -357,10 +486,27 @@ void drawMenuInfo(bool full) {
   if (!full) return;
   beginScreen("About this activity");
   drawBottomBar("LEFT Back", "", "OK Open");
-  uiText(24, 58, menuTitles[menuIndex], C_WHITE, C_BG, 2, 432);
-  drawBadge(24, 98, menuIndex == 3 ? "PLANNED" : "IMPLEMENTED", menuIndex == 3 ? C_WARNING : C_ACCENT, C_BG);
-  for (int line = 0; line < 3; ++line)
-    uiText(24, 142 + line * 26, menuDescriptions[menuIndex][line], C_MUTED, C_BG, 1, 432);
+  const String title = menuIndex == 3 && moduleView.kind == MODULE_IR ? "IR Module" :
+                       menuIndex == 3 && moduleView.kind == MODULE_CRYPTO ? "Crypto Module" : menuTitles[menuIndex];
+  uiText(24, 58, title, C_WHITE, C_BG, 2, 432);
+  drawBadge(24, 98, menuIndex == 3 ?
+            (moduleView.kind == MODULE_IR ? "IR ONLINE" :
+             moduleView.kind == MODULE_CRYPTO ? "CRYPTO ONLINE" : "AUTO DETECT") : "IMPLEMENTED",
+            menuIndex == 3 && !moduleView.connected ? C_MUTED : C_ACCENT, C_BG);
+  if (menuIndex == 3 && moduleView.connected) {
+    if (moduleView.kind == MODULE_IR) {
+      uiText(24, 142, "IR transceiver detected at I2C 0x30.", C_ACCENT, C_BG, 1, 432);
+      uiText(24, 168, "Read activity and event count.", C_MUTED, C_BG, 1, 432);
+      uiText(24, 194, "Send a 38 kHz transmitter test.", C_MUTED, C_BG, 1, 432);
+    } else {
+      uiText(24, 142, "Crypto module detected at I2C 0x31.", C_ACCENT, C_BG, 1, 432);
+      uiText(24, 168, "Run the XTEA round-trip self test.", C_MUTED, C_BG, 1, 432);
+      uiText(24, 194, "Read operation count and result tag.", C_MUTED, C_BG, 1, 432);
+    }
+  } else {
+    for (int line = 0; line < 3; ++line)
+      uiText(24, 142 + line * 26, menuDescriptions[menuIndex][line], C_MUTED, C_BG, 1, 432);
+  }
   uiText(24, 246, menuIndex == 2 ? "OK opens the demo menu; it does not run it." :
          "OK opens the activity screen.", C_MUTED, C_BG, 1, 432);
 }
@@ -372,14 +518,19 @@ void drawBoardInfo(bool full) {
     drawText(24, 54, "LogicCube Hardware", C_WHITE, C_BG, 2);
     drawRect(24, 86, 432, 182, C_LINE);
     const char* labels[] = {"Board", "Firmware", "Display", "Buttons", "Module bus", "Power", "Free heap"};
-    const char* values[] = {"ESP32-S3 N16R8", FIRMWARE_VER, "ILI9488 480x320", "4/5/6/7/15", "PLANNED", "Physical switch"};
+    const char* values[] = {"ESP32-S3 N16R8", FIRMWARE_VER, "ILI9488 480x320", "4/5/6/7/15", "I2C GPIO1/2", "Physical switch"};
     for (int i = 0; i < 7; ++i) {
       drawText(40, 102 + i * 23, labels[i], C_MUTED, C_BG, 1);
-      if (i < 6) drawText(176, 102 + i * 23, values[i], i == 4 ? C_WARNING : C_WHITE, C_BG, 1);
+      if (i < 6) drawText(176, 102 + i * 23, values[i], C_WHITE, C_BG, 1);
     }
   }
+  fillRect(300, 194, 136, 8, C_BG);
+  textRight(436, 194, moduleView.kind == MODULE_IR ? "IR ONLINE" :
+            moduleView.kind == MODULE_CRYPTO ? "CRYPTO ONLINE" : "READY",
+            moduleView.connected ? C_ACCENT : C_MUTED, C_BG, 1, 120);
   fillRect(176, 240, 260, 8, C_BG);
   drawText(176, 240, String(boardFreeHeap() / 1024) + " KB", C_ACCENT, C_BG, 1);
+  renderCache.revision = moduleView.revision;
 }
 
 void drawCurrentScreen() {
@@ -449,7 +600,26 @@ void handleCurrentScreen() {
       else if (keyOk) goToScreen(menuScreens[menuIndex]);
       break;
     case SCREEN_MODULE_SCAN:
-      if (keyLeft) goToScreen(SCREEN_MAIN_MENU);
+      if (keyLeft) {
+        moduleActionStatus = MODULE_ACTION_NONE;
+        goToScreen(SCREEN_MAIN_MENU);
+      } else if (moduleView.connected) {
+        const int next = movedIndex(moduleActionIndex, 2);
+        if (next != moduleActionIndex) {
+          moduleActionIndex = next;
+          moduleActionStatus = MODULE_ACTION_NONE;
+          needRedraw = true;
+        }
+        if (keyOk) {
+          if (moduleView.kind == MODULE_IR) {
+            if (moduleActionIndex == 0) requestIRTestTransmission();
+            else clearIRModuleActivity();
+          } else if (moduleView.kind == MODULE_CRYPTO) {
+            if (moduleActionIndex == 0) requestCryptoDemo();
+            else clearCryptoModuleState();
+          }
+        }
+      }
       break;
     case SCREEN_BOARD_INFO:
       if (keyLeft) goToScreen(SCREEN_MAIN_MENU);

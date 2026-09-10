@@ -1,102 +1,141 @@
-# LogicCube 인수인계 상태
+# LogicCube 현재 상태
 
-기준일: 2026-09-10. 이 기록 이후의 변경은 최신 사용자 설명과 실제 파일로 다시 확인한다.
+기준일: 2026-09-10. 판단 우선순위는 이 문서, 실제 `project/` 소스, 최신 사용자 실물 보고, 과거 참고 자료 순이다.
 
-## 2026-09-10 GitHub 동기화 업데이트
+## 현재 결론
 
-- GitHub 비공개 저장소 `baby407/LogicCube_Handoff`를 생성하고 로컬 `main`을 `origin/main`에 연결했다.
-- 첫 커밋에는 소스, 테스트, 문서, UI 기준 이미지와 하드웨어 참고 자료를 포함했다. 재생성 가능한 빌드 캐시·중간 파일·바이너리와 PC별 컴파일 데이터베이스는 `.gitignore`로 제외한다.
-- 두 PC를 동시에 사용하지 않는 전제에서 작업 시작 전 `git pull --ff-only`, 종료 후 `git add -A` → `git commit` → `git push` 순서를 사용한다. 세부 절차는 `GITHUB_SYNC_KO.md`에 있다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.3 Crypto 통합본**이다. 별도 작업 폴더의 IR/Crypto 기능과 저장소의 더 최신인 Wi-Fi/BLE 상세 3× 글꼴 개선을 병합했다.
+- ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
+- GPIO1(SDA)·GPIO2(SCL), 3.3V, GND의 4접점 포고핀 I²C 버스가 구현되어 있다.
+- IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`로 식별한다.
+- IR 모듈의 단독 I²C 통신, 시험 송신, 메인 UI 자동 인식은 사용자가 실물에서 성공을 확인했다.
+- Crypto 모듈 코드와 메인 UI 통합은 빌드·PC UI 테스트를 통과했다. 그러나 현재 실물은 UNO ISP의 D10~D13을 제거하면 Crypto 모듈이 사라지는 배선 문제가 남아 있어 독립 동작은 아직 통과로 기록하지 않는다.
 
-## 2026-09-08 후속 개발 업데이트
+## 하드웨어 기준
 
-- `project/preview-editor/` 1~2단계가 구현되었다. 480×320 Canvas, 전체 화면·검색 상태 예제, 5개 버튼/키보드 이동, 검색 중 입력 잠금, 외부 작동 없는 USB 모의 실행, 제한된 속성 패널, 즉시 갱신, 픽셀 격자와 변경 전후 비교를 포함한다.
-- 브라우저 디자인 검증을 포함한 Node 검사 28개와 보관된 C++ 프레임버퍼 14개의 픽셀 비교가 통과했다. 실행·검증 방법은 `project/preview-editor/README.md`에 있다.
-- Wi-Fi/BLE 상세의 라벨·안내문은 2×를 유지하고 RSSI·채널/주소·보안·BSSID 실제 값은 3×로 확대했다. 값 영역은 x=144, 폭 312px로 잡아 17자 주소를 유지한다. 변경 후 브라우저/Node 검증과 480×320 경계 검사, ESP32 cached build가 통과했으며 업로드·실물 검사는 수행하지 않았다.
-- 다음은 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행·변경 목록이며, 4단계 자동 교차 검증과 펌웨어 적용 안내가 그 뒤에 남아 있다. 편집기는 실제 장치와 연결하지 않고 예제 데이터와 USB 모의 실행을 유지한다.
-- `MANIFEST.json`은 2026-09-07 인수인계 패키지의 무결성 기록이다. 이 후속 개발의 새 파일과 의도적으로 수정한 문서는 포함하지 않는다.
+### 메인 보드와 화면
 
-## 마지막으로 완료한 사용자 요청
-
-사용자가 선택한 “LogicCube UI 제안” 이미지의 구성을 실제 펌웨어에 반영하고, 전용 브라우저 미리보기 편집기의 1~2단계를 구현·검증했다.
-
-- 현재 펌웨어: `project/LogicCube_main/LogicCube_main.ino`, v4.1 UI.
-- 주요 UI: 청록색 선택 강조, 2열 홈, 큰 메뉴·RSSI·주소·하단 조작 안내, 3행 검색 결과, 상세 화면. Wi-Fi/BLE 상세 라벨·안내문은 2×, 실제 값은 3× 글꼴로 표시한다.
-- 메뉴 내부 이동은 부분 갱신. 화면 전환은 전체 그리기이므로 SPI 표시 과정이 보일 수 있다.
-- 모듈은 PLANNED. 임의의 GPIO13 감지 및 구형 모듈 GPIO 읽기를 중단했다.
-- UI 값은 JSON → 검증 생성기 → `ui_theme.h`로 연결했다.
-- 브라우저 편집기 1~2단계가 완료되었다. 속성 편집·즉시 갱신·픽셀 격자·변경 전후 비교·브라우저 검증을 사용할 수 있고, JSON 입출력과 저장·변경 이력은 3단계로 남아 있다.
-
-## 사용자에게서 확인된 실제 하드웨어 상황
-
-초기에 LCD 흰 화면 문제가 있었고, 이후 사용자가 화면이 정상 표시된다고 보고했다. 마지막 전원 구성 보고는 USB만 연결한 상태였다.
-
-버튼을 누를 때 화면이 리셋되는 것처럼 보인다는 보고와 동영상이 있었다. 이전 작업에서는 메뉴 전체 다시 그리기에 따른 깜빡임으로 분석해 선택 변경 부분 갱신을 적용했다. 이후 v4.1에서도 부분 갱신을 유지·확장했다. 이것이 모든 전원·리셋 문제를 배제한다는 뜻은 아니므로 이후 증상은 새 로그로 판단한다.
-
-현재 v4.1은 코드·PC 테스트·ESP32 빌드 검증까지 완료했으며, 해당 버전을 보드에 업로드하거나 실물로 검사하지 않았다.
-
-## 소프트웨어 검증 결과
-
-| 항목 | 결과 |
+| 신호 | 연결 |
 |---|---|
-| JSON 기본값 검증 및 헤더 재생성 일치 | 통과 |
-| Python 단위 검사 5개 | 통과 |
-| 실제 C++ UI의 PC 렌더링·화면 경계 | 통과 |
-| Wi-Fi/BLE 상세 라벨·안내문 2×, 실제 값 3× 및 480×320 경계 | 통과 |
-| 브라우저/Node 렌더링 및 C++ 스냅샷 픽셀 비교 | 통과 |
-| 버튼 이동·목록 순환·페이지 전환·상세 복귀 | 통과 |
-| 명시적 OK 실행·선택 변경 후 실행 상태 초기화 | 모의 동작 검사 통과 |
-| 부분 렌더링과 전체 렌더링의 픽셀 비교 | 통과 |
-| 기존 LCD·입력·HID 함수 24개의 내용 보존 비교 | 통과 |
-| ESP32 새 스케치 및 모든 헤더 컴파일 | 통과 |
-| 기존 동일 설정 코어·라이브러리 객체와 cached link | 통과 |
-| ESP32 앱 바이너리 생성·최종 소스 해시 확인 | 통과 |
-| Arduino CLI 전체 전처리 | 라이브러리 탐색 중 중단, 완료 아님 |
-| 보드 업로드 및 v4.1 실물 검사 | 미수행 |
+| TFT SCK | ESP32-S3 GPIO9 |
+| TFT MOSI | GPIO10 |
+| TFT RESET | GPIO11 |
+| TFT DC/RS | GPIO12 |
+| TFT CS | GND |
+| TFT VCC | 5V |
+| TFT GND | GND |
+| TFT LED/BLK | 3.3V |
+| UP/DOWN/LEFT/RIGHT/OK | GPIO4/5/6/7/15 → 버튼 → GND |
 
-최종 기록: `project/output/ui-redesign/build-verification.json`.
+메인 보드는 ESP32-S3 N16R8 계열이고 화면은 ILI9488 480×320이다. 마지막 전원 보고는 메인 보드 USB 전원이다.
 
-- Arduino-ESP32: 3.3.8.
-- Flash 사용: 1,198,011 / 1,310,720 bytes.
-- 정적 RAM 사용: 77,512 bytes.
-- 빌드 방식: 새 스케치 컴파일 + 동일 설정 캐시 코어/라이브러리 링크. clean build 아님.
-- 기존 FQBN: `esp32:esp32:esp32s3:UploadSpeed=115200,USBMode=hwcdc,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=240,FlashMode=qio,FlashSize=4M,PartitionScheme=default,DebugLevel=none,PSRAM=opi,LoopCore=1,EventsCore=1,EraseFlash=none,JTAGAdapter=default,ZigbeeMode=default`.
+### 포고핀 모듈 버스
 
-물리 N16R8과 기존 Flash 4MB/default 파티션 설정을 혼동하지 않는다. 이 UI 작업에서는 USB 모드와 파티션을 변경하지 않았다. 실제 HID 인식은 보드 USB 설정·연결 포트에서 확인이 필요하다.
+| 포고핀 | ESP32-S3 | ATtiny85 실제 핀 |
+|---|---|---|
+| 1 | 3.3V | 8 VCC |
+| 2 | GND | 4 GND |
+| 3 | GPIO1 SDA | 5 PB0/SDA |
+| 4 | GPIO2 SCL | 7 PB2/SCL |
 
-## 코드 구조
+- 버스 속도: 25kHz.
+- SDA와 SCL은 각각 `4.7kΩ → 3.3V` 풀업을 사용한다.
+- ATtiny85 실제 1번 RESET은 `10kΩ → 3.3V` 풀업을 사용한다.
+- 실제 8번 VCC와 4번 GND 가까이에 0.1µF 디커플링 캐패시터를 권장한다.
+- 전원 입구에는 10~100µF 전해 캐패시터를 사용할 수 있으며 `+ → 3.3V`, `- → GND`다.
+- 프로그래밍이 끝난 뒤 UNO의 5V/GND/D10/D11/D12/D13을 모두 제거한다. UNO 5V 신호와 ESP32 3.3V 버스를 동시에 연결하지 않는다.
 
-| 파일 | 역할 |
+## 구현된 펌웨어
+
+### 메인 펌웨어 v4.3
+
+- 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
+- 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
+- Wi-Fi 수동 탐색과 BLE 광고 탐색, 최대 6개 결과 및 상세 화면.
+- Notepad/CMD Ping USB HID 교육 데모는 명시적 OK 입력에서만 실행한다.
+- 0.5초마다 IR/Crypto 주소를 확인하고 유효한 식별 패킷을 검사한다.
+- 모듈이 연결되면 홈 메뉴 `Modules`가 `IR Module` 또는 `Crypto Module`로 바뀐다.
+- 세 번 연속 응답 실패 시 약 1.5초 뒤 연결 해제로 반영한다.
+
+### IR 모듈
+
+- 소스: `project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino`.
+- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x30`.
+- 상태 패킷: `4C 49 version flags eventCount` 5바이트.
+- `0x02`: PB1/S8050을 통한 38kHz 시험 패턴 송신.
+- `0x01`: 수신 활동 플래그와 이벤트 수 초기화.
+- PB3에서 KY-022 입력, PB4에서 선택 상태 LED를 처리한다.
+
+### Crypto 모듈
+
+- 소스: `project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino`.
+- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x31`.
+- 상태 패킷: `4C 43 version flags operationCount tag[3]` 8바이트.
+- `0x10`: 공개 데모 키로 XTEA 암호화·복호화 왕복 자체 검사를 실행한다.
+- `0x01`: 결과, 횟수와 TAG를 초기화한다.
+- 키는 교육용 공개 값이며 보안 키 저장소로 사용하지 않는다.
+
+## 실제 하드웨어에서 확인된 사실
+
+| 항목 | 상태 | 근거 |
+|---|---|---|
+| LCD 표시 | TESTED | 초기 흰 화면 이후 사용자가 정상 화면을 확인 |
+| 5개 버튼 | TESTED | 메뉴 이동 확인. 초기 리셋처럼 보인 현상은 전체 다시 그리기였고 부분 갱신 적용 |
+| ATtiny85 기본 프로그래밍 | TESTED | PB4 일반 LED 점멸 코드 동작 확인 |
+| IR LED와 KY-022 기초 회로 | TESTED | 일반 LED/IR LED 교체 시험과 KY-022 내장 LED 반응 확인 |
+| IR 모듈 I²C | TESTED | `CONNECTED version=1 IR=IDLE events=0 TX=READY` 반복 출력 확인 |
+| IR 시험 송신 | TESTED | `t` 명령 뒤 `IR test command sent`, `TX=TESTED`, KY-022 LED 점멸 확인 |
+| 메인 펌웨어 IR 자동 인식 | TESTED | 포고핀 연결 시 IR 기능이 추가되는 것을 사용자가 확인 |
+| Crypto 소스 업로드 | PARTIAL | 2184 bytes/8192, RAM 112/512 컴파일 성공. ISP 서명은 정상/오류 사례가 혼재 |
+| Crypto 독립 포고핀 동작 | BLOCKED | UNO D10~D13 연결 시에만 Crypto Module이 나타남. RESET/SDA/SCL 풀업 또는 접촉 문제 확인 필요 |
+
+`Device signature = 1E 93 0B`는 정상 ATtiny85 응답이다. `00 FF 00`, `FF 00 FF`, `00 00 FF`는 업로드 성공이 아니며 ISP 배선·접촉·주변 회로 간섭을 확인한다. `-F` 강제 업로드는 사용하지 않는다.
+
+## 소프트웨어 검증
+
+2026-09-10 저장소 반영 후 실행한 결과:
+
+| 검사 | 결과 |
 |---|---|
-| `LogicCube_main.ino` | LCD 직접 SPI 드라이버, 버튼·시리얼 입력, 무선 검색, 기존 HID 데모, setup/loop |
-| `hardware_config.h` | 확정 핀, 화면 크기, 8MHz SPI, 모듈 비활성화, 핀 충돌 정적 검사 |
-| `font5x7.h` | 기존 비트맵 ASCII 폰트 |
-| `ui_theme.h` | 생성된 색상·배치 상수 |
-| `ui_screens.h` | 화면 모델, 화면 그리기, 5개 버튼 이동 규칙 |
-| `design/logiccube-ui.json` | 디자인 원본 |
-| `tools/generate_ui_theme.py` | 입력 검증, RGB565 변환, 원자적 헤더 교체 |
-| `tools/test_ui.py`, `tests/ui_host.cpp` | 실제 UI를 PC 프레임버퍼로 실행하고 PNG 저장 |
-| `tools/build_ui_cached.py` | 이전 PC 캐시를 사용하는 빌드 검증 보조 도구 |
+| 브라우저 편집기 Node 테스트 | 28/28 통과 |
+| Python 디자인/생성기 테스트 | 5/5 통과 |
+| `generate_ui_theme.py --check` | 통과 |
+| v4.3 C++ UI 경계·이동·부분/전체 렌더링 동등성 | 통과 |
+| C++ 테스트의 한글 작업 경로 직접 링크 | MinGW 경로 인코딩으로 실패 |
+| 같은 C++ 테스트의 ASCII 임시 경로 실행 | 통과 |
 
-Wi-Fi는 passive 스캔, BLE는 광고 검색이다. 둘 다 현재 동기식이다. Wi-Fi/BLE는 최대 6개를 보관하며 정상 0개와 오류를 구분한다. BLE 초기화는 재사용하고 검색 결과를 복사한 뒤 해제한다.
+2026-09-10 병합본 Arduino 빌드 기록:
 
-## 빌드 스냅샷 주의사항
+- ESP32 메인 v4.3: 새 스케치 번역 단위와 동일 설정의 캐시된 ESP32 코어·라이브러리를 사용한 링크/이미지 생성 통과. Flash `1,228,303 / 1,310,720` bytes, 정적 RAM `78,936 / 327,680` bytes.
+- ATtiny85 Crypto: Flash `2,184 / 8,192` bytes, RAM `112 / 512` bytes, 컴파일 성공.
+- 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
+- 생성 바이너리와 로컬 빌드 캐시는 저장소에 넣지 않고 소스와 해시만 기록한다.
+- 병합 전 v4.3의 IR 자동 인식은 사용자가 실물에서 확인했다. 최신 상세 UI까지 병합한 이 저장소 소스는 다시 빌드했지만 이번 정리 과정에서 보드에 업로드하지 않았다.
 
-`build_snapshots/`는 당시 만들어진 중간 파일까지 보관한 기록이다. 수정은 `project/`에서 한다.
+브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.3 IR/Crypto 화면 PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 v4.3으로 확장되지 않았다.
 
-| 폴더 | 의미 |
+## 주요 파일
+
+| 경로 | 역할 |
 |---|---|
-| `logiccube-ui-final` | 현재 v4.1의 최종 소스 재컴파일·링크에 사용한 폴더. 최신 검증 판단은 project의 JSON 기록 사용 |
-| `logiccube-ui-host` | 최종 PC 테스트 실행 파일과 PPM·복사 헤더 |
-| `logiccube-link-check` | 이전 메뉴 부분 갱신 버전의 성공한 링크 기록과 재사용 객체 |
-| `logiccube-build` | 이전 중간 빌드. 미완료 자료 포함 |
-| `logiccube-ui-v41` | 전처리 시도 등 중간 상태. 최종 릴리스가 아님 |
-| `project/output/build-menu-redraw` | 이전 빌드 객체. 당시 유니코드 출력 경로 링크 문제 때문에 ASCII 경로에서 링크 완료 |
-
-빌드 폴더에 복사되어 남은 `verification.json` 등의 과거 파일은 폴더 이름만 보고 최신 결과로 사용하지 않는다. 현재 소스와 연결되는 검증 기록은 `project/output/ui-redesign/build-verification.json`의 파일별 해시로 확인한다.
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.3 메인 펌웨어 |
+| `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
+| `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
+| `project/ESP32_IR_Module_Test/` | IR 포고핀 단독 검사 펌웨어 |
+| `project/ATtiny85_Upload_Test/` | ATtiny85 PB4 점멸 프로그래밍 검사 |
+| `project/ATtiny85_IR_Receiver_Test/` | KY-022 입력 기초 검사 |
+| `project/Arduino_UNO_IR_Transmitter_Test/` | UNO IR 송신 기초 검사 |
+| `project/libraries/TinyWireS/` | ATtiny85 I²C 슬레이브 라이브러리 |
+| `project/docs/ir-module-programming.md` | IR 모듈 프로그래밍·실행 순서 |
+| `project/docs/crypto-module-programming.md` | Crypto 모듈 프로그래밍·배선·시험 |
+| `project/design/ir-module-pogo-schematic.svg` | IR 포고핀 회로도 원본 |
+| `project/output/ui-redesign/modules-*.png` | 최신 모듈 UI PC 렌더링 |
+| `PROJECT_HISTORY_KO.md` | 전체 개발 및 진단 이력 |
 
 ## 다음 작업
 
-사용자의 후속 요청이 편집기 제작이라면 명세서의 3단계부터 시작한다. JSON 가져오기/내보내기, 임시 저장, 실행 취소/다시 실행과 변경 목록을 구현한 뒤 4단계 자동 교차 검증과 펌웨어 적용 안내로 진행한다. 실제 장치 연결은 현재 편집기 범위가 아니며, 문구·자유 배치·한글 폰트는 별도의 확장 단계다.
-
-실물 확인 요청이라면 현재 USB 전원 구성에서 새 UI 업로드, 메뉴 이동, RIGHT/LEFT, 반복 Wi-Fi/BLE 검색 순으로 확인한다. USB HID 실제 실행은 사용자가 지정한 실습 PC에서 별도 진행한다.
+1. Crypto 모듈 전원을 끄고 UNO ISP 선을 모두 제거한 최소 회로에서 RESET 10kΩ, SDA/SCL 4.7kΩ, 포고핀 연속성을 확인한다.
+2. UNO D10, D11, D12, D13을 하나씩 제거해 어느 선이 독립 회로의 누락을 대신하는지 분리한다. D10이면 RESET 풀업, D11이면 SDA, D13이면 SCL을 우선 확인한다. D12는 정상 실행에 필요하지 않아야 한다.
+3. Crypto가 UNO 없이 인식되고 `Run Cipher Demo` → `SELF TEST PASS` → `Clear Results`까지 동작하는지 실물 확인한다.
+4. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
+5. 편집기 상태 모델과 픽셀 비교를 v4.3 IR/Crypto 화면까지 확장한다.

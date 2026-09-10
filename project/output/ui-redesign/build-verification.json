@@ -3,18 +3,18 @@
   "method": "fresh sketch compile + cached unchanged core/libraries + official link/image recipes",
   "fqbn": "esp32:esp32:esp32s3:UploadSpeed=115200,USBMode=hwcdc,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=240,FlashMode=qio,FlashSize=4M,PartitionScheme=default,DebugLevel=none,PSRAM=opi,LoopCore=1,EventsCore=1,EraseFlash=none,JTAGAdapter=default,ZigbeeMode=default",
   "core_version": "3.3.8",
-  "flash_bytes": 1198011,
+  "flash_bytes": 1228303,
   "flash_limit": 1310720,
-  "ram_bytes": 77512,
+  "ram_bytes": 78936,
   "hardware_tested": false,
   "uploaded": false,
-  "elapsed_seconds": 41.5,
+  "elapsed_seconds": 56.6,
   "arduino_cli_preprocess": "stopped during redundant library dependency discovery; explicit forward declarations supplied",
   "sources": {
     "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
-    "hardware_config.h": "fc99dc2fdf9cab7d8426b1d88948065729951db9166e067bae75c583b68b9d2b",
-    "LogicCube_main.ino": "9c122a5ec93f8d0db4688a6b37237c9cc621bdb51530dfefac64db3208edc4fa",
-    "ui_screens.h": "8d30e6bd3d3766b9a293cea17c830f62f5788dbd121aa8879652dfa19b47a207",
+    "hardware_config.h": "828637a5ab343df802e6813d8163d884d86ef3afefd4c0ead763582f26e7c445",
+    "LogicCube_main.ino": "017d5c8e2dc9f9af2f59953fce57603104dad3d45915988a08f00eeecef6ce0e",
+    "ui_screens.h": "55934b78c2f51a30649f056ed7fb8afcf6e6da62b7969a8f0696f36026bce32e",
     "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9"
   }
 }

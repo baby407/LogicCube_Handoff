@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <style>
+      .bg { fill:#f7f8fa; }
+      .panel { fill:#ffffff; stroke:#243244; stroke-width:3; }
+      .chip { fill:#182231; stroke:#00aeb8; stroke-width:3; }
+      .title { font:700 32px Arial,sans-serif; fill:#17202c; }
+      .h2 { font:700 22px Arial,sans-serif; fill:#17202c; }
+      .txt { font:17px Arial,sans-serif; fill:#17202c; }
+      .small { font:14px Arial,sans-serif; fill:#455568; }
+      .white { font:16px Arial,sans-serif; fill:#ffffff; }
+      .pin { font:14px Consolas,monospace; fill:#d9faff; }
+      .power { stroke:#d83b3b; stroke-width:4; fill:none; }
+      .ground { stroke:#20262e; stroke-width:4; fill:none; }
+      .sda { stroke:#00aeb8; stroke-width:4; fill:none; }
+      .scl { stroke:#326ee8; stroke-width:4; fill:none; }
+      .signal { stroke:#e88b19; stroke-width:4; fill:none; }
+      .thin { stroke:#65758a; stroke-width:2.5; fill:none; }
+      .node { stroke:#17202c; stroke-width:2; fill:#ffffff; }
+      .note { fill:#fff8dc; stroke:#d39a12; stroke-width:2; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10z" fill="#e88b19"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="920"/>
+  <text class="title" x="700" y="48" text-anchor="middle">LogicCube IR Sub-module · 4-pin Pogo Schematic</text>
+  <text class="small" x="700" y="75" text-anchor="middle">Prototype supply: 3.3 V · Bus: I²C · Module address proposal: 0x30</text>
+
+  <!-- ESP32 main board -->
+  <rect class="panel" x="45" y="120" rx="16" width="300" height="610"/>
+  <text class="h2" x="195" y="160" text-anchor="middle">ESP32-S3 MAIN</text>
+  <text class="txt" x="70" y="203">3V3</text>
+  <text class="txt" x="70" y="263">GND</text>
+  <text class="txt" x="70" y="363">GPIO1 · SDA</text>
+  <text class="txt" x="70" y="443">GPIO2 · SCL</text>
+
+  <line class="power" x1="260" y1="198" x2="400" y2="198"/>
+  <line class="ground" x1="260" y1="258" x2="400" y2="258"/>
+  <line class="sda" x1="260" y1="358" x2="400" y2="358"/>
+  <line class="scl" x1="260" y1="438" x2="400" y2="438"/>
+
+  <!-- Main pullups -->
+  <line class="power" x1="280" y1="198" x2="280" y2="285"/>
+  <rect class="node" x="264" y="285" width="32" height="50"/>
+  <text class="small" x="305" y="315">4.7k</text>
+  <line class="sda" x1="280" y1="335" x2="280" y2="358"/>
+
+  <line class="power" x1="325" y1="198" x2="325" y2="365"/>
+  <rect class="node" x="309" y="365" width="32" height="50"/>
+  <text class="small" x="350" y="395">4.7k</text>
+  <line class="scl" x1="325" y1="415" x2="325" y2="438"/>
+  <text class="small" x="70" y="505">I²C pull-ups live on main board</text>
+  <text class="small" x="70" y="535">One set only</text>
+
+  <!-- Pogo connector -->
+  <rect class="panel" x="400" y="135" rx="14" width="225" height="390"/>
+  <text class="h2" x="512" y="170" text-anchor="middle">4-PIN POGO</text>
+  <circle class="node" cx="430" cy="198" r="13"/>
+  <circle class="node" cx="430" cy="258" r="13"/>
+  <circle class="node" cx="430" cy="358" r="13"/>
+  <circle class="node" cx="430" cy="438" r="13"/>
+  <circle class="node" cx="595" cy="198" r="13"/>
+  <circle class="node" cx="595" cy="258" r="13"/>
+  <circle class="node" cx="595" cy="358" r="13"/>
+  <circle class="node" cx="595" cy="438" r="13"/>
+  <line class="power" x1="443" y1="198" x2="582" y2="198"/>
+  <line class="ground" x1="443" y1="258" x2="582" y2="258"/>
+  <line class="sda" x1="443" y1="358" x2="582" y2="358"/>
+  <line class="scl" x1="443" y1="438" x2="582" y2="438"/>
+  <text class="txt" x="512" y="192" text-anchor="middle">1 · 3.3V</text>
+  <text class="txt" x="512" y="252" text-anchor="middle">2 · GND</text>
+  <text class="txt" x="512" y="352" text-anchor="middle">3 · SDA</text>
+  <text class="txt" x="512" y="432" text-anchor="middle">4 · SCL</text>
+  <line class="power" x1="608" y1="198" x2="730" y2="198"/>
+  <line class="ground" x1="608" y1="258" x2="730" y2="258"/>
+  <line class="sda" x1="608" y1="358" x2="730" y2="358"/>
+  <line class="scl" x1="608" y1="438" x2="730" y2="438"/>
+  <line class="power" x1="700" y1="198" x2="700" y2="90"/>
+  <line class="power" x1="700" y1="90" x2="1330" y2="90"/>
+  <line class="ground" x1="700" y1="258" x2="700" y2="785"/>
+
+  <!-- ATtiny -->
+  <rect class="chip" x="730" y="130" rx="14" width="330" height="400"/>
+  <text class="white" x="895" y="165" text-anchor="middle" style="font-size:24px;font-weight:bold">ATtiny85-20PU</text>
+  <text class="pin" x="752" y="205">8 VCC</text>
+  <text class="pin" x="752" y="265">4 GND</text>
+  <text class="pin" x="752" y="325">1 RESET/PB5</text>
+  <text class="pin" x="752" y="365">5 PB0 / SDA</text>
+  <text class="pin" x="752" y="445">7 PB2 / SCL</text>
+  <text class="pin" x="900" y="245">2 PB3 / IR_RX</text>
+  <text class="pin" x="900" y="325">3 PB4 / STATUS</text>
+  <text class="pin" x="900" y="405">6 PB1 / IR_TX</text>
+
+  <!-- Power and ground into chip -->
+  <line class="power" x1="730" y1="198" x2="700" y2="198"/>
+  <line class="ground" x1="730" y1="258" x2="700" y2="258"/>
+  <line class="sda" x1="730" y1="358" x2="700" y2="358"/>
+  <line class="scl" x1="730" y1="438" x2="700" y2="438"/>
+
+  <!-- Reset pullup -->
+  <line class="thin" x1="730" y1="318" x2="685" y2="318"/>
+  <rect class="node" x="653" y="293" width="32" height="50"/>
+  <text class="small" x="645" y="287" text-anchor="end">10k RESET pull-up</text>
+  <line class="power" x1="669" y1="293" x2="669" y2="198"/>
+
+  <!-- Decoupling -->
+  <line class="power" x1="700" y1="198" x2="700" y2="220"/>
+  <line class="thin" x1="684" y1="220" x2="716" y2="220"/>
+  <line class="thin" x1="684" y1="230" x2="716" y2="230"/>
+  <line class="ground" x1="700" y1="230" x2="700" y2="258"/>
+  <text class="small" x="650" y="231" text-anchor="end">C1 100nF</text>
+
+  <!-- KY-022 -->
+  <rect class="panel" x="1120" y="110" rx="14" width="235" height="220"/>
+  <text class="h2" x="1237" y="145" text-anchor="middle">KY-022 / VS1838B</text>
+  <text class="txt" x="1145" y="192">+ · 3.3V</text>
+  <text class="txt" x="1145" y="232">− · GND</text>
+  <text class="txt" x="1145" y="272">S · IR signal</text>
+  <line class="power" x1="1120" y1="187" x2="1090" y2="187"/>
+  <line class="ground" x1="1120" y1="227" x2="1090" y2="227"/>
+  <line class="signal" x1="1120" y1="267" x2="1060" y2="245" marker-end="url(#arrow)"/>
+  <line class="power" x1="1090" y1="187" x2="1090" y2="90"/>
+  <line class="ground" x1="1090" y1="227" x2="1090" y2="785"/>
+  <!-- Status LED -->
+  <line class="signal" x1="1060" y1="325" x2="1135" y2="380"/>
+  <rect class="node" x="1135" y="362" width="58" height="36"/>
+  <text class="small" x="1164" y="385" text-anchor="middle">330Ω</text>
+  <polygon points="1210,360 1210,400 1245,380" fill="#20c997" stroke="#17202c" stroke-width="2"/>
+  <line class="thin" x1="1248" y1="357" x2="1248" y2="403"/>
+  <line class="ground" x1="1248" y1="380" x2="1325" y2="380"/>
+  <line class="ground" x1="1325" y1="380" x2="1325" y2="785"/>
+  <text class="small" x="1230" y="430" text-anchor="middle">Visible status LED</text>
+
+  <!-- IR transmitter -->
+  <rect class="panel" x="760" y="585" rx="14" width="595" height="245"/>
+  <text class="h2" x="1057" y="620" text-anchor="middle">940nm IR TRANSMITTER</text>
+  <line class="signal" x1="1060" y1="405" x2="810" y2="675"/>
+  <rect class="node" x="810" y="657" width="65" height="36"/>
+  <text class="small" x="842" y="681" text-anchor="middle">R4 1k</text>
+  <line class="signal" x1="875" y1="675" x2="955" y2="675"/>
+  <text class="small" x="915" y="655" text-anchor="middle">Base</text>
+  <circle class="node" cx="995" cy="675" r="42"/>
+  <text class="txt" x="995" y="681" text-anchor="middle">S8050</text>
+  <line class="ground" x1="995" y1="717" x2="995" y2="785"/>
+  <text class="small" x="1010" y="755">Emitter</text>
+  <line class="thin" x1="930" y1="675" x2="930" y2="735"/>
+  <rect class="node" x="914" y="735" width="32" height="45"/>
+  <text class="small" x="900" y="762" text-anchor="end">R5 10k</text>
+  <line class="ground" x1="930" y1="780" x2="930" y2="785"/>
+  <line class="signal" x1="995" y1="633" x2="1110" y2="633"/>
+  <text class="small" x="1025" y="625">Collector</text>
+  <polygon points="1125,610 1125,652 1162,631" fill="#a962ff" stroke="#17202c" stroke-width="2"/>
+  <line class="thin" x1="1165" y1="608" x2="1165" y2="655"/>
+  <text class="small" x="1145" y="684" text-anchor="middle">IR LED</text>
+  <line class="power" x1="1165" y1="631" x2="1235" y2="631"/>
+  <rect class="node" x="1235" y="613" width="65" height="36"/>
+  <text class="small" x="1267" y="637" text-anchor="middle">R6 100Ω</text>
+  <line class="power" x1="1300" y1="631" x2="1330" y2="631"/>
+  <line class="power" x1="1330" y1="631" x2="1330" y2="90"/>
+  <text class="small" x="1308" y="610">3.3V</text>
+
+  <!-- Bulk capacitor -->
+  <line class="power" x1="650" y1="198" x2="650" y2="600"/>
+  <line class="thin" x1="630" y1="600" x2="670" y2="600"/>
+  <line class="thin" x1="630" y1="614" x2="670" y2="614"/>
+  <line class="ground" x1="650" y1="614" x2="650" y2="785"/>
+  <text class="small" x="620" y="607" text-anchor="end">C2 10µF</text>
+
+  <!-- Common ground line -->
+  <line class="ground" x1="610" y1="785" x2="1335" y2="785"/>
+  <text class="small" x="1335" y="808" text-anchor="end">COMMON GND</text>
+
+  <!-- Notes -->
+  <rect class="note" x="45" y="770" rx="12" width="550" height="105"/>
+  <text class="txt" x="65" y="802">Programming: disconnect the pogo connector first.</text>
+  <text class="small" x="65" y="831">UNO ISP: D10→pin1, D11→pin5, D12→pin6, D13→pin7,</text>
+  <text class="small" x="65" y="855">5V→pin8, GND→pin4. Return to 3.3V after programming.</text>
+
+  <text class="small" x="760" y="865">Pogo nets: 1=3.3V, 2=GND, 3=SDA, 4=SCL.</text>
+  <text class="small" x="760" y="890">Add a physical key or polarity mark so the connector cannot be reversed.</text>
+</svg>

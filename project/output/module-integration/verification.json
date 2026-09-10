@@ -1,0 +1,49 @@
+{
+  "recorded_at": "2026-09-10",
+  "main_firmware": {
+    "version": "v4.3 Crypto",
+    "compile_result": "PASS",
+    "flash_bytes": 1228303,
+    "flash_limit": 1310720,
+    "ram_bytes": 78936,
+    "ram_limit": 327680,
+    "binary_size": 1228448,
+    "binary_sha256": "1ed173098d317076faa04d6260093962cba539b60a72179e1438460c76d9996f",
+    "uploaded_and_hardware_tested": false,
+    "build_method": "fresh sketch translation unit + cached unchanged ESP32 core/libraries + official link/image recipes",
+    "hardware_context": "The module integration behavior was tested on the prior v4.3 board build; this merged source additionally restores the newer 3x Wi-Fi/BLE detail UI and was not uploaded during repository consolidation."
+  },
+  "attiny85_crypto": {
+    "compile_result": "PASS",
+    "flash_bytes": 2184,
+    "flash_limit": 8192,
+    "ram_bytes": 112,
+    "ram_limit": 512,
+    "hex_size": 6162,
+    "hex_sha256": "2477cd5f9e6b73d37f5afdff12dbf1140c014fb8ac40cb312de1d02f55f490aa",
+    "standalone_pogo_test": "BLOCKED",
+    "issue": "Recognized only while UNO ISP D10-D13 remain connected; reset/I2C pullups or contact path must be isolated."
+  },
+  "ir_module": {
+    "i2c_test": "PASS",
+    "test_transmit": "PASS",
+    "main_auto_detection": "PASS",
+    "evidence": "User observed CONNECTED status, TX=TESTED, KY-022 LED blink, and correct main UI module detection."
+  },
+  "repository_tests": {
+    "node_preview": "28/28 PASS",
+    "python_theme": "5/5 PASS",
+    "generated_theme_check": "PASS",
+    "cpp_ui_host": "PASS after merging v4.3 modules with newer 3x detail UI, using ASCII temporary build path",
+    "cpp_korean_path_attempt": "FAILED due to MinGW path encoding, not source compilation"
+  },
+  "artifacts_policy": "Generated .bin/.elf/.hex build cache is not committed; sizes and SHA-256 are recorded here.",
+  "sources": {
+    "project/LogicCube_main/LogicCube_main.ino": "017d5c8e2dc9f9af2f59953fce57603104dad3d45915988a08f00eeecef6ce0e",
+    "project/LogicCube_main/hardware_config.h": "828637a5ab343df802e6813d8163d884d86ef3afefd4c0ead763582f26e7c445",
+    "project/LogicCube_main/ui_screens.h": "55934b78c2f51a30649f056ed7fb8afcf6e6da62b7969a8f0696f36026bce32e",
+    "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino": "fab0f39e3ff7cdbf86787b63ed42607493dcf974642fa951a741338c4a54cd21",
+    "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino": "e60afeecc819a8a1fa2b88fd29fb2975510260db534590a5296707486198c570",
+    "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
+  }
+}

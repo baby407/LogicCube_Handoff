@@ -3,6 +3,7 @@
 #include <pgmspace.h>
 #include <Preferences.h>
 #include <WiFi.h>
+#include <Wire.h>
 #include <BLEDevice.h>
 #include <BLEScan.h>
 #include <BLEAdvertisedDevice.h>
@@ -52,7 +53,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.1 UI"
+#define FIRMWARE_VER "v4.3 Crypto"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -71,6 +72,8 @@ bool badUsbExecuted = false;
 // Explicit declarations keep Arduino's automatic prototypes compatible with
 // the UI model, whose full definition is included after the drawing primitives.
 struct ScanView;
+struct ModuleView;
+enum ModuleKind : uint8_t;
 void beginScan(ScanView &view);
 void finishScan(ScanView &view, bool success);
 
@@ -892,6 +895,136 @@ void readInputs() {
 
 #include "ui_screens.h"
 
+// =====================================================
+// 14. Pogo module bus
+// =====================================================
+
+constexpr unsigned long MODULE_POLL_INTERVAL_MS = 500;
+constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 3;
+unsigned long lastModulePollMs = 0;
+uint8_t moduleMisses = 0;
+
+bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
+                      ModuleView &detected) {
+  const uint8_t received = Wire.requestFrom(address, packetSize);
+  if (received != packetSize) {
+    while (Wire.available()) Wire.read();
+    return false;
+  }
+
+  const uint8_t magic0 = Wire.read();
+  const uint8_t magic1 = Wire.read();
+  const uint8_t version = Wire.read();
+  const uint8_t flags = Wire.read();
+  const uint8_t events = Wire.read();
+  if (magic0 != 0x4C || magic1 != expectedType || version == 0) {
+    while (Wire.available()) Wire.read();
+    return false;
+  }
+
+  detected.connected = true;
+  detected.kind = expectedType == 0x49 ? MODULE_IR : MODULE_CRYPTO;
+  detected.address = address;
+  detected.version = version;
+  detected.flags = flags;
+  detected.events = events;
+  for (uint8_t i = 0; i < 3; ++i)
+    detected.resultTag[i] = Wire.available() ? Wire.read() : 0;
+  while (Wire.available()) Wire.read();
+  return true;
+}
+
+bool detectKnownModule(ModuleView &detected) {
+  if (readModulePacket(IR_MODULE_ADDRESS, 0x49, 5, detected)) return true;
+  return readModulePacket(CRYPTO_MODULE_ADDRESS, 0x43, 8, detected);
+}
+
+void publishModuleState(const ModuleView &next) {
+  const bool changed = moduleView.connected != next.connected ||
+                       moduleView.kind != next.kind ||
+                       moduleView.address != next.address ||
+                       moduleView.version != next.version ||
+                       moduleView.flags != next.flags ||
+                       moduleView.events != next.events ||
+                       moduleView.resultTag[0] != next.resultTag[0] ||
+                       moduleView.resultTag[1] != next.resultTag[1] ||
+                       moduleView.resultTag[2] != next.resultTag[2];
+  if (!changed) return;
+
+  const bool identityChanged = moduleView.connected != next.connected ||
+                               moduleView.kind != next.kind;
+  const unsigned nextRevision = moduleView.revision + 1;
+  moduleView = next;
+  moduleView.revision = nextRevision;
+  needRedraw = true;
+
+  if (identityChanged) {
+    const String message = !moduleView.connected ? "Module disconnected" :
+                           moduleView.kind == MODULE_IR ? "IR module connected at 0x30" :
+                           "Crypto module connected at 0x31";
+    serialLog("MODULE", message);
+    moduleActionStatus = MODULE_ACTION_NONE;
+  }
+}
+
+void pollModuleBus(bool force = false) {
+  const unsigned long now = millis();
+  if (!force && now - lastModulePollMs < MODULE_POLL_INTERVAL_MS) return;
+  lastModulePollMs = now;
+
+  ModuleView detected;
+  if (detectKnownModule(detected)) {
+    moduleMisses = 0;
+    publishModuleState(detected);
+    return;
+  }
+
+  if (moduleView.connected && ++moduleMisses >= MODULE_MISSES_BEFORE_DISCONNECT) {
+    moduleMisses = 0;
+    ModuleView disconnected;
+    publishModuleState(disconnected);
+  }
+}
+
+bool sendModuleCommand(ModuleKind expectedKind, uint8_t command) {
+  if (!moduleView.connected || moduleView.kind != expectedKind) return false;
+  Wire.beginTransmission(moduleView.address);
+  Wire.write(command);
+  return Wire.endTransmission() == 0;
+}
+
+bool requestIRTestTransmission() {
+  const bool sent = sendModuleCommand(MODULE_IR, IR_MODULE_COMMAND_TEST_TX);
+  moduleActionStatus = sent ? MODULE_ACTION_TX_SENT : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "IR test command sent" : "IR test command failed");
+  return sent;
+}
+
+bool clearIRModuleActivity() {
+  const bool sent = sendModuleCommand(MODULE_IR, IR_MODULE_COMMAND_CLEAR);
+  moduleActionStatus = sent ? MODULE_ACTION_CLEARED : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "IR activity cleared" : "IR clear command failed");
+  return sent;
+}
+
+bool requestCryptoDemo() {
+  const bool sent = sendModuleCommand(MODULE_CRYPTO, CRYPTO_MODULE_COMMAND_RUN_DEMO);
+  moduleActionStatus = sent ? MODULE_ACTION_CRYPTO_STARTED : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "Crypto demo command sent" : "Crypto demo command failed");
+  return sent;
+}
+
+bool clearCryptoModuleState() {
+  const bool sent = sendModuleCommand(MODULE_CRYPTO, CRYPTO_MODULE_COMMAND_CLEAR);
+  moduleActionStatus = sent ? MODULE_ACTION_CLEARED : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "Crypto results cleared" : "Crypto clear command failed");
+  return sent;
+}
+
 void openWindowsRunDialog() {
 
   HidKeyboard.releaseAll();
@@ -1152,7 +1285,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.1 UI / Physical Power",
+    "v4.3 Crypto / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1189,7 +1322,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.1 UI"
+    "LogicCube v4.3 Crypto"
   );
 
   Serial.println(
@@ -1256,7 +1389,20 @@ void setup() {
   );
 
 
-  serialLog("MODULE", "PLANNED: GPIO configuration disabled");
+  // ---------------------------------
+  // Four-pin pogo module bus
+  // ---------------------------------
+
+  Wire.begin(
+    MODULE_SDA_PIN,
+    MODULE_SCL_PIN
+  );
+
+  Wire.setClock(
+    MODULE_I2C_HZ
+  );
+
+  serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31");
 
   // ---------------------------------
   // LCD
@@ -1339,6 +1485,8 @@ void setup() {
 
   reserveScanStorage();
 
+  pollModuleBus(true);
+
 
   drawBootScreen();
 
@@ -1358,6 +1506,8 @@ void setup() {
 }
 
 void loop() {
+
+  pollModuleBus();
 
   readInputs();
 

@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-10",
+  "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
+  "file_count": 144,
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 626,
+      "sha256": "d2c3b5d1e23a26fe5eef691bbad278e50b15490cbe145ba8b72aaf4adca9369d"
+    },
+    {
+      "path": "AI_FIRST_MESSAGE_KO.md",
+      "size": 1916,
+      "sha256": "10e0f8ffdf19340f11fd569384b9481383482653d4853302582e2848cad675c6"
+    },
+    {
+      "path": "AI_SYSTEM_PROMPT_KO.md",
+      "size": 16238,
+      "sha256": "53b1e3e09f5f4f37625d5d54bc6d88ff1b70f6f54fd129a00a12c3e36c2b0aea"
+    },
+    {
+      "path": "BUILD_ENVIRONMENT.md",
+      "size": 3262,
+      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
+      "size": 460815,
+      "sha256": "f3a93d04f6bf92e1062ec82b91c0daff0350bf0e65716c52613d23e755a58bcd"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/ble-detail-long.ppm",
+      "size": 460815,
+      "sha256": "79d1d3025b934364dcbf3ba6f6be21cda145bc0262fcf7ca72bc1e19381d9ae5"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/ble.ppm",
+      "size": 460815,
+      "sha256": "dd07fa2163ca8705682cf872242316655c619bcd0136d72eaad8f42340d7c360"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/board-info.ppm",
+      "size": 460815,
+      "sha256": "e4527e4fe3ae47cfd6df2fe4c2cb6fe80a1c2429fbfc70c6dbbcce875aaaee00"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/font5x7.h",
+      "size": 2809,
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/hardware_config.h",
+      "size": 1068,
+      "sha256": "f2d887a0a91de19d9299b368249603313c6ba4aabb04721d8a7cb525ef0d2ce0"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/home.ppm",
+      "size": 460815,
+      "sha256": "5987727f299e5d2b41f526db54866065effdedf3b9f1dd92e7c0c584900726f5"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/modules.ppm",
+      "size": 460815,
+      "sha256": "47e2a87d8c7d4f512509afb8f848fbdfcf70f79d83d18b6861a7fc356884d86f"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/text_primitives.h",
+      "size": 756,
+      "sha256": "33b544a8bdb16be538d917bcae3fc6857bd7786c6ccc883c6b5e191d4c710dde"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/ui_host.cpp",
+      "size": 7829,
+      "sha256": "ce69ef3fa9d27b091d1ef6aa393b6a1bb882584cc0b751d33af4e88204839624"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/ui_screens.h",
+      "size": 20672,
+      "sha256": "21aa9626c05f100792d49ebdb0a7d3c4b0d3f57560fb818135f1c1524180b41a"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/ui_theme.h",
+      "size": 1162,
+      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/usb.ppm",
+      "size": 460815,
+      "sha256": "e1991208543f265f36d099dc10ecfb98711ffcb4fc6d939d2af57c9af48ab9b1"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi-busy.ppm",
+      "size": 460815,
+      "sha256": "a9c2f756798b979359ff47d8e1a1f0a634c0bc4c88c21d97e9fd7b312d7a943b"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi-detail.ppm",
+      "size": 460815,
+      "sha256": "aa783ae64e86afbf08a24cd2404315d5e080f0e6a1bf2751c7d26c3bdc286172"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi-empty.ppm",
+      "size": 460815,
+      "sha256": "dc93d497c5f7a4a36d5712b9c8509cdfebe7a8d27e144d9982f9666d0ea3f35f"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi-error.ppm",
+      "size": 460815,
+      "sha256": "e15234ae2883cf530ee5c3099ca4c2fd1105291f922ebbbe3b24604f92698920"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi-idle.ppm",
+      "size": 460815,
+      "sha256": "daad521fd0a4c7517f07e327c49ff808a34182f9c35f66d2041f69bceb4a03db"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi-page2.ppm",
+      "size": 460815,
+      "sha256": "0b02eb078a94d0fb14dfd2b7be971f0b1895345960ad453f29d1b188b03006e1"
+    },
+    {
+      "path": "build_snapshots/logiccube-ui-host/wifi.ppm",
+      "size": 460815,
+      "sha256": "322ecde913d3ca8aa804ae11854a2e2bbd0c4a353588508e7f2a8ef23a042093"
+    },
+    {
+      "path": "CURRENT_STATE.md",
+      "size": 8525,
+      "sha256": "1630fe343dacabf404dadee11bb7a449041058274b71cad86ee48620602e260d"
+    },
+    {
+      "path": "GITHUB_SYNC_KO.md",
+      "size": 1800,
+      "sha256": "09b7f99dcf12bb5c7b2ebb12d3769993f5e185527dc0de3bcbf029318337eb9c"
+    },
+    {
+      "path": "MANIFEST.json",
+      "size": 463664,
+      "sha256": "e3436c7dd7d1a49f9f6ea232880e44ab1924819e77b2eac4e4f7e647b62f43cc"
+    },
+    {
+      "path": "PROJECT_HISTORY_KO.md",
+      "size": 7420,
+      "sha256": "bee0f2be71311c4a4c66f77e13c1be2eb4f264654615a3b927da54d0353e2f14"
+    },
+    {
+      "path": "project/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
+      "size": 883,
+      "sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497"
+    },
+    {
+      "path": "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino",
+      "size": 4497,
+      "sha256": "e60afeecc819a8a1fa2b88fd29fb2975510260db534590a5296707486198c570"
+    },
+    {
+      "path": "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino",
+      "size": 3024,
+      "sha256": "fab0f39e3ff7cdbf86787b63ed42607493dcf974642fa951a741338c4a54cd21"
+    },
+    {
+      "path": "project/ATtiny85_IR_Receiver_Test/ATtiny85_IR_Receiver_Test.ino",
+      "size": 928,
+      "sha256": "54f40512bf58863507ee3a497f68a1a0a6a8cbcd571048e726dd7cacffd0fed5"
+    },
+    {
+      "path": "project/ATtiny85_Upload_Test/ATtiny85_Upload_Test.ino",
+      "size": 370,
+      "sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7"
+    },
+    {
+      "path": "project/design/ir-module-pogo-schematic.png",
+      "size": 368952,
+      "sha256": "0d0e5c9c49bf24a89faba20595f43f55fdf328ef717c8b97a8b63677a3902d2a"
+    },
+    {
+      "path": "project/design/ir-module-pogo-schematic.svg",
+      "size": 10009,
+      "sha256": "b8d3a7464f69288793a290e7b611998467625749595281910b2e9f4141423cbc"
+    },
+    {
+      "path": "project/design/logiccube-ui.json",
+      "size": 672,
+      "sha256": "418efddb6989573fdb915b97ec4919b4227444838699bdbb1234b6e18a549772"
+    },
+    {
+      "path": "project/docs/browser-preview-editor-spec.md",
+      "size": 16109,
+      "sha256": "e46de35c6b8bed921e6ad1761b2afe1ca4cc657158b497ad16214719b2f18dea"
+    },
+    {
+      "path": "project/docs/crypto-module-programming.md",
+      "size": 3512,
+      "sha256": "9d721a6f02971b6601a9cc9a78aa659404e06c34777e7c4d1fb270a783b64145"
+    },
+    {
+      "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
+      "size": 1916,
+      "sha256": "10e0f8ffdf19340f11fd569384b9481383482653d4853302582e2848cad675c6"
+    },
+    {
+      "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
+      "size": 16238,
+      "sha256": "53b1e3e09f5f4f37625d5d54bc6d88ff1b70f6f54fd129a00a12c3e36c2b0aea"
+    },
+    {
+      "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
+      "size": 3262,
+      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
+    },
+    {
+      "path": "project/docs/handoff/CURRENT_STATE.md",
+      "size": 8525,
+      "sha256": "1630fe343dacabf404dadee11bb7a449041058274b71cad86ee48620602e260d"
+    },
+    {
+      "path": "project/docs/handoff/START_HERE.md",
+      "size": 4827,
+      "sha256": "1b5856341e69bbf9f9abc63a686545939053860bafb27c2b8f9875e93f3c51aa"
+    },
+    {
+      "path": "project/docs/ir-module-pogo-wiring.md",
+      "size": 2514,
+      "sha256": "ce70659a1fb40b9bddfbd4ddcfb7f4c68d8dc3c969c2ded3326433cf97b33b5f"
+    },
+    {
+      "path": "project/docs/ir-module-programming.md",
+      "size": 2988,
+      "sha256": "aacf52fbc90fffaec9dfb4e27b7048b5ef84c592d858054fef0adf502f5c9d79"
+    },
+    {
+      "path": "project/docs/ir-submodule-breadboard.md",
+      "size": 2577,
+      "sha256": "ea4af8f568354b93009beee8056eaf604643516c1fcd92d532a6ac291f70c769"
+    },
+    {
+      "path": "project/docs/module-bus-protocol.md",
+      "size": 1968,
+      "sha256": "03f3cfeeba398ed168f68930495ca775ed8461a2c0c597cc884d56c77dc4c1a0"
+    },
+    {
+      "path": "project/docs/ui-redesign.md",
+      "size": 6467,
+      "sha256": "f6f0288964a0c4449bbec033a426e1b20e34f137b73566b38bb1a879376b189b"
+    },
+    {
+      "path": "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+      "size": 2538,
+      "sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
+    },
+    {
+      "path": "project/libraries/TinyWireS/.gitattributes",
+      "size": 32,
+      "sha256": "99ecbf67ae7c6b0796d14372d73c6b1b660b9c677dd68a3121fa5fbe23c84610"
+    },
+    {
+      "path": "project/libraries/TinyWireS/.gitignore",
+      "size": 549,
+      "sha256": "bcca0a31614220fe039508ce962267bd92f9796c19c7bdb56c6379a736fb29e0"
+    },
+    {
+      "path": "project/libraries/TinyWireS/examples/TinyWireS_example/Arduino_Uno_Master/Arduino_Uno_Master.ino",
+      "size": 4184,
+      "sha256": "5f7a9b980a05f211a318baadfc01bb8fb0303f1dc70141944d8cb7f3090d63ac"
+    },
+    {
+      "path": "project/libraries/TinyWireS/examples/TinyWireS_example/ATtiny84A_Slave/ATtiny84A_Slave.ino",
+      "size": 3221,
+      "sha256": "5e15e5167b7e0f114a4a9d273d507a9daa85948b9492d26f2999b8a0b5d2ce6e"
+    },
+    {
+      "path": "project/libraries/TinyWireS/extras/License.txt",
+      "size": 1313,
+      "sha256": "679c83035b90ccb00d18bd7929c715bf848519b76abd9c71afdb7ebed137e815"
+    },
+    {
+      "path": "project/libraries/TinyWireS/keywords.txt",
+      "size": 804,
+      "sha256": "e826d2660a551cd58d57b33fed6b3f433dd263197aef09370380bcd3c136d402"
+    },
+    {
+      "path": "project/libraries/TinyWireS/library.json",
+      "size": 421,
+      "sha256": "c312a7849d40e534c0d0bff03f33d0b92790763147464c1432c4641fab3ee4a9"
+    },
+    {
+      "path": "project/libraries/TinyWireS/library.properties",
+      "size": 246,
+      "sha256": "d2d69eb4f5403cf0aeb56d381b368a5ed4e070f47eca063d3b4c6a2ecee40870"
+    },
+    {
+      "path": "project/libraries/TinyWireS/README.md",
+      "size": 3609,
+      "sha256": "375e74fdcb31426dbf640f32cf525b63ea9c6ca5f9b5d70f53f549bd409a6e52"
+    },
+    {
+      "path": "project/libraries/TinyWireS/TinyWireS.cpp",
+      "size": 3405,
+      "sha256": "2fe449e1817cd09ea3aad34b85ad155c66b143079c47b2f51a45deaf6bb13301"
+    },
+    {
+      "path": "project/libraries/TinyWireS/TinyWireS.h",
+      "size": 2831,
+      "sha256": "ca3e52ac4ac19f75606acc6fbae212d69f061ef03bebbc0a159eca4db3bf2f62"
+    },
+    {
+      "path": "project/libraries/TinyWireS/utility/USI_TWI_Slave.c",
+      "size": 10876,
+      "sha256": "c3dfc781a65db3d753774ac2b2e485fc8233f61aefeb524e892b950ddb1c8b4f"
+    },
+    {
+      "path": "project/libraries/TinyWireS/utility/USI_TWI_Slave.h",
+      "size": 2626,
+      "sha256": "416e77fe64d38ae1c7b12b27e19f67ddaef3095f0a9f2293d9c746feb87d71d0"
+    },
+    {
+      "path": "project/LogicCube_main/font5x7.h",
+      "size": 2809,
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626"
+    },
+    {
+      "path": "project/LogicCube_main/hardware_config.h",
+      "size": 1514,
+      "sha256": "828637a5ab343df802e6813d8163d884d86ef3afefd4c0ead763582f26e7c445"
+    },
+    {
+      "path": "project/LogicCube_main/LogicCube_main.ino",
+      "size": 24996,
+      "sha256": "017d5c8e2dc9f9af2f59953fce57603104dad3d45915988a08f00eeecef6ce0e"
+    },
+    {
+      "path": "project/LogicCube_main/ui_screens.h",
+      "size": 28236,
+      "sha256": "55934b78c2f51a30649f056ed7fb8afcf6e6da62b7969a8f0696f36026bce32e"
+    },
+    {
+      "path": "project/LogicCube_main/ui_theme.h",
+      "size": 1162,
+      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9"
+    },
+    {
+      "path": "project/output/diagnostics/inspect_video.cjs",
+      "size": 1957,
+      "sha256": "c64abfed42f9b9a50940194bde6c06826dc3a8184caa06a4ccb68c4a1b4d99c1"
+    },
+    {
+      "path": "project/output/diagnostics/verify_link.py",
+      "size": 3217,
+      "sha256": "a738db0c1179b6f58c8be69c2e62307c826e7dd3f469560386a9a3e8abccb8a0"
+    },
+    {
+      "path": "project/output/diagnostics/video-contact-sheet.png",
+      "size": 4016549,
+      "sha256": "0f220a6be3b5e22453beae7ff8bb79736e81b9af944c846b7c4d793bc3b54d83"
+    },
+    {
+      "path": "project/output/ir-module/reference/5mm_940nm_IR_LED_image_1.png",
+      "size": 50887,
+      "sha256": "428959db0b57f51d011ba7cb3d940cb64d58bbc45a404205003de47b96bb3190"
+    },
+    {
+      "path": "project/output/ir-module/reference/5mm_940nm_IR_LED_image.png",
+      "size": 38197,
+      "sha256": "0658bca29e00a17c31ce876ea9b4595daca27668d2fcc84374044410b5c854cb"
+    },
+    {
+      "path": "project/output/ir-module/reference/IR_Receiver_-_VS1838B_image_1.png",
+      "size": 43333,
+      "sha256": "d39f00d46f7b5452e2dd6a48709c4aa365a1c327438c8fb7a3946f8cdbe7d7d1"
+    },
+    {
+      "path": "project/output/ir-module/reference/IR_Receiver_-_VS1838B_image.png",
+      "size": 24845,
+      "sha256": "abfe0c919ae52b47e4f75542d08b6baa61b4846280bb0d39387462f28a8d0a0f"
+    },
+    {
+      "path": "project/output/ir-module/reference/S8050_(NPN)_image_1.png",
+      "size": 44966,
+      "sha256": "b685bc1835cf1cb5770076e72172bc23a6509e5092d685f048fd24d338d0ab27"
+    },
+    {
+      "path": "project/output/ir-module/reference/S8050_(NPN)_image.png",
+      "size": 66796,
+      "sha256": "30c0a67aad1171bbdc448cb200da1bc9da8ae26770c3398d1fb69d256acd81f7"
+    },
+    {
+      "path": "project/output/ir-module/reference/SCH_Schematic1_IR_1-P1_2026-04-11.png",
+      "size": 75193,
+      "sha256": "74308d0644cb5fa95ba119136e989cbeb75004aa065d0ec490089197360e8aba"
+    },
+    {
+      "path": "project/output/module-integration/verification.json",
+      "size": 2636,
+      "sha256": "b500d6ca52812df5c3e910ab4582863cf16a638ebaf62c46ebe9e39ffa1c3678"
+    },
+    {
+      "path": "project/output/ui-redesign/activity-info.png",
+      "size": 3268,
+      "sha256": "328885b2200c1c24a585b8bc35556051d910d3c2337a7a4b4fb5926ef4a0757b"
+    },
+    {
+      "path": "project/output/ui-redesign/ble-detail-long.png",
+      "size": 3024,
+      "sha256": "3e0288231ec65c3e480fb3a00eeec3c4f156d00cc7798b17f19904ec259af802"
+    },
+    {
+      "path": "project/output/ui-redesign/ble.png",
+      "size": 4247,
+      "sha256": "b33f960114b9339ac3dd9e2e83e7c0733e4563ead3c23f1d435c92a4844da09c"
+    },
+    {
+      "path": "project/output/ui-redesign/board-info.png",
+      "size": 3972,
+      "sha256": "a6235449f06df6fab91adc5942a96e5bc8734fb25799f00b963f83a024e3793e"
+    },
+    {
+      "path": "project/output/ui-redesign/build-verification-v4.1.json",
+      "size": 1198,
+      "sha256": "e21f6660c55b2afc695d240008eac11f78876121fcce223a05b322240c519396"
+    },
+    {
+      "path": "project/output/ui-redesign/build-verification.json",
+      "size": 1215,
+      "sha256": "1a8380801f5e25a5fbce4f2fe48f3f89435c4334cf545808cdef88d443746c1c"
+    },
+    {
+      "path": "project/output/ui-redesign/home.png",
+      "size": 4308,
+      "sha256": "5043a7b750d33eafa48e6827186a10cdc4d4510e2e13b09f0b573bbe750d5f7d"
+    },
+    {
+      "path": "project/output/ui-redesign/modules-crypto-result.png",
+      "size": 3770,
+      "sha256": "5234c20cee5d9761e39f5ef2a52e7ccdc4549f93ece93a4974f22e6dec53654f"
+    },
+    {
+      "path": "project/output/ui-redesign/modules-crypto.png",
+      "size": 3499,
+      "sha256": "16ef0b9c35e245a0deedff113cf1394f97973c248bea33f100d6dfb3de616a08"
+    },
+    {
+      "path": "project/output/ui-redesign/modules-empty.png",
+      "size": 3333,
+      "sha256": "98771e9049e57d56cd862eac9abd776ecf3fb88846c5c805058a8d6a78e11816"
+    },
+    {
+      "path": "project/output/ui-redesign/modules-ir.png",
+      "size": 3386,
+      "sha256": "2ee3768710dab4e728faf4f3039c45cce320edd6cd831493623cc72230c347c0"
+    },
+    {
+      "path": "project/output/ui-redesign/modules.png",
+      "size": 3130,
+      "sha256": "74dbb7252ed18aeba9b37752a4df362b688810d9be02812531f7b1f2a34123a4"
+    },
+    {
+      "path": "project/output/ui-redesign/ui-contact-sheet.png",
+      "size": 20182,
+      "sha256": "85889f445446591f3cd24d8a9b59aa46799658bfd78e48c154bdce7e09469bd4"
+    },
+    {
+      "path": "project/output/ui-redesign/usb.png",
+      "size": 3338,
+      "sha256": "9a837e7f5c9ea83cb468d50dbca35b961612a9192af0cc49a2ffeea47d44b980"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi-busy.png",
+      "size": 2565,
+      "sha256": "38b28d4f509a85cb7e5425b1b4b4b73cd9b549b763ed3e4556428ff325b53561"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi-detail.png",
+      "size": 3550,
+      "sha256": "2627f4aefa34b7e3e5e666c3eaf740ebcb36f8131c8884a6a760f80e254fe901"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi-empty.png",
+      "size": 2461,
+      "sha256": "f0118381bac5d08dd97181b3b8c118dba76e293c1907df6f04757fd15a6649d6"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi-error.png",
+      "size": 2407,
+      "sha256": "8900f2550a475a412a2308559e7ae04b6185f2615197dca1c7670aee0ee7c576"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi-idle.png",
+      "size": 2464,
+      "sha256": "6232744c090b25bc46d981d78562e4aea755b1cf9b260050a68fc2fc7e4ba660"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi-page2.png",
+      "size": 3995,
+      "sha256": "3d68464bd7b56b127955fa349a7d34d8fb496e79022183568e26290667c7b0a5"
+    },
+    {
+      "path": "project/output/ui-redesign/wifi.png",
+      "size": 3897,
+      "sha256": "63e2d8484921d9177180f1f35269e270534c553e337ce0373226e57bd83e2e65"
+    },
+    {
+      "path": "project/preview-editor/generated/font.json",
+      "size": 1118,
+      "sha256": "a91a38a0e1b891698442d83d37887a17ccc5b0301766d5612ff8d12fbdbd8871"
+    },
+    {
+      "path": "project/preview-editor/index.html",
+      "size": 8084,
+      "sha256": "e0a635702dbe64656386180bcb2cff6ec7283e5ef93c464b76004b4f75b3e51d"
+    },
+    {
+      "path": "project/preview-editor/package.json",
+      "size": 196,
+      "sha256": "9dcbf69631d92aaaefc09eae36b36d37d11c8b20e4baba63ab6ba06a26dd9c21"
+    },
+    {
+      "path": "project/preview-editor/README.md",
+      "size": 4168,
+      "sha256": "1f36e9a2ce683cb2a6ab34ceedf68475c323714d93928f8db646d97121902217"
+    },
+    {
+      "path": "project/preview-editor/src/app.js",
+      "size": 20466,
+      "sha256": "7b7c6fae43610b0b5a4b290607b1893f73ef8dcaf9e501db98141b54ed0ee670"
+    },
+    {
+      "path": "project/preview-editor/src/fixtures.js",
+      "size": 5612,
+      "sha256": "62544a57a3f796a5e55b404ebb93fd703dabc0dc4ab580de8678d74ab1d74f84"
+    },
+    {
+      "path": "project/preview-editor/src/input-policy.js",
+      "size": 624,
+      "sha256": "84b65b063c9352c796369c60b4fdfe0e0ae50a409b9a3ed1e6c5123d61eeb529"
+    },
+    {
+      "path": "project/preview-editor/src/navigation.js",
+      "size": 12374,
+      "sha256": "3e37768289c4ff15cae291e0629e0fd0f2f82f70ff5dbe6c163320b5050fe819"
+    },
+    {
+      "path": "project/preview-editor/src/renderer.js",
+      "size": 20451,
+      "sha256": "a846bd47bf09333a0f7f92bdcc16c3c11fc56bb01dcb6ae7b9577fa9723c487b"
+    },
+    {
+      "path": "project/preview-editor/src/validation.js",
+      "size": 10577,
+      "sha256": "c5e301a992d2266bc3516a8c68ebc7a119deb8d9477f7fe36ff9783dbdaa6693"
+    },
+    {
+      "path": "project/preview-editor/styles.css",
+      "size": 15982,
+      "sha256": "bf57124fdefede6f018c01dd71e0bca8d915f4449779bc405f835cc61a8644d5"
+    },
+    {
+      "path": "project/preview-editor/tests/input-policy.test.mjs",
+      "size": 1242,
+      "sha256": "12a2712b4c65b7536b41e1b0968426202808012ea334abc01c5c16adfa8b20c1"
+    },
+    {
+      "path": "project/preview-editor/tests/navigation.test.mjs",
+      "size": 9493,
+      "sha256": "0ac08baff12b491bbc748603a9dc09f4504502ad88e2899245d42713d479bfb5"
+    },
+    {
+      "path": "project/preview-editor/tests/renderer.test.mjs",
+      "size": 6185,
+      "sha256": "63b4e9ca13e10bf854fe318ef37373550cbd86585af7d1ec04a7bb39922c72ec"
+    },
+    {
+      "path": "project/preview-editor/tests/validation.test.mjs",
+      "size": 7420,
+      "sha256": "c5e3e6a73c1c26e7a1fd1c2e6b1db4f007db66ab6494b3aa301fb6eb16405061"
+    },
+    {
+      "path": "project/sketch_may7a/sketch_may7a.ino",
+      "size": 863,
+      "sha256": "7013a30478bd5824dbf011c850f2903b3023ba64fcd9c991994f0aa79fc53a81"
+    },
+    {
+      "path": "project/tests/test_ui_theme.py",
+      "size": 2434,
+      "sha256": "44accfe3dcbc80c40cc8760d5d6bbd771b22269717133d60ed2a487b08ac345b"
+    },
+    {
+      "path": "project/tests/ui_host.cpp",
+      "size": 10238,
+      "sha256": "d892b1600687d60e3c355b99d8a6c35f2d25cef29723ec8a617bf3f6d519bb19"
+    },
+    {
+      "path": "project/tools/build_ui_cached.py",
+      "size": 5057,
+      "sha256": "d134489bd4032f5cbc924f6cc947aeb0721704f31b8aefc35edcfa560320c52b"
+    },
+    {
+      "path": "project/tools/export_preview_assets.py",
+      "size": 1858,
+      "sha256": "168a5a837941e96a2ec36b6b71e4df63f4926d45927753a5828877700b0da0d5"
+    },
+    {
+      "path": "project/tools/generate_ui_theme.py",
+      "size": 4639,
+      "sha256": "92d682c9a281552923f9bf25218791b7bf51554e7ba1dcaf6ec9f5daf1afe375"
+    },
+    {
+      "path": "project/tools/package_handoff.py",
+      "size": 6542,
+      "sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0"
+    },
+    {
+      "path": "project/tools/test_ui.py",
+      "size": 2213,
+      "sha256": "40697bf26dfe4db2d6228cedea454c60e96b4c27d6db003b5d5eb2326a67d370"
+    },
+    {
+      "path": "project/tools/update_preview_detail_snapshots.mjs",
+      "size": 2674,
+      "sha256": "f469ab3f16a203dafb6ae69ad9191fca63c1e5e7f35ef25392a8e1a3df415891"
+    },
+    {
+      "path": "README.md",
+      "size": 3638,
+      "sha256": "a0f2278f295d36421e87b054104bf56a09e61464036e3e34a20725a9e9d584ec"
+    },
+    {
+      "path": "references/images/01-wiring-breadboard.png",
+      "size": 19227110,
+      "sha256": "f756125a18bca5fd6b884f06b7471ce3794ab7a8c3278b542bad488ae3c05f05"
+    },
+    {
+      "path": "references/images/02-lcd-connector.png",
+      "size": 17620661,
+      "sha256": "dbd726bc93e5699c3c5c4124695cbca70602f2b11ea4b8b6cf5a4c658cdb55b9"
+    },
+    {
+      "path": "references/images/03-esp32-board.png",
+      "size": 17228428,
+      "sha256": "92fa9f17ec5a73a8fdd7a2fd157092c6850df936d7bf08b25bdb03d6565e4b3d"
+    },
+    {
+      "path": "references/images/04-wiring-overview.png",
+      "size": 20367109,
+      "sha256": "6aa9452fe4600b7bb1646584223f9568684ac488f707c90ad1539675f291a9f1"
+    },
+    {
+      "path": "references/images/05-white-screen.png",
+      "size": 15736750,
+      "sha256": "7d2f11698b27fc764dae31cb35e646e2dae80f24d8eb32d57d2ea97c49958e46"
+    },
+    {
+      "path": "references/images/06-approved-ui-concept.png",
+      "size": 1493807,
+      "sha256": "48aeebcb29bc496faa9123cfbb2fcfcd910eb41ab1ceba23f0e16f7306bedb20"
+    },
+    {
+      "path": "references/module-development/01-attiny85-programmer-board.png",
+      "size": 43318,
+      "sha256": "e91648167fc692e832d400d1c147127de760467417dd0e6a9cb2008ff99c1f58"
+    },
+    {
+      "path": "references/module-development/02-attiny85-upload-test-ide.png",
+      "size": 61618,
+      "sha256": "9b37ed6d934c50a66f26267e9da7939c70f4165fa0ed807e43fa1acbb9dab047"
+    },
+    {
+      "path": "references/module-development/03-module-wiring-closeup.png",
+      "size": 19116762,
+      "sha256": "9ec4d9771cd21aebcb4a68b96ce9b5982ed96b6ef083fbabbdafc7ccbf36997d"
+    },
+    {
+      "path": "references/module-development/04-full-pogo-test-setup.png",
+      "size": 20268059,
+      "sha256": "a40bc408421ddbd69d1c46a4d60410cfb57218eadfa81c4f80346dbc6f81a8e5"
+    },
+    {
+      "path": "references/module-development/05-module-power-components.png",
+      "size": 18212460,
+      "sha256": "53c1d9d6501ee16e2583a158aadcdb95f16725f0c3ce3f427c879f0b13845c79"
+    },
+    {
+      "path": "references/module-development/06-main-board-pogo-connector.png",
+      "size": 20237800,
+      "sha256": "e8975356ea4b871dae6b70d536f7d93a02af756f57ab70e24faf9b0d598b5192"
+    },
+    {
+      "path": "references/module-development/07-module-breadboard-overview.png",
+      "size": 20120698,
+      "sha256": "d08ad56a6d50a61c1eedb33908a2fc484ff872cbac3c914f2b6af56f9a31c031"
+    },
+    {
+      "path": "references/module-development/08-module-breadboard-overview-duplicate.png",
+      "size": 20120698,
+      "sha256": "d08ad56a6d50a61c1eedb33908a2fc484ff872cbac3c914f2b6af56f9a31c031"
+    },
+    {
+      "path": "references/module-development/README.md",
+      "size": 1224,
+      "sha256": "79bd6667803a418e0ae786d2e6f571d5e628148a7fc92339ef4a2214b39682c8"
+    },
+    {
+      "path": "references/module-development/serial-and-upload-log.md",
+      "size": 1898,
+      "sha256": "1ba433c4071e1d44875889b2f98bf213d74eb857bbdaea8cc10483c4877ee65a"
+    },
+    {
+      "path": "references/upload-log.txt",
+      "size": 6387,
+      "sha256": "e01f56cceef83637bb86da12b29abbff9fd139810d5f5a76fd0c3d5009b4ccd0"
+    },
+    {
+      "path": "references/user-original-instructions.md",
+      "size": 28872,
+      "sha256": "bf5fab07952630aef305ee0ab647be440699b757f2c4de8d9e9c7a833937a73c"
+    },
+    {
+      "path": "references/video/KakaoTalk_20260907_213352572.mp4",
+      "size": 2570643,
+      "sha256": "abf57e5af3cdd22fe840bcf143cb64ea2957274d76e5900abadb7714abeea253"
+    },
+    {
+      "path": "START_HERE.md",
+      "size": 4827,
+      "sha256": "1b5856341e69bbf9f9abc63a686545939053860bafb27c2b8f9875e93f3c51aa"
+    }
+  ]
+}

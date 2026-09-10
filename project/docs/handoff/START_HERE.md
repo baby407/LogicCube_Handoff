@@ -5,7 +5,7 @@
 1. 새 AI의 시스템/역할 지침에 `AI_SYSTEM_PROMPT_KO.md` 내용을 넣는다.
 2. AI에게 이 ZIP 또는 압축 해제 폴더를 제공한다.
 3. `AI_FIRST_MESSAGE_KO.md`의 첫 메시지를 보낸다.
-4. 현재 상태는 `CURRENT_STATE.md`, 편집기 계획은 `project/docs/browser-preview-editor-spec.md`에서 확인한다.
+4. 현재 상태는 `CURRENT_STATE.md`, 전체 작업 이력은 `PROJECT_HISTORY_KO.md`, 편집기 계획은 `project/docs/browser-preview-editor-spec.md`에서 확인한다.
 
 프롬프트 외에 실제 작업 도구 연결이 필요하다. 코드를 직접 수정하려면 파일 접근·편집, 검증에는 터미널·컴파일러, 사진 진단에는 이미지 입력 기능이 필요하다. 프롬프트만으로 도구나 모델 성능이 자동으로 제공되지는 않는다.
 
@@ -15,23 +15,30 @@
 |---|---|
 | 루트의 AI 문서 | 새 AI용 프롬프트, 첫 메시지, 현재 상태, 환경 안내 |
 | `project/LogicCube_main/` | 지금 수정·빌드할 최신 펌웨어와 헤더 |
+| `project/ATtiny85_IR_Module/` | I²C 주소 0x30 IR 송수신 모듈 펌웨어 |
+| `project/ATtiny85_Crypto_Module/` | I²C 주소 0x31 XTEA 교육용 암호 모듈 펌웨어 |
+| `project/ESP32_IR_Module_Test/` | 포고핀과 IR 모듈 단독 통신 검사 코드 |
+| `project/libraries/TinyWireS/` | ATtiny85 슬레이브 펌웨어 빌드 의존성 |
 | `project/design/` | 디자인 JSON |
 | `project/docs/` | UI 적용 내역, 브라우저 편집기 제작 명세, 인수인계 문서 원본 |
 | `project/tools/`, `project/tests/` | 설정 변환·렌더링·빌드 보조 도구와 테스트 |
-| `project/output/ui-redesign/` | 최신 앱 바이너리, 검증 기록, 화면 PNG, 이전 UI 백업 |
+| `project/output/ui-redesign/` | v4.3 UI 화면 PNG와 과거 v4.1 빌드 검증 기록 |
+| `project/output/module-integration/` | v4.3 모듈 통합 검증 기록과 소스 해시 |
 | `project/output/diagnostics/` | 동영상 진단 이미지·스크립트, 초기 메뉴 수정 전 백업 |
 | `project/output/build-menu-redraw/` | 이전 빌드 중간 파일 |
 | `project/sketch_may7a/` | 기존 작업공간의 과거 GPIO10 감지 실험 코드. 현재 메인 펌웨어 아님 |
 | `build_snapshots/` | 이번 대화 작업 폴더의 빌드·호스트 테스트 전체 스냅샷 |
-| `references/` | 사용자 원본 지침·업로드 로그·배선 사진·UI 시안·동영상 |
+| `references/` | 사용자 원본 지침·업로드 로그·배선 사진·UI 시안·동영상·모듈 제작 사진 |
 | `environment/` | 원래 빌드 명령 데이터베이스 등 환경 참고 자료 |
 | `MANIFEST.json` | 포함 파일 목록, 원본 경로, 분류, 크기, SHA-256 |
 
-최신 UI 이미지: `project/output/ui-redesign/ui-contact-sheet.png`. 검색 결과는 예제 데이터다. 이 이미지는 실제 UI 코드로 렌더링했으며 실물 촬영 결과는 아니다.
+최신 UI 이미지는 `project/output/ui-redesign/`의 `modules-ir.png`, `modules-crypto.png`, `modules-crypto-result.png`를 포함한다. 검색 결과와 암호 TAG는 테스트 데이터이며, PNG는 실제 UI 코드로 렌더링한 PC 결과다.
 
 ## 현재 펌웨어 사용
 
-Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. 기존의 정상 보드·포트 설정을 확인한 뒤 빌드·업로드한다. 이 패키지를 만드는 과정에서는 장치 업로드를 수행하지 않았다.
+Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. ATtiny85 모듈은 해당 모듈 폴더의 `.ino`를 UNO의 `Arduino as ISP`로 프로그래밍한다. 메인 보드에는 Arduino IDE의 일반 업로드를 사용한다.
+
+현재 실물 상태에서 IR 모듈은 인식과 시험 송신까지 확인됐다. Crypto 모듈은 UNO ISP의 D10~D13 선이 연결된 상태에서만 메뉴에 나타나는 문제가 남아 있다. UNO를 계속 연결해 사용하는 것이 해결책은 아니며, RESET 10kΩ 풀업과 SDA/SCL 4.7kΩ 풀업 및 포고핀 연속성을 먼저 확인한다.
 
 `LogicCube_main.ino.bin`은 앱 이미지다. 부트로더·파티션을 합친 범용 설치 파일이라고 가정하지 말고 Arduino IDE의 업로드 경로를 사용한다.
 
@@ -45,4 +52,4 @@ AI 서비스 자체, 모델 가중치, 계정·인증정보, Arduino IDE/Python/
 
 ## 무결성
 
-`MANIFEST.json`은 자신을 제외한 모든 ZIP 파일 항목의 SHA-256을 담는다. 압축 생성 후 모든 항목을 다시 읽어 해시와 CRC를 검사했다. ZIP 외부의 `.sha256` 파일로 ZIP 자체를 확인할 수 있다.
+`MANIFEST.json`은 2026-09-07 ZIP 패키지의 과거 무결성 기록이다. 현재 저장소 파일의 최신 목록과 해시는 `CURRENT_MANIFEST.json`을 사용한다.
