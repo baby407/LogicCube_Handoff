@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <style>
+      text { font-family: "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #172033; }
+      .title { font-size: 40px; font-weight: 700; }
+      .subtitle { font-size: 22px; fill: #526078; }
+      .section { font-size: 27px; font-weight: 700; }
+      .box-title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 21px; }
+      .small { font-size: 18px; }
+      .tiny { font-size: 16px; }
+      .box { fill: #ffffff; stroke: #34435d; stroke-width: 3; rx: 16; }
+      .powerbox { fill: #fff7ed; stroke: #e66b22; stroke-width: 3; rx: 16; }
+      .logicbox { fill: #eff8ff; stroke: #2779bd; stroke-width: 3; rx: 16; }
+      .modulebox { fill: #f4efff; stroke: #7654c4; stroke-width: 3; rx: 16; }
+      .buttonbox { fill: #f7fafc; stroke: #69778c; stroke-width: 2; rx: 10; }
+      .wire-power { fill: none; stroke: #e5484d; stroke-width: 6; }
+      .wire-ground { fill: none; stroke: #30343b; stroke-width: 5; }
+      .wire-gpio { fill: none; stroke: #2474d2; stroke-width: 5; }
+      .wire-i2c { fill: none; stroke: #7c4dce; stroke-width: 5; }
+      .wire-3v3 { fill: none; stroke: #169b62; stroke-width: 5; }
+      .node { stroke: #ffffff; stroke-width: 2; }
+    </style>
+    <marker id="arrowRed" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#e5484d"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#2474d2"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#7c4dce"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#169b62"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="#f5f7fb"/>
+  <text x="60" y="66" class="title">LogicCube 메인 모듈 — 물리 전원 스위치 배선도</text>
+  <text x="60" y="104" class="subtitle">최신 기준: ESP32-S3 · ILI9488 · 5개 버튼 · 3.3V I²C 포고핀</text>
+
+  <text x="60" y="165" class="section">1. 전원 흐름</text>
+
+  <rect x="60" y="195" width="190" height="120" class="powerbox"/>
+  <text x="155" y="235" text-anchor="middle" class="box-title">3.7V 배터리</text>
+  <text x="155" y="272" text-anchor="middle" class="label">B+ / B−</text>
+
+  <rect x="330" y="195" width="220" height="120" class="powerbox"/>
+  <text x="440" y="235" text-anchor="middle" class="box-title">TP4056 USB-C</text>
+  <text x="440" y="270" text-anchor="middle" class="label">B+/B− → OUT+/OUT−</text>
+  <text x="440" y="298" text-anchor="middle" class="small">충전·보호 모듈</text>
+
+  <rect x="630" y="195" width="220" height="120" class="powerbox"/>
+  <text x="740" y="235" text-anchor="middle" class="box-title">MT3608</text>
+  <text x="740" y="270" text-anchor="middle" class="label">IN → 5.0V OUT</text>
+  <text x="740" y="298" text-anchor="middle" class="small">승압 출력 먼저 조정</text>
+
+  <rect x="930" y="195" width="230" height="120" class="powerbox"/>
+  <text x="1045" y="235" text-anchor="middle" class="box-title">물리 ON/OFF</text>
+  <text x="1045" y="270" text-anchor="middle" class="label">COM ↔ ON</text>
+  <text x="1045" y="298" text-anchor="middle" class="small">GPIO 연결 없음</text>
+
+  <rect x="1240" y="195" width="270" height="120" class="powerbox"/>
+  <text x="1375" y="235" text-anchor="middle" class="box-title">SYS_5V</text>
+  <text x="1375" y="270" text-anchor="middle" class="label">ESP32 5V + LCD VCC</text>
+  <text x="1375" y="298" text-anchor="middle" class="small">C5 10µF → GND</text>
+
+  <path d="M250 245 H330" class="wire-power" marker-end="url(#arrowRed)"/>
+  <path d="M550 245 H630" class="wire-power" marker-end="url(#arrowRed)"/>
+  <path d="M850 245 H930" class="wire-power" marker-end="url(#arrowRed)"/>
+  <path d="M1160 245 H1240" class="wire-power" marker-end="url(#arrowRed)"/>
+  <text x="290" y="228" text-anchor="middle" class="tiny">B+/B−</text>
+  <text x="590" y="228" text-anchor="middle" class="tiny">OUT → IN</text>
+  <text x="890" y="228" text-anchor="middle" class="tiny">OUT+</text>
+  <text x="1200" y="228" text-anchor="middle" class="tiny">ON</text>
+
+  <line x1="120" y1="342" x2="1480" y2="342" class="wire-ground"/>
+  <text x="60" y="350" class="label">GND</text>
+  <line x1="155" y1="315" x2="155" y2="342" class="wire-ground"/>
+  <line x1="440" y1="315" x2="440" y2="342" class="wire-ground"/>
+  <line x1="740" y1="315" x2="740" y2="342" class="wire-ground"/>
+
+  <text x="60" y="405" class="section">2. ESP32-S3와 LCD</text>
+
+  <rect x="500" y="430" width="440" height="380" class="logicbox"/>
+  <text x="720" y="475" text-anchor="middle" class="box-title">ESP32-S3 DevKitC</text>
+  <text x="535" y="520" class="label">5V</text>
+  <text x="535" y="555" class="label">3.3V</text>
+  <text x="535" y="590" class="label">GND</text>
+  <text x="535" y="645" class="label">GPIO9</text>
+  <text x="535" y="680" class="label">GPIO10</text>
+  <text x="535" y="715" class="label">GPIO11</text>
+  <text x="535" y="750" class="label">GPIO12</text>
+  <text x="790" y="645" class="label">GPIO1 / SDA</text>
+  <text x="790" y="680" class="label">GPIO2 / SCL</text>
+  <text x="720" y="785" text-anchor="middle" class="small">C6 0.1µF: 3.3V ↔ GND</text>
+
+  <rect x="1110" y="430" width="390" height="380" class="logicbox"/>
+  <text x="1305" y="475" text-anchor="middle" class="box-title">ILI9488 LCD 480×320</text>
+  <text x="1145" y="520" class="label">VCC ← SYS_5V</text>
+  <text x="1145" y="555" class="label">LED/BLK ← 3.3V</text>
+  <text x="1145" y="590" class="label">GND ← GND</text>
+  <text x="1145" y="645" class="label">SCK ← GPIO9</text>
+  <text x="1145" y="680" class="label">MOSI/SDI ← GPIO10</text>
+  <text x="1145" y="715" class="label">RESET ← GPIO11</text>
+  <text x="1145" y="750" class="label">DC/RS ← GPIO12</text>
+  <text x="1145" y="785" class="label">CS ← GND</text>
+
+  <path d="M940 645 H1110" class="wire-gpio" marker-end="url(#arrowBlue)"/>
+  <path d="M940 680 H1110" class="wire-gpio" marker-end="url(#arrowBlue)"/>
+  <path d="M940 715 H1110" class="wire-gpio" marker-end="url(#arrowBlue)"/>
+  <path d="M940 750 H1110" class="wire-gpio" marker-end="url(#arrowBlue)"/>
+
+  <rect x="60" y="430" width="360" height="380" class="box"/>
+  <text x="240" y="475" text-anchor="middle" class="box-title">버튼 5개</text>
+  <rect x="95" y="505" width="290" height="46" class="buttonbox"/>
+  <text x="240" y="536" text-anchor="middle" class="label">GPIO4 → UP → GND</text>
+  <rect x="95" y="565" width="290" height="46" class="buttonbox"/>
+  <text x="240" y="596" text-anchor="middle" class="label">GPIO5 → DOWN → GND</text>
+  <rect x="95" y="625" width="290" height="46" class="buttonbox"/>
+  <text x="240" y="656" text-anchor="middle" class="label">GPIO6 → LEFT/BACK → GND</text>
+  <rect x="95" y="685" width="290" height="46" class="buttonbox"/>
+  <text x="240" y="716" text-anchor="middle" class="label">GPIO7 → RIGHT → GND</text>
+  <rect x="95" y="745" width="290" height="46" class="buttonbox"/>
+  <text x="240" y="776" text-anchor="middle" class="label">GPIO15 → OK → GND</text>
+  <path d="M420 620 H500" class="wire-gpio" marker-end="url(#arrowBlue)"/>
+
+  <text x="60" y="875" class="section">3. 교체형 모듈용 4핀 포고 버스</text>
+
+  <rect x="500" y="905" width="440" height="220" class="modulebox"/>
+  <text x="720" y="950" text-anchor="middle" class="box-title">메인보드 포고 커넥터</text>
+  <text x="545" y="995" class="label">포고 1</text>
+  <text x="680" y="995" class="label">3.3V</text>
+  <text x="545" y="1033" class="label">포고 2</text>
+  <text x="680" y="1033" class="label">GND</text>
+  <text x="545" y="1071" class="label">포고 3</text>
+  <text x="680" y="1071" class="label">GPIO1 / SDA</text>
+  <text x="545" y="1109" class="label">포고 4</text>
+  <text x="680" y="1109" class="label">GPIO2 / SCL</text>
+
+  <rect x="1060" y="905" width="440" height="220" class="modulebox"/>
+  <text x="1280" y="950" text-anchor="middle" class="box-title">IR 또는 Crypto 모듈</text>
+  <text x="1105" y="995" class="label">VCC 3.3V</text>
+  <text x="1105" y="1033" class="label">GND</text>
+  <text x="1105" y="1071" class="label">ATtiny85 PB0 / SDA</text>
+  <text x="1105" y="1109" class="label">ATtiny85 PB2 / SCL</text>
+
+  <path d="M940 985 H1060" class="wire-3v3" marker-end="url(#arrowGreen)"/>
+  <path d="M940 1025 H1060" class="wire-ground"/>
+  <path d="M940 1065 H1060" class="wire-i2c" marker-end="url(#arrowPurple)"/>
+  <path d="M940 1105 H1060" class="wire-i2c" marker-end="url(#arrowPurple)"/>
+  <text x="720" y="1158" text-anchor="middle" class="small">SDA와 SCL 각각 4.7kΩ → 3.3V 풀업 (메인보드에 한 세트)</text>
+
+  <rect x="60" y="905" width="360" height="220" fill="#fff1f1" stroke="#c83d43" stroke-width="3" rx="16"/>
+  <text x="240" y="950" text-anchor="middle" class="box-title" fill="#a02027">제거된 구형 회로</text>
+  <text x="95" y="995" class="label">✕ BTN_BACK</text>
+  <text x="95" y="1033" class="label">✕ LTC2954 전원 IC</text>
+  <text x="95" y="1071" class="label">✕ AO3401 MOSFET</text>
+  <text x="95" y="1109" class="label">✕ POWER_HOLD GPIO</text>
+
+  <circle cx="1120" cy="1165" r="7" fill="#e5484d" class="node"/>
+  <text x="1135" y="1172" class="tiny">5V 전원</text>
+  <circle cx="1260" cy="1165" r="7" fill="#169b62" class="node"/>
+  <text x="1275" y="1172" class="tiny">3.3V</text>
+  <circle cx="1360" cy="1165" r="7" fill="#2474d2" class="node"/>
+  <text x="1375" y="1172" class="tiny">GPIO</text>
+  <circle cx="1450" cy="1165" r="7" fill="#7c4dce" class="node"/>
+  <text x="1465" y="1172" class="tiny">I²C</text>
+</svg>

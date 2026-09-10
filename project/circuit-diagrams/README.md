@@ -10,6 +10,9 @@ LogicCube의 실제 제작 회로만 모아 둔 폴더다. 모든 핀 번호는 
 | [01-ir-module.md](01-ir-module.md) | ATtiny85, KY-022, 표시 LED, S8050, IR LED로 구성한 IR 모듈 |
 | [02-crypto-module.md](02-crypto-module.md) | ATtiny85와 표시 LED로 구성한 암호 모듈 |
 | [03-attiny85-programming.md](03-attiny85-programming.md) | Arduino UNO를 ISP로 사용하는 공통 프로그래밍 회로 |
+| [04-main-module-physical-switch.md](04-main-module-physical-switch.md) | LTC2954/AO3401/BACK 전원 회로를 제거한 메인 모듈 물리 스위치 배선 |
+| [05-main-module-wiring-guide-ko.md](05-main-module-wiring-guide-ko.md) | 넷리스트를 읽지 않아도 따라 할 수 있는 한국어 그림·단계별 메인 배선 안내 |
+| [Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel](Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel) | 최신 LCD·5버튼·3.3V 포고 버스가 반영된 EasyEDA용 메인 넷리스트 |
 
 ## 공통 규칙
 
