@@ -111,3 +111,14 @@ UNO D10 제거 시 실패하면 RESET 풀업, D11 제거 시 실패하면 SDA, D
 - 빌드 용량, 바이너리 해시, 테스트 결과와 현재 미해결 상태 문서.
 
 빌드 캐시, `.o/.elf/.bin`, 중복 ZIP과 PC별 절대 경로 데이터는 Git 저장소에서 제외한다. 재현에 필요한 소스와 설정, 검증 수치와 해시는 보존한다.
+
+## 2026-09-11 메인 회로 물리 스위치 및 독립 포트 2개 확정
+
+- EasyEDA Pro 메인 회로에서 LTC2954 푸시버튼 전원 제어 IC, AO3401 MOSFET, 별도 BACK 버튼과 관련 수동소자를 제거했다.
+- 전원 경로를 `3.7V 배터리 → TP4056 → MT3608 → MST-12D18G4 물리 스위치 → SYS_5V`로 변경했다.
+- LCD를 GPIO9 SCK, GPIO10 MOSI, GPIO11 RESET, GPIO12 DC, CS GND로 정리하고 버튼 5개를 GPIO4/5/6/7/15와 GND 사이에 각각 연결했다.
+- 보안 포트는 3.3V/GND/GPIO1 SDA/GPIO2 SCL, 기타 포트는 3.3V/GND/GPIO43 SDA/GPIO44 SCL의 독립 버스로 확정했다.
+- 각 독립 버스에 SDA/SCL 4.7kΩ 풀업 한 쌍을 두고 EasyEDA 라이브 스냅샷으로 전원·LCD·버튼·포트 연결 24개를 모두 확인했다.
+- 최신 EasyEDA Pro 원본 `project/easyeda/MainModule.eprj2`와 두 포트용 텍스트 넷리스트를 저장소에 추가했다.
+- GPIO43/44 두 번째 `TwoWire` 펌웨어와 UART0/USB CDC 충돌 검증은 후속 작업으로 남겼다.
+- UNO ISP 선을 제거하면 Crypto 모듈이 인식되지 않던 문제는 사용자가 실물 수정으로 해결했다고 확인했다.

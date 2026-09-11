@@ -1,16 +1,17 @@
 # LogicCube 현재 상태
 
-기준일: 2026-09-10. 판단 우선순위는 이 문서, 실제 `project/` 소스, 최신 사용자 실물 보고, 과거 참고 자료 순이다.
+기준일: 2026-09-11. 판단 우선순위는 이 문서, 실제 `project/` 소스, 최신 사용자 실물 보고, 과거 참고 자료 순이다.
 
 ## 현재 결론
 
 - 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.4 WiFi Module 통합본**이다. IR/Crypto 기능과 Wi-Fi/BLE 상세 UI에 주소 0x32 Wi-Fi 식별 모듈 지원을 추가했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
-- GPIO1(SDA)·GPIO2(SCL), 3.3V, GND의 4접점 포고핀 I²C 버스가 구현되어 있다.
+- 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
 - IR 모듈의 단독 I²C 통신, 시험 송신, 메인 UI 자동 인식은 사용자가 실물에서 성공을 확인했다.
-- Crypto 모듈 코드와 메인 UI 통합은 빌드·PC UI 테스트를 통과했다. 그러나 현재 실물은 UNO ISP의 D10~D13을 제거하면 Crypto 모듈이 사라지는 배선 문제가 남아 있어 독립 동작은 아직 통과로 기록하지 않는다.
+- Crypto 모듈 코드와 메인 UI 통합은 빌드·PC UI 테스트를 통과했다. UNO ISP의 D10~D13을 제거하면 모듈이 사라지던 배선 문제는 사용자가 해결했다고 확인했다.
 - Wi-Fi 식별 모듈은 ATtiny85 주소 `0x32`, 식별자 `LW` 펌웨어와 텍스트 회로도를 추가했고 컴파일을 통과했다. 메인 펌웨어의 자동 인식, 동적 메뉴, LED 시험 명령과 Wi-Fi Scan 진입 UI도 구현·빌드됐다. 실물 업로드와 포고핀 시험은 아직 남아 있다.
+- EasyEDA 메인 회로는 TP4056→MT3608→MST-12D18G4 물리 스위치→SYS_5V 구조와 5버튼·LCD·독립 포트 2개 연결 검사를 24/24 통과했다.
 
 ## 하드웨어 기준
 
@@ -30,17 +31,18 @@
 
 메인 보드는 ESP32-S3 N16R8 계열이고 화면은 ILI9488 480×320이다. 마지막 전원 보고는 메인 보드 USB 전원이다.
 
-### 포고핀 모듈 버스
+### 포고핀 모듈 포트 2개
 
-| 포고핀 | ESP32-S3 | ATtiny85 실제 핀 |
-|---|---|---|
-| 1 | 3.3V | 8 VCC |
-| 2 | GND | 4 GND |
-| 3 | GPIO1 SDA | 5 PB0/SDA |
-| 4 | GPIO2 SCL | 7 PB2/SCL |
+| 포고핀 | 보안 포트 | 기타 포트 | ATtiny85 실제 핀 |
+|---|---|---|---|
+| 1 | 3.3V | 3.3V | 8 VCC |
+| 2 | GND | GND | 4 GND |
+| 3 | GPIO1 SDA | GPIO43 SDA | 5 PB0/SDA |
+| 4 | GPIO2 SCL | GPIO44 SCL | 7 PB2/SCL |
 
-- 버스 속도: 25kHz.
-- SDA와 SCL은 각각 `4.7kΩ → 3.3V` 풀업을 사용한다.
+- 두 포트는 독립 버스이며 각각 SDA와 SCL에 `4.7kΩ → 3.3V` 풀업 한 쌍을 사용한다.
+- 보안 버스 속도는 25kHz다. 기타 버스의 속도도 펌웨어 구현 시 25kHz로 맞춘다.
+- GPIO43/44는 UART0 기본 핀이므로 `Serial`과 USB CDC 설정 충돌을 확인한다.
 - ATtiny85 실제 1번 RESET은 `10kΩ → 3.3V` 풀업을 사용한다.
 - 실제 8번 VCC와 4번 GND 가까이에 0.1µF 디커플링 캐패시터를 권장한다.
 - 전원 입구에는 10~100µF 전해 캐패시터를 사용할 수 있으며 `+ → 3.3V`, `- → GND`다.
@@ -96,7 +98,7 @@
 | IR 시험 송신 | TESTED | `t` 명령 뒤 `IR test command sent`, `TX=TESTED`, KY-022 LED 점멸 확인 |
 | 메인 펌웨어 IR 자동 인식 | TESTED | 포고핀 연결 시 IR 기능이 추가되는 것을 사용자가 확인 |
 | Crypto 소스 업로드 | PARTIAL | 2184 bytes/8192, RAM 112/512 컴파일 성공. ISP 서명은 정상/오류 사례가 혼재 |
-| Crypto 독립 포고핀 동작 | BLOCKED | UNO D10~D13 연결 시에만 Crypto Module이 나타남. RESET/SDA/SCL 풀업 또는 접촉 문제 확인 필요 |
+| Crypto 독립 포고핀 동작 | RESOLVED | UNO ISP 선 제거 시 인식되지 않던 배선 문제를 사용자가 해결했다고 확인 |
 | Wi-Fi ATtiny85 펌웨어 | PARTIAL | Flash 1340/8192, RAM 91/512 컴파일 성공. 현재 ISP 서명 오류로 실물 업로드 미완료 |
 | 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트와 ESP32 전체 빌드 통과 |
 
@@ -134,7 +136,8 @@
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
-| `project/circuit-diagrams/` | 공통 포고 버스, IR·Crypto 모듈, UNO ISP 회로도 전용 폴더 |
+| `project/circuit-diagrams/` | 독립 포고 포트 2개, IR·Crypto 모듈, UNO ISP 회로도 전용 폴더 |
+| `project/easyeda/MainModule.eprj2` | 2026-09-11 최신 EasyEDA Pro 메인 회로도 원본 |
 | `project/ESP32_IR_Module_Test/` | IR 포고핀 단독 검사 펌웨어 |
 | `project/ATtiny85_Upload_Test/` | ATtiny85 PB4 점멸 프로그래밍 검사 |
 | `project/ATtiny85_IR_Receiver_Test/` | KY-022 입력 기초 검사 |
@@ -148,9 +151,10 @@
 
 ## 다음 작업
 
-1. Crypto 모듈 전원을 끄고 UNO ISP 선을 모두 제거한 최소 회로에서 RESET 10kΩ, SDA/SCL 4.7kΩ, 포고핀 연속성을 확인한다.
-2. UNO D10, D11, D12, D13을 하나씩 제거해 어느 선이 독립 회로의 누락을 대신하는지 분리한다. D10이면 RESET 풀업, D11이면 SDA, D13이면 SCL을 우선 확인한다. D12는 정상 실행에 필요하지 않아야 한다.
-3. Crypto가 UNO 없이 인식되고 `Run Cipher Demo` → `SELF TEST PASS` → `Clear Results`까지 동작하는지 실물 확인한다.
+1. GPIO43/44에 `TwoWire(1)` 두 번째 I²C 버스를 구현하고 검색·명령 전송이 검출된 포트를 사용하도록 수정한다.
+2. USB CDC/UART0 설정에서 GPIO43/44와 `Serial` 충돌 여부를 실물 확인한다.
+3. 두 커넥터의 실제 피치와 EasyEDA 풋프린트를 대조한다.
 4. Wi-Fi ATtiny85 업로드에서 정상 서명 `1E 93 0B`를 확보하고 포고핀 연결 시 `WiFi Module` 자동 인식과 LED 점멸을 실물 확인한다.
-5. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
-6. 편집기 상태 모델과 픽셀 비교를 v4.4 IR/Crypto/WiFi 화면까지 확장한다.
+5. Crypto가 UNO 없이 `Run Cipher Demo` → `SELF TEST PASS` → `Clear Results`까지 동작하는지 최종 회귀 확인한다.
+6. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
+7. 편집기 상태 모델과 픽셀 비교를 v4.4 IR/Crypto/WiFi 화면까지 확장한다.
