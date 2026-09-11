@@ -16,9 +16,9 @@
 | 루트의 AI 문서 | 새 AI용 프롬프트, 첫 메시지, 현재 상태, 환경 안내 |
 | `project/LogicCube_main/` | 지금 수정·빌드할 최신 펌웨어와 헤더 |
 | `project/ATtiny85_IR_Module/` | I²C 주소 0x30 IR 송수신 모듈 펌웨어 |
-| `project/ATtiny85_Crypto_Module/` | I²C 주소 0x31 XTEA 교육용 암호 모듈 펌웨어 |
+| `project/ATtiny85_Crypto_Module/` | I²C 주소 0x31의 현재 XTEA v1 펌웨어. 최종 6단 로터리 회로용 펌웨어는 후속 작업 |
 | `project/ATtiny85_WiFi_Module/` | I²C 주소 0x32 Wi-Fi 기능 식별 모듈 펌웨어 |
-| `project/circuit-diagrams/` | 독립 포고 포트 2개, IR·암호 모듈 및 ISP 프로그래밍 텍스트 회로도 |
+| `project/circuit-diagrams/` | 독립 포고 포트 2개와 IR·암호·Wi-Fi·FM/RDS 라디오 모듈 텍스트 회로도 |
 | `project/ESP32_IR_Module_Test/` | 포고핀과 IR 모듈 단독 통신 검사 코드 |
 | `project/libraries/TinyWireS/` | ATtiny85 슬레이브 펌웨어 빌드 의존성 |
 | `project/design/` | 디자인 JSON |
@@ -40,7 +40,7 @@
 
 Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. ATtiny85 모듈은 해당 모듈 폴더의 `.ino`를 UNO의 `Arduino as ISP`로 프로그래밍한다. 메인 보드에는 Arduino IDE의 일반 업로드를 사용한다.
 
-현재 실물 상태에서 IR 모듈은 인식과 시험 송신까지 확인됐다. Crypto 모듈이 UNO ISP 선을 제거하면 인식되지 않던 배선 문제는 사용자가 해결했다고 확인했다. 메인 회로에는 보안 GPIO1/2와 기타 GPIO43/44 독립 포트가 있으며, GPIO43/44용 두 번째 I²C 펌웨어는 아직 구현 전이다.
+현재 실물 상태에서 IR 모듈은 인식과 시험 송신까지 확인됐다. Crypto 모듈이 UNO ISP 선을 제거하면 인식되지 않던 배선 문제는 사용자가 해결했다고 확인했다. 2026-09-11 암호 회로는 6단 로터리 선택기로 개편했고 라디오 회로와 교육 범위를 확정했으나 두 기능의 새 펌웨어/UI는 아직 구현 전이다. 메인 회로에는 보안 GPIO1/2와 기타 GPIO43/44 독립 포트가 있으며, GPIO43/44용 두 번째 I²C 펌웨어도 아직 구현 전이다.
 
 `LogicCube_main.ino.bin`은 앱 이미지다. 부트로더·파티션을 합친 범용 설치 파일이라고 가정하지 말고 Arduino IDE의 업로드 경로를 사용한다.
 

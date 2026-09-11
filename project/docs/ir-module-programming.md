@@ -4,6 +4,8 @@
 
 최종 모듈에서 KY-022 S 신호의 외부 10kΩ 풀업은 제거한다. ATtiny85 펌웨어가 `INPUT_PULLUP`을 사용한다. SDA와 SCL의 4.7kΩ 풀업 두 개, RESET의 10kΩ 풀업은 유지한다.
 
+2026-09-11 최종 회로는 별도 상태 LED를 사용하지 않는다. 현재 펌웨어가 PB4에 상태를 출력하더라도 PB4가 미연결이면 회로 동작에는 영향이 없다. 실제 리모컨 프레임 녹화·저장·재송신은 아직 구현 전이며 현재 코드는 활동 감지와 고정 시험 패턴 송신만 제공한다.
+
 ## 1. TinyWireS 라이브러리 설치
 
 Arduino IDE에서 `Sketch > Include Library > Manage Libraries`를 열고 `TinyWireS`를 검색한다. `TinyWireS by Nadav Matalon`을 설치한다.

@@ -9,7 +9,7 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 - 메인 펌웨어 v4.4 WiFi Module 구현: 2열 홈, 5개 버튼 이동, Wi-Fi/BLE 검색·상세, USB HID 데모, 보드 정보
 - Wi-Fi/BLE 상세 값 가독성 개선: RSSI·채널/주소·보안·BSSID는 3× 글꼴, 라벨·안내는 2× 글꼴
 - 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 회로 구성. v4.4 펌웨어는 GPIO1/2에서 IR(0x30)·Crypto(0x31)·WiFi(0x32)를 자동 인식하며 GPIO43/44 두 번째 버스는 후속 작업
-- ATtiny85 IR 송수신 모듈과 XTEA 교육용 암호 모듈 펌웨어, UNO ISP/포고핀 배선 문서 추가
+- ATtiny85 IR 송수신 모듈과 암호 모듈 펌웨어, UNO ISP/포고핀 배선 문서 추가. 암호 회로는 6단 로터리 알고리즘 선택기로 개편했으며 펌웨어/UI 개편은 후속 작업
 - 브라우저 미리보기 편집기 1~2단계 완료: 480×320 Canvas, 예제 상태, 디자인 속성 편집, 즉시 갱신, 픽셀 격자, 전후 비교
 - 자동 검증 완료: Node 테스트 28개, Python 테스트 5개, v4.4 C++ 화면 경계·이동·부분 갱신 검사
 - ESP32 v4.4 전체 빌드 통과 기록: Flash 1,229,807 bytes, 정적 RAM 78,936 bytes
@@ -17,6 +17,8 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 - 최신 상세 UI와 v4.4 WiFi 모듈 기능을 합친 저장소 소스는 전체 재빌드 통과, 보드 업로드는 아직 미수행
 - Crypto 모듈의 UNO ISP 선 제거 후 인식 문제는 사용자 실물 수정으로 해결됨
 - 메인 EasyEDA 회로를 TP4056→MT3608→물리 스위치 전원과 독립 4핀 모듈 포트 2개 구성으로 갱신하고 연결 검사 24/24 통과
+- RDA5807M·ATtiny85·SMA 안테나·스테레오 오디오 잭으로 구성한 FM/RDS 라디오 회로와 수신기 관점의 신호 간섭 교육 범위 확정
+- IR 회로의 별도 상태 LED를 생략하고, 메인 화면에서 조작하는 리모컨 녹화·재송신 기능은 펌웨어 후속 작업으로 기록
 
 상세한 최신 기록은 [CURRENT_STATE.md](CURRENT_STATE.md), 처음 이어서 작업할 때는 [START_HERE.md](START_HERE.md)를 확인한다.
 
@@ -29,6 +31,7 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 | `project/ATtiny85_Crypto_Module/` | 암호 포고핀 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | 주소 0x32 Wi-Fi 식별 모듈 펌웨어 |
 | `project/circuit-diagrams/` | 독립 포고 포트 2개와 모듈별 텍스트 회로도 모음 |
+| `project/circuit-diagrams/07-radio-module.md` | FM/RDS 라디오 모듈 최종 연결과 교육 범위 |
 | `project/easyeda/MainModule.eprj2` | 최신 EasyEDA Pro 메인 회로도 원본 |
 | `project/ESP32_IR_Module_Test/` | IR 모듈 단독 I²C 검사 스케치 |
 | `project/libraries/TinyWireS/` | ATtiny85 I²C 슬레이브 의존 라이브러리 |
