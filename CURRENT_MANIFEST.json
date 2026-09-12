@@ -1,58 +1,58 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-09-11",
+  "generated_at": "2026-09-13",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
   "file_count": 163,
   "files": [
     {
       "path": ".gitignore",
-      "size": 631,
-      "sha256": "b786eede4c6cc801b3ac52afbbfbad57e763d36106cd38f15d36a1fe26777dd4"
+      "size": 626,
+      "sha256": "d2c3b5d1e23a26fe5eef691bbad278e50b15490cbe145ba8b72aaf4adca9369d"
     },
     {
       "path": "AI_FIRST_MESSAGE_KO.md",
-      "size": 2137,
-      "sha256": "759d74edab4630b8cc2f2df9e0260c02b8016db78cf9f937960d0a6c74e7732d"
+      "size": 2139,
+      "sha256": "ed07c4906347d13a7d8e6f215e80b9fec488239bfdc0c797ef7053874636b8a9"
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17010,
-      "sha256": "06b7fde4c42c11f270edb4bd2db6f3eb40d1c0131723aec7eab22d2b7085e524"
+      "size": 17013,
+      "sha256": "fcc1465b9e7fc59efc329f58dc988abc0214760f7661b62909c03437ab2bbf37"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
-      "size": 3268,
-      "sha256": "a5a0e73e5ac945b526b2eb4039dc8cd6f669225b1aee3f8bc04e52ae2110f922"
+      "size": 3262,
+      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 12096,
-      "sha256": "4f6dea340fb4f83b7a01e0167c6eea6600c30839614a79887aa78ff8f2c3219a"
+      "size": 13047,
+      "sha256": "f653b5d93c1199b54aaf6bd0a6f06f23fe71bc055517a5ad3f838ceecc35a452"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
-      "size": 1749,
-      "sha256": "4fabb25bc6dff835252a126bd7759813e2250adb7e3b07f64df6d26d2969bcb6"
+      "size": 1800,
+      "sha256": "09b7f99dcf12bb5c7b2ebb12d3769993f5e185527dc0de3bcbf029318337eb9c"
     },
     {
       "path": "MANIFEST.json",
-      "size": 455578,
-      "sha256": "afd64ffc5d9396cbc3ac005dddffdbcf01ffec8d16b4667ead4be571a4e435c0"
+      "size": 463664,
+      "sha256": "e3436c7dd7d1a49f9f6ea232880e44ab1924819e77b2eac4e4f7e647b62f43cc"
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 12080,
-      "sha256": "5d2263d83bceb034920891402bba1a00a046351ea16d1faff0132646caf8f2ed"
+      "size": 12916,
+      "sha256": "009cf2408842ea826d744f10a81499ff76e9cb401e9e28798ac3e1164c59fc34"
     },
     {
       "path": "README.md",
-      "size": 4718,
-      "sha256": "18923eb266496af5f0cc81976eea2ef21349773a1138acf7f91a2c86ef1b00c6"
+      "size": 4729,
+      "sha256": "1eaad01a3003f5bbc530bf59cbade69a9c6f9c5896d555be3efb7c2761eea33e"
     },
     {
       "path": "START_HERE.md",
-      "size": 5285,
-      "sha256": "374be8cdddaf9976286d34a49386cdf17c928b05a86ebcab1ef8cb47621bde18"
+      "size": 5289,
+      "sha256": "181af4ac529fc6a6bfdcf6cb12c211fdc7aa01abe1231172a098835a9c210494"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -81,8 +81,8 @@
     },
     {
       "path": "build_snapshots/logiccube-ui-host/hardware_config.h",
-      "size": 1036,
-      "sha256": "fc99dc2fdf9cab7d8426b1d88948065729951db9166e067bae75c583b68b9d2b"
+      "size": 1068,
+      "sha256": "f2d887a0a91de19d9299b368249603313c6ba4aabb04721d8a7cb525ef0d2ce0"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/home.ppm",
@@ -101,13 +101,13 @@
     },
     {
       "path": "build_snapshots/logiccube-ui-host/ui_host.cpp",
-      "size": 7671,
-      "sha256": "21d51e5375c99b4f2057ea4dc60dd72a538bde7be56f0d9ceffd7290628ff90d"
+      "size": 7829,
+      "sha256": "ce69ef3fa9d27b091d1ef6aa393b6a1bb882584cc0b751d33af4e88204839624"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/ui_screens.h",
-      "size": 20191,
-      "sha256": "65d5356e3cb254e953bc3fe5b9ff202d366ca74f4eac1d95a667e3115e832714"
+      "size": 20672,
+      "sha256": "21aa9626c05f100792d49ebdb0a7d3c4b0d3f57560fb818135f1c1524180b41a"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/ui_theme.h",
@@ -156,43 +156,43 @@
     },
     {
       "path": "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino",
-      "size": 4640,
-      "sha256": "bef0d4becc7b8a4051bc5312798d159bd53246f0628cb345c708cc0a5bf55e87"
+      "size": 4497,
+      "sha256": "e60afeecc819a8a1fa2b88fd29fb2975510260db534590a5296707486198c570"
     },
     {
       "path": "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino",
-      "size": 3139,
-      "sha256": "a12b48f9ecd1efced4cbf49d007955aaf7dfd648df6116ef3dfc038e6ce91f6b"
+      "size": 3024,
+      "sha256": "fab0f39e3ff7cdbf86787b63ed42607493dcf974642fa951a741338c4a54cd21"
     },
     {
       "path": "project/ATtiny85_IR_Receiver_Test/ATtiny85_IR_Receiver_Test.ino",
-      "size": 960,
-      "sha256": "9b672711aa5024fc916facabd1f0d8704c4cebd0b410756b2d298a215b516cdb"
+      "size": 928,
+      "sha256": "54f40512bf58863507ee3a497f68a1a0a6a8cbcd571048e726dd7cacffd0fed5"
     },
     {
       "path": "project/ATtiny85_Upload_Test/ATtiny85_Upload_Test.ino",
-      "size": 388,
-      "sha256": "7150b731900d403e1bfc50271e21d04cedc9b62ab1e8940fa1015af084c4b190"
+      "size": 370,
+      "sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7"
     },
     {
       "path": "project/ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino",
-      "size": 2128,
-      "sha256": "9b2479c411fb552b822f9d88afc09bf9e068c20b77d7a3ecd5a71d63c3bf8ebe"
+      "size": 2051,
+      "sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c"
     },
     {
       "path": "project/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
-      "size": 914,
-      "sha256": "b7531be083d86ad75b937e076ae00fae400a4b38c5f37ab1d471e809d2b553f6"
+      "size": 883,
+      "sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497"
     },
     {
       "path": "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
-      "size": 2628,
-      "sha256": "88b8ae7ddda46568e9955b0c904dd99d127d963c6b4afbf354357c65c65750a2"
+      "size": 2538,
+      "sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 25843,
-      "sha256": "65523d8ab265e007c9095462ecff8270e7af93c14f90540b990de8ee54edf0bb"
+      "size": 25657,
+      "sha256": "b4a37905558421d0115e7bb772ba73a09d4fa4a4f8e86817899053150c4ba599"
     },
     {
       "path": "project/LogicCube_main/font5x7.h",
@@ -201,13 +201,13 @@
     },
     {
       "path": "project/LogicCube_main/hardware_config.h",
-      "size": 1671,
-      "sha256": "dd80450205c0c6528f0818d4f5cd0643bad4ab0a079a3701c829cb1540fb9e7f"
+      "size": 1625,
+      "sha256": "a16f0e95b2064f88000093485aae62576e56e457554e9e6f18dca51152c8799d"
     },
     {
       "path": "project/LogicCube_main/ui_screens.h",
-      "size": 30449,
-      "sha256": "fbb112adc44418de1412a26ff71bda93c4d334a0a48d89e0ada7f9506316fd40"
+      "size": 29766,
+      "sha256": "3a8a4c967608c492148d2bcd4ebafb1b27daea3cad2a602937f5afdff3973227"
     },
     {
       "path": "project/LogicCube_main/ui_theme.h",
@@ -221,18 +221,18 @@
     },
     {
       "path": "project/circuit-diagrams/01-ir-module.md",
-      "size": 4658,
-      "sha256": "b021e3580030ac42c1ad548bfd65584accb685a45b088b2b7a31302d0d136911"
+      "size": 4674,
+      "sha256": "09f4d6dba2f4773fae0f8f89020be962a6325ac4feaaca91d676e7f59222c2ba"
     },
     {
       "path": "project/circuit-diagrams/02-crypto-module.md",
-      "size": 5540,
-      "sha256": "d6354ab2b702613594639ce9317b7ad5fc7b4db93a378138890e1f25a7e58e3a"
+      "size": 5637,
+      "sha256": "139963cb5711f2aad40938a72cbfad6b4ba8c2eb19ddf2cb393243a800711443"
     },
     {
       "path": "project/circuit-diagrams/03-attiny85-programming.md",
-      "size": 2703,
-      "sha256": "da81989b05aaafaabd207f15c452c862fee6a22f3fafab29052544b44fb33def"
+      "size": 2636,
+      "sha256": "4ddffc92a7895b601a978d50008987752d0825d69c562d542fe36de682bf9339"
     },
     {
       "path": "project/circuit-diagrams/04-main-module-physical-switch.md",
@@ -241,23 +241,23 @@
     },
     {
       "path": "project/circuit-diagrams/05-main-module-wiring-guide-ko.md",
-      "size": 4341,
-      "sha256": "2b283170be5e57ba13d7b5b9fa64676b34565873285696e1024e24404d7e6b06"
+      "size": 5350,
+      "sha256": "ee98db9bd5773776f625d7f54d1714f54c2ebc60b210ccb423ddebc1e294f829"
     },
     {
       "path": "project/circuit-diagrams/06-wifi-identity-module.md",
-      "size": 2333,
-      "sha256": "c83aac4d4745dbc60091ce74b3fcc555cfb2ee4df3b0da5accefb0c4628a505c"
+      "size": 2280,
+      "sha256": "1df9f37662c475d66f5bc82f5e7c69a23eb146c9616f6b24377649d32c2afab4"
     },
     {
       "path": "project/circuit-diagrams/07-radio-module.md",
-      "size": 5067,
-      "sha256": "ca98c2272d3efcd007b43e7978077c69671e2a76f30df7ae667d74c26f3d8c91"
+      "size": 5154,
+      "sha256": "1c1e15fbcd49266bffbd94785cd715307cacb3c29b2211c34bd6e095e57a8e77"
     },
     {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
-      "size": 1345,
-      "sha256": "408b8d01874c1883480fb7ddb53fbdf47028b671dd91ecdad185f5aa8b7897c6"
+      "size": 1385,
+      "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b"
     },
     {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Two_Port_Physical_Switch_2026-09-11.tel",
@@ -266,8 +266,8 @@
     },
     {
       "path": "project/circuit-diagrams/README.md",
-      "size": 3097,
-      "sha256": "d576182aad6655ee495a53f9cfeff558ef2e900d535649a954e85834ac385d9d"
+      "size": 3105,
+      "sha256": "b3fd465890f5b4b3d6cd3f60341e9e4420bfdb79c7b6dfd16e38df03ff69e68c"
     },
     {
       "path": "project/design/ir-module-pogo-schematic.png",
@@ -276,8 +276,8 @@
     },
     {
       "path": "project/design/ir-module-pogo-schematic.svg",
-      "size": 10192,
-      "sha256": "ee0f30d440b9057c1f3450c553cbfb5590a61bdb8a130949533317f7eb6c8d0e"
+      "size": 10009,
+      "sha256": "b8d3a7464f69288793a290e7b611998467625749595281910b2e9f4141423cbc"
     },
     {
       "path": "project/design/logiccube-ui.json",
@@ -291,68 +291,68 @@
     },
     {
       "path": "project/design/main-module-physical-switch-wiring-ko.svg",
-      "size": 9954,
-      "sha256": "d016fc7f60f75747d5be126189d5c92e3a18281ee06568014699c515f9c0cdc4"
+      "size": 10123,
+      "sha256": "f4fdac8a266e9886bbbcc7a74a583618b9de7f47fce31d8ab1e45d3c465fc639"
     },
     {
       "path": "project/docs/browser-preview-editor-spec.md",
-      "size": 16112,
-      "sha256": "d0f9ca36fd6fd6a1c4c89256cb2609c87d83bca8a4596a4c76dbb307b785549e"
+      "size": 16109,
+      "sha256": "e46de35c6b8bed921e6ad1761b2afe1ca4cc657158b497ad16214719b2f18dea"
     },
     {
       "path": "project/docs/crypto-module-programming.md",
-      "size": 4533,
-      "sha256": "3d7ede825ff8c82f5005c1acea1de97f785d889f749c575226390f2010a0b067"
+      "size": 4632,
+      "sha256": "46648a033cf2864e9809d6d78d47c1b19da32af0e399d5d5eba1edeb50446c03"
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 2285,
-      "sha256": "3faea5199aadbf442e4bab77d90d64ab812f42fb8d437e4e3b5fd0e7b0fca598"
+      "size": 2287,
+      "sha256": "60287e43d0ae644736d26fd8d4417d29d5baa2597a8c5d76ede40dba1b817a51"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17322,
-      "sha256": "c8877fa6b95faf46f7d484fc85c61f387393e0c0f38b9db93ab8321483a2f67a"
+      "size": 17331,
+      "sha256": "83d4fcbab54087e3996ea3d49bd6c1bf4fe53cfa29d6dab4ad8eaab13870d218"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
-      "size": 3278,
-      "sha256": "651b78897e159331b92744ad91d401778b83de9d226820bb897a45a79fc4bac1"
+      "size": 3272,
+      "sha256": "2784f1236a3480b8eaefd52bef8a56a17aa2e0a6376f61e5e4240a0e3079a5dd"
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 12096,
-      "sha256": "4f6dea340fb4f83b7a01e0167c6eea6600c30839614a79887aa78ff8f2c3219a"
+      "size": 13047,
+      "sha256": "f653b5d93c1199b54aaf6bd0a6f06f23fe71bc055517a5ad3f838ceecc35a452"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5285,
-      "sha256": "374be8cdddaf9976286d34a49386cdf17c928b05a86ebcab1ef8cb47621bde18"
+      "size": 5289,
+      "sha256": "181af4ac529fc6a6bfdcf6cb12c211fdc7aa01abe1231172a098835a9c210494"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
-      "size": 2574,
-      "sha256": "dbad7147bfd44e7901d0744000e24a470d2ff1ac4847bd1b361cd59938ba71ee"
+      "size": 2514,
+      "sha256": "ce70659a1fb40b9bddfbd4ddcfb7f4c68d8dc3c969c2ded3326433cf97b33b5f"
     },
     {
       "path": "project/docs/ir-module-programming.md",
-      "size": 3418,
-      "sha256": "4e9551aabce62bc530534128b86ec17b18250eb3dcab5a2d5ae84f663b260586"
+      "size": 3423,
+      "sha256": "1a7067c4b12ae06d0d28058a8ef71eb719c68510ee6685ead38aa41f6bad861d"
     },
     {
       "path": "project/docs/ir-submodule-breadboard.md",
-      "size": 2638,
-      "sha256": "c34fd9972c98ea8b26f6b85700cba24c78edcf11e2a2c3b13105b2879356f2f0"
+      "size": 2577,
+      "sha256": "ea4af8f568354b93009beee8056eaf604643516c1fcd92d532a6ac291f70c769"
     },
     {
       "path": "project/docs/module-bus-protocol.md",
-      "size": 3195,
-      "sha256": "c5fdb2a09d1fba31661b131b5715e147b324a4e0c02a00d07da27e7a87f68947"
+      "size": 3202,
+      "sha256": "33de75e92385fb3526d84a31c9f71eb0ea43244206e97bca983787f9edd8b599"
     },
     {
       "path": "project/docs/ui-redesign.md",
-      "size": 6470,
-      "sha256": "129037d97e4661f9fa07b16575a55129d9e9f2c63789da8578f68801aceef6f2"
+      "size": 6467,
+      "sha256": "f6f0288964a0c4449bbec033a426e1b20e34f137b73566b38bb1a879376b189b"
     },
     {
       "path": "project/easyeda/MainModule.eprj2",
@@ -366,78 +366,78 @@
     },
     {
       "path": "project/libraries/TinyWireS/.gitattributes",
-      "size": 33,
-      "sha256": "d871d9701de6f43ff5d9e3cf8b1658205df53018e4d77784492edcd8e09ede47"
+      "size": 32,
+      "sha256": "99ecbf67ae7c6b0796d14372d73c6b1b660b9c677dd68a3121fa5fbe23c84610"
     },
     {
       "path": "project/libraries/TinyWireS/.gitignore",
-      "size": 577,
-      "sha256": "3c759b7de237decaf168bb442f78f2ebc7defac6b0663c554692e47fa409ee9a"
+      "size": 549,
+      "sha256": "bcca0a31614220fe039508ce962267bd92f9796c19c7bdb56c6379a736fb29e0"
     },
     {
       "path": "project/libraries/TinyWireS/README.md",
-      "size": 3670,
-      "sha256": "4c476ba200bba7dc307b6be5362d99be4685ee19274bbf00687132e619bc3cc3"
+      "size": 3609,
+      "sha256": "375e74fdcb31426dbf640f32cf525b63ea9c6ca5f9b5d70f53f549bd409a6e52"
     },
     {
       "path": "project/libraries/TinyWireS/TinyWireS.cpp",
-      "size": 3493,
-      "sha256": "937ef0d81c71a9d914a190d1d986ea5a17f863e91403d9567442b32efa7ebf6d"
+      "size": 3405,
+      "sha256": "2fe449e1817cd09ea3aad34b85ad155c66b143079c47b2f51a45deaf6bb13301"
     },
     {
       "path": "project/libraries/TinyWireS/TinyWireS.h",
-      "size": 2899,
-      "sha256": "527779b22b18e32d98d6877fd2478cc2a952ff452dce6ad7cbdd6365d1028e20"
+      "size": 2831,
+      "sha256": "ca3e52ac4ac19f75606acc6fbae212d69f061ef03bebbc0a159eca4db3bf2f62"
     },
     {
       "path": "project/libraries/TinyWireS/examples/TinyWireS_example/ATtiny84A_Slave/ATtiny84A_Slave.ino",
-      "size": 3302,
-      "sha256": "411ac42fc67b98d9f951db40006a6ff707c3d6f81fe401ea842bd230beea6ffa"
+      "size": 3221,
+      "sha256": "5e15e5167b7e0f114a4a9d273d507a9daa85948b9492d26f2999b8a0b5d2ce6e"
     },
     {
       "path": "project/libraries/TinyWireS/examples/TinyWireS_example/Arduino_Uno_Master/Arduino_Uno_Master.ino",
-      "size": 4282,
-      "sha256": "17a2043e111d5464692c9cd63973662ddc7747f718c0e338a5de26675aecee5a"
+      "size": 4184,
+      "sha256": "5f7a9b980a05f211a318baadfc01bb8fb0303f1dc70141944d8cb7f3090d63ac"
     },
     {
       "path": "project/libraries/TinyWireS/extras/License.txt",
-      "size": 1326,
-      "sha256": "fcfeb9a2eea3280cfc4ce4471d248dd50e72572d776dafd43a3a603c35e32b35"
+      "size": 1313,
+      "sha256": "679c83035b90ccb00d18bd7929c715bf848519b76abd9c71afdb7ebed137e815"
     },
     {
       "path": "project/libraries/TinyWireS/keywords.txt",
-      "size": 841,
-      "sha256": "fc89dc0cfc34e22c852d7fa5c128b041783cd2046569768646b8a174ea86e8b0"
+      "size": 804,
+      "sha256": "e826d2660a551cd58d57b33fed6b3f433dd263197aef09370380bcd3c136d402"
     },
     {
       "path": "project/libraries/TinyWireS/library.json",
-      "size": 439,
-      "sha256": "9c3de0a937628e41c44cf385bde25b51ae2e87b9a767c067315713a2129da48a"
+      "size": 421,
+      "sha256": "c312a7849d40e534c0d0bff03f33d0b92790763147464c1432c4641fab3ee4a9"
     },
     {
       "path": "project/libraries/TinyWireS/library.properties",
-      "size": 255,
-      "sha256": "a1074950fb9df7b874a431c506670f4885ef740633e70298821b4e4196ccdb3a"
+      "size": 246,
+      "sha256": "d2d69eb4f5403cf0aeb56d381b368a5ed4e070f47eca063d3b4c6a2ecee40870"
     },
     {
       "path": "project/libraries/TinyWireS/utility/USI_TWI_Slave.c",
-      "size": 11155,
-      "sha256": "134e73f66ded4180cd74e3c7f4d83ee15f4ef0c8febd87393443997bdc6ef606"
+      "size": 10876,
+      "sha256": "c3dfc781a65db3d753774ac2b2e485fc8233f61aefeb524e892b950ddb1c8b4f"
     },
     {
       "path": "project/libraries/TinyWireS/utility/USI_TWI_Slave.h",
-      "size": 2696,
-      "sha256": "0899fe98b04c770f5d3b9261c11f1f97874af2893d8232efd7ab2bfb24eefda0"
+      "size": 2626,
+      "sha256": "416e77fe64d38ae1c7b12b27e19f67ddaef3095f0a9f2293d9c746feb87d71d0"
     },
     {
       "path": "project/output/diagnostics/inspect_video.cjs",
-      "size": 1929,
-      "sha256": "6ac8706da84819f8f83ec1421540f1ab456a81f9aebf9ce3fa4652a951086e2f"
+      "size": 1957,
+      "sha256": "c64abfed42f9b9a50940194bde6c06826dc3a8184caa06a4ccb68c4a1b4d99c1"
     },
     {
       "path": "project/output/diagnostics/verify_link.py",
-      "size": 3163,
-      "sha256": "14f4adca9a7ccf47428ba3a2dbb2edf63c1825b81a48488bce2ce4b071fce250"
+      "size": 3217,
+      "sha256": "a738db0c1179b6f58c8be69c2e62307c826e7dd3f469560386a9a3e8abccb8a0"
     },
     {
       "path": "project/output/diagnostics/video-contact-sheet.png",
@@ -481,8 +481,8 @@
     },
     {
       "path": "project/output/module-integration/verification.json",
-      "size": 3037,
-      "sha256": "cc106a9958e9d932655e8f7e21a80a1f5a03f59771d7fd3d71f99b9487c84c69"
+      "size": 3036,
+      "sha256": "40d480dde8cbe7a325a241191b85e0267107f241c4901c38bf1fd6d293207f22"
     },
     {
       "path": "project/output/ui-redesign/activity-info.png",
@@ -506,13 +506,13 @@
     },
     {
       "path": "project/output/ui-redesign/build-verification-v4.1.json",
-      "size": 1217,
-      "sha256": "50d2c03ec4fed358a7003ea4b8fad52525f71c98c7509dbd65f607495aaab01f"
+      "size": 1198,
+      "sha256": "e21f6660c55b2afc695d240008eac11f78876121fcce223a05b322240c519396"
     },
     {
       "path": "project/output/ui-redesign/build-verification.json",
-      "size": 1151,
-      "sha256": "4f71da50bf7e4379bdca727be7c71bf95f64bf530d3ac138e40427e1f836b18f"
+      "size": 1150,
+      "sha256": "a40ca57a0899806633637394d66fc1dd40b4d8611939a9f90c693a3060d14ef2"
     },
     {
       "path": "project/output/ui-redesign/home-wifi.png",
@@ -601,8 +601,8 @@
     },
     {
       "path": "project/preview-editor/README.md",
-      "size": 4175,
-      "sha256": "42f076ad9ffcc4df502635fafef67b48ba41d7afd478e2d66342b44ce5359d05"
+      "size": 4168,
+      "sha256": "1f36e9a2ce683cb2a6ab34ceedf68475c323714d93928f8db646d97121902217"
     },
     {
       "path": "project/preview-editor/generated/font.json",
@@ -611,73 +611,73 @@
     },
     {
       "path": "project/preview-editor/index.html",
-      "size": 7914,
-      "sha256": "2677b9d16c6d28e6c962ee5b3f98c97b5990ae4542ec39ea64d9fc7535acc650"
+      "size": 8084,
+      "sha256": "e0a635702dbe64656386180bcb2cff6ec7283e5ef93c464b76004b4f75b3e51d"
     },
     {
       "path": "project/preview-editor/package.json",
-      "size": 187,
-      "sha256": "324cb461345bfdee5713b90420ad16fa226b01551661dee405d26e7688399375"
+      "size": 196,
+      "sha256": "9dcbf69631d92aaaefc09eae36b36d37d11c8b20e4baba63ab6ba06a26dd9c21"
     },
     {
       "path": "project/preview-editor/src/app.js",
-      "size": 19899,
-      "sha256": "e04cf3bf504ea7233e43bc71586a90f808f3ac81543acea2c59842cb993461a8"
+      "size": 20466,
+      "sha256": "7b7c6fae43610b0b5a4b290607b1893f73ef8dcaf9e501db98141b54ed0ee670"
     },
     {
       "path": "project/preview-editor/src/fixtures.js",
-      "size": 5407,
-      "sha256": "577ea723372c8a98c91fef2c4d587188e14d8e0e0f78e474b7f484d94931fac3"
+      "size": 5612,
+      "sha256": "62544a57a3f796a5e55b404ebb93fd703dabc0dc4ab580de8678d74ab1d74f84"
     },
     {
       "path": "project/preview-editor/src/input-policy.js",
-      "size": 613,
-      "sha256": "3ddc2960d09fcc396e9b07f93b3c4f03d04ad0414344711485fe6325920e45d2"
+      "size": 624,
+      "sha256": "84b65b063c9352c796369c60b4fdfe0e0ae50a409b9a3ed1e6c5123d61eeb529"
     },
     {
       "path": "project/preview-editor/src/navigation.js",
-      "size": 11981,
-      "sha256": "ada54c59482e1a6c48200af51cfe23047e38ab1aa08daf76e7f1d9ddea325e81"
+      "size": 12374,
+      "sha256": "3e37768289c4ff15cae291e0629e0fd0f2f82f70ff5dbe6c163320b5050fe819"
     },
     {
       "path": "project/preview-editor/src/renderer.js",
-      "size": 20000,
-      "sha256": "f515f9cfd5d04bbfa78f275915ab8d53549876a88a93387c473cc84d6fb0df53"
+      "size": 20451,
+      "sha256": "a846bd47bf09333a0f7f92bdcc16c3c11fc56bb01dcb6ae7b9577fa9723c487b"
     },
     {
       "path": "project/preview-editor/src/validation.js",
-      "size": 10235,
-      "sha256": "c7a1589669385023d8708958ff7976aad012531cdc72145d39647e19b357dcfd"
+      "size": 10577,
+      "sha256": "c5e301a992d2266bc3516a8c68ebc7a119deb8d9477f7fe36ff9783dbdaa6693"
     },
     {
       "path": "project/preview-editor/styles.css",
-      "size": 15489,
-      "sha256": "c8c344291b2d85b3ec998ffd82cebab81fdb09f427606a6743ba6b04f4ce55ab"
+      "size": 15982,
+      "sha256": "bf57124fdefede6f018c01dd71e0bca8d915f4449779bc405f835cc61a8644d5"
     },
     {
       "path": "project/preview-editor/tests/input-policy.test.mjs",
-      "size": 1215,
-      "sha256": "de4ae933bc7748e36a012c0feb940e0a460d09c5856098d8c281124e2fcaf96a"
+      "size": 1242,
+      "sha256": "12a2712b4c65b7536b41e1b0968426202808012ea334abc01c5c16adfa8b20c1"
     },
     {
       "path": "project/preview-editor/tests/navigation.test.mjs",
-      "size": 9255,
-      "sha256": "0b54d10f7258fed5b245d494dcbef03356903ed3effbac236a64566413e3a53e"
+      "size": 9493,
+      "sha256": "0ac08baff12b491bbc748603a9dc09f4504502ad88e2899245d42713d479bfb5"
     },
     {
       "path": "project/preview-editor/tests/renderer.test.mjs",
-      "size": 6019,
-      "sha256": "446ad076a697640a2a14c87f844255b65fd17170bb6eb0df74f9cee26182d0be"
+      "size": 6185,
+      "sha256": "63b4e9ca13e10bf854fe318ef37373550cbd86585af7d1ec04a7bb39922c72ec"
     },
     {
       "path": "project/preview-editor/tests/validation.test.mjs",
-      "size": 7199,
-      "sha256": "857a9242f523325cdaae6ec4cf34f3ae2edd3f99f563a44840dd2f8925eb7936"
+      "size": 7420,
+      "sha256": "c5e3e6a73c1c26e7a1fd1c2e6b1db4f007db66ab6494b3aa301fb6eb16405061"
     },
     {
       "path": "project/sketch_may7a/sketch_may7a.ino",
-      "size": 824,
-      "sha256": "2b989e38d76d049753f63b9766372daf4489fe2b8e91ab16e0dab4808c00cd11"
+      "size": 863,
+      "sha256": "7013a30478bd5824dbf011c850f2903b3023ba64fcd9c991994f0aa79fc53a81"
     },
     {
       "path": "project/tests/test_ui_theme.py",
@@ -686,8 +686,8 @@
     },
     {
       "path": "project/tests/ui_host.cpp",
-      "size": 11278,
-      "sha256": "054331b7a9fda1f51c65daf0e206f5e197c8c6561aa495f0cb49b79c944c1fe0"
+      "size": 11049,
+      "sha256": "0d5f0741e1fda615c49d3fa4350e7a09000a1519e506efedfe67a97d6841fb16"
     },
     {
       "path": "project/tools/build_ui_cached.py",
@@ -696,13 +696,13 @@
     },
     {
       "path": "project/tools/export_preview_assets.py",
-      "size": 1803,
-      "sha256": "687b5de2c242338d967d2aa39288baacbe66abb83f4f25b3b6d4ccf44948e7b2"
+      "size": 1858,
+      "sha256": "168a5a837941e96a2ec36b6b71e4df63f4926d45927753a5828877700b0da0d5"
     },
     {
       "path": "project/tools/generate_current_manifest.py",
-      "size": 1972,
-      "sha256": "f61255ad8a7301968adf00e4dc5ee211ab3c11be0f7cdff50838732ff041b20a"
+      "size": 2043,
+      "sha256": "9e3efe3184e09a30f3e0e346f5879443180f0fc4a6e3456884133027f56f1fda"
     },
     {
       "path": "project/tools/generate_ui_theme.py",
@@ -721,8 +721,8 @@
     },
     {
       "path": "project/tools/update_preview_detail_snapshots.mjs",
-      "size": 2596,
-      "sha256": "135a7fe5cfe4ec8727eb8941d1e978b956d61fccd49e231b606d147bbfc47732"
+      "size": 2674,
+      "sha256": "f469ab3f16a203dafb6ae69ad9191fca63c1e5e7f35ef25392a8e1a3df415891"
     },
     {
       "path": "references/images/01-wiring-breadboard.png",
@@ -796,13 +796,13 @@
     },
     {
       "path": "references/module-development/README.md",
-      "size": 1240,
-      "sha256": "643c2a438421edd809ecb728b32fe81aaa2eebf6e3fb12769368422c1d6777a3"
+      "size": 1224,
+      "sha256": "79bd6667803a418e0ae786d2e6f571d5e628148a7fc92339ef4a2214b39682c8"
     },
     {
       "path": "references/module-development/serial-and-upload-log.md",
-      "size": 1957,
-      "sha256": "08fe0fac451d24aa31776bea3f57d18351e8d58f1db5dcabf7b94577744a9efb"
+      "size": 1898,
+      "sha256": "1ba433c4071e1d44875889b2f98bf213d74eb857bbdaea8cc10483c4877ee65a"
     },
     {
       "path": "references/upload-log.txt",
