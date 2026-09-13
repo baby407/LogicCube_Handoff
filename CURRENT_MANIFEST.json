@@ -41,8 +41,8 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 14495,
-      "sha256": "c2d2ffc2f65f4dc161bd1d4950bf9d0efbdf5a416f6792814e638f36ed47a67c"
+      "size": 14705,
+      "sha256": "590b31e11b4b5d2489b534798578701ad10711aeed887af50cc8b9975261ccca"
     },
     {
       "path": "README.md",
@@ -191,8 +191,8 @@
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 28621,
-      "sha256": "e03133c7b97a3ecd815f4039688a4dcdd74134767bcdb32fc4403a6c3e894d37"
+      "size": 29719,
+      "sha256": "181948cf4d17ac0ce4af47f447386bc28708231cecf125131fcfb95233327c45"
     },
     {
       "path": "project/LogicCube_main/crypto_engine.h",
@@ -206,8 +206,8 @@
     },
     {
       "path": "project/LogicCube_main/hardware_config.h",
-      "size": 2050,
-      "sha256": "fb486f1b09b30ccf44db881808d16a5ef6d0d55d148bb8dd3f5342c6831ad26c"
+      "size": 2134,
+      "sha256": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967"
     },
     {
       "path": "project/LogicCube_main/ui_screens.h",
@@ -261,8 +261,8 @@
     },
     {
       "path": "project/circuit-diagrams/08-battery-gauge.md",
-      "size": 1137,
-      "sha256": "40e3c3d88569ed2af481f8dad26a6c823af2db91ea8721d9979a3985b304fbc5"
+      "size": 1382,
+      "sha256": "91b6951c4b77ab13c5ba3ec71c263ffe8e1694aa349a4df2f2cdbc5303a926f3"
     },
     {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
@@ -491,8 +491,8 @@
     },
     {
       "path": "project/output/module-integration/battery-v46-verification.json",
-      "size": 1260,
-      "sha256": "a8b961a10673bdcec2d69f6fd779db6fb3dd4f94bc8a6a8f458db3092c8e2f0a"
+      "size": 1570,
+      "sha256": "bc2cdc484e72b239e8d50926ce24dfc3c6294c58ad7f13affdadc2e1db52c38f"
     },
     {
       "path": "project/output/module-integration/crypto-v45-verification.json",

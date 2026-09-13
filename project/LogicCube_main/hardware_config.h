@@ -19,6 +19,8 @@
 #define BATTERY_ADC_PIN 8
 #define BATTERY_DIVIDER_NUMERATOR 2
 #define BATTERY_DIVIDER_DENOMINATOR 1
+#define BATTERY_ADC_REFERENCE_MV 3300
+#define BATTERY_ADC_CALIBRATION_PERMILLE 1014
 
 // Four-contact pogo module bus. Modules use 3.3 V I2C and identify themselves
 // with a fixed packet. IR, Crypto, and Wi-Fi identity modules are supported.

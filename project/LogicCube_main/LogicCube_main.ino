@@ -902,18 +902,21 @@ constexpr unsigned long BATTERY_READ_INTERVAL_MS = 1000;
 unsigned long lastBatteryReadMs = 0;
 
 uint8_t batteryPercentFromMillivolts(uint16_t mv) {
-  static const uint16_t volts[] = {3400, 3600, 3700, 3800, 3900, 4000, 4100, 4200};
-  static const uint8_t levels[] = {0, 10, 25, 45, 65, 80, 90, 100};
-  if (mv <= volts[0]) return 0;
-  if (mv >= volts[7]) return 100;
-  for (uint8_t i = 1; i < 8; ++i) {
-    if (mv <= volts[i]) {
-      const uint32_t span = volts[i] - volts[i - 1];
-      return levels[i - 1] +
-             (uint32_t)(mv - volts[i - 1]) * (levels[i] - levels[i - 1]) / span;
-    }
-  }
+  if (mv >= 4200) return 100;
+  if (mv >= 4100) return 90;
+  if (mv >= 4000) return 80;
+  if (mv >= 3900) return 70;
+  if (mv >= 3800) return 60;
+  if (mv >= 3700) return 50;
+  if (mv >= 3600) return 40;
+  if (mv >= 3500) return 30;
+  if (mv >= 3400) return 20;
+  if (mv >= 3300) return 10;
   return 0;
+}
+
+uint16_t batteryThresholdForPercent(uint8_t percent) {
+  return percent == 0 ? 0 : 3200 + (uint16_t)percent * 10;
 }
 
 bool updateBatteryReading(bool force = false) {
@@ -921,15 +924,43 @@ bool updateBatteryReading(bool force = false) {
   if (!force && now - lastBatteryReadMs < BATTERY_READ_INTERVAL_MS) return false;
   lastBatteryReadMs = now;
 
-  analogRead(BATTERY_ADC_PIN);  // Discard the first sample after ADC switching.
-  uint32_t pinMillivolts = 0;
-  for (uint8_t i = 0; i < 16; ++i) pinMillivolts += analogReadMilliVolts(BATTERY_ADC_PIN);
-  pinMillivolts /= 16;
-  const uint32_t measured = pinMillivolts * BATTERY_DIVIDER_NUMERATOR /
-                            BATTERY_DIVIDER_DENOMINATOR;
+  // A 100k/100k divider has a relatively high source impedance. The 0.1uF
+  // capacitor and the discarded samples let the ADC sampling node settle.
+  for (uint8_t i = 0; i < 8; ++i) {
+    analogRead(BATTERY_ADC_PIN);
+    delayMicroseconds(100);
+  }
+  uint32_t rawSum = 0;
+  for (uint8_t i = 0; i < 64; ++i) {
+    rawSum += analogRead(BATTERY_ADC_PIN);
+    delayMicroseconds(100);
+  }
+  const uint16_t rawAverage = (rawSum + 32) / 64;
+  const uint32_t measured =
+    (uint64_t)rawAverage * BATTERY_ADC_REFERENCE_MV *
+    BATTERY_DIVIDER_NUMERATOR * BATTERY_ADC_CALIBRATION_PERMILLE /
+    (4095ULL * BATTERY_DIVIDER_DENOMINATOR * 1000ULL);
   const bool valid = measured >= 2500 && measured <= 4500;
-  const uint16_t nextMillivolts = valid ? (uint16_t)measured : 0;
-  const uint8_t nextPercent = valid ? batteryPercentFromMillivolts(nextMillivolts) : 0;
+  const bool wasValid = batteryReadingValid;
+  const uint16_t nextMillivolts = !valid ? 0 : !wasValid ? (uint16_t)measured :
+    (uint16_t)(((uint32_t)batteryMillivolts * 7 + measured + 4) / 8);
+  const uint8_t candidatePercent = valid ? batteryPercentFromMillivolts(nextMillivolts) : 0;
+  uint8_t nextPercent = batteryPercent;
+  constexpr uint16_t PERCENT_HYSTERESIS_MV = 20;
+  if (!valid) {
+    nextPercent = 0;
+  } else if (!wasValid) {
+    nextPercent = candidatePercent;
+  } else if (candidatePercent > batteryPercent) {
+    const uint16_t upperBoundary = batteryThresholdForPercent(candidatePercent) +
+      (candidatePercent == 100 ? 0 : PERCENT_HYSTERESIS_MV);
+    if (nextMillivolts >= upperBoundary)
+      nextPercent = candidatePercent;
+  } else if (candidatePercent < batteryPercent) {
+    const uint16_t lowerBoundary = batteryThresholdForPercent(batteryPercent);
+    if (nextMillivolts + PERCENT_HYSTERESIS_MV < lowerBoundary)
+      nextPercent = candidatePercent;
+  }
   const uint16_t difference = nextMillivolts > batteryMillivolts ?
                               nextMillivolts - batteryMillivolts :
                               batteryMillivolts - nextMillivolts;
@@ -1472,6 +1503,7 @@ void setup() {
   );
 
   pinMode(BATTERY_ADC_PIN, INPUT);
+  analogReadResolution(12);
   analogSetPinAttenuation(BATTERY_ADC_PIN, ADC_11db);
   updateBatteryReading(true);
 
