@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-13",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 170,
+  "file_count": 171,
   "files": [
     {
       "path": ".gitignore",
@@ -16,8 +16,8 @@
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17166,
-      "sha256": "f52036c656546b11eb63efa8860a86cffeaf7f5d4c020d0bb444993e0c26b659"
+      "size": 17204,
+      "sha256": "d94f34f923f48c4a59b7164b23fd904ac609f72d418bfbde5409dffd3efcb202"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
@@ -26,8 +26,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 14121,
-      "sha256": "f733520041974c27becc670b617c703fefc81f9f9f5cef7da36031bde998957e"
+      "size": 14472,
+      "sha256": "4514fcd8aa6eefe4b5d9a45cace1fb78f8c17466b128eaa59abad00988f522fa"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -41,18 +41,18 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 14705,
-      "sha256": "590b31e11b4b5d2489b534798578701ad10711aeed887af50cc8b9975261ccca"
+      "size": 15245,
+      "sha256": "fd6daa40076c7be9148ad5b470d5fce75984676dd30c0912720d1aeae40e6957"
     },
     {
       "path": "README.md",
-      "size": 4806,
-      "sha256": "f645d9b96febe6f6b77c1aa645ce2fe89dfed24d58238ceac3141b3be4da8767"
+      "size": 4833,
+      "sha256": "226eb06a51f5b5ee9496add703bcb1cf0b216f8afe6488db0a145b3b2c00b4d1"
     },
     {
       "path": "START_HERE.md",
-      "size": 5258,
-      "sha256": "35d8da674090cba95fcd1ff3e8a63e2dd7904919f77e9ad457563ee0cf73b567"
+      "size": 5217,
+      "sha256": "a16b785720f2d611d971600b9761caa6a8739724f6a49b669f92b327ca8a236d"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -191,8 +191,8 @@
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 29719,
-      "sha256": "181948cf4d17ac0ce4af47f447386bc28708231cecf125131fcfb95233327c45"
+      "size": 30860,
+      "sha256": "a07efde946e99f7af1a781b403e794675e9507dace26a39c0bf66f9a06d418e9"
     },
     {
       "path": "project/LogicCube_main/crypto_engine.h",
@@ -321,8 +321,8 @@
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17166,
-      "sha256": "f52036c656546b11eb63efa8860a86cffeaf7f5d4c020d0bb444993e0c26b659"
+      "size": 17204,
+      "sha256": "d94f34f923f48c4a59b7164b23fd904ac609f72d418bfbde5409dffd3efcb202"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
@@ -331,13 +331,13 @@
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 14121,
-      "sha256": "f733520041974c27becc670b617c703fefc81f9f9f5cef7da36031bde998957e"
+      "size": 14472,
+      "sha256": "4514fcd8aa6eefe4b5d9a45cace1fb78f8c17466b128eaa59abad00988f522fa"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5258,
-      "sha256": "35d8da674090cba95fcd1ff3e8a63e2dd7904919f77e9ad457563ee0cf73b567"
+      "size": 5217,
+      "sha256": "a16b785720f2d611d971600b9761caa6a8739724f6a49b669f92b327ca8a236d"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -498,6 +498,11 @@
       "path": "project/output/module-integration/crypto-v45-verification.json",
       "size": 1575,
       "sha256": "2bf0f9a6709a21cdee4f4bfc8e9694ff44214c510287b0f5e8b3923087d76e00"
+    },
+    {
+      "path": "project/output/module-integration/module-stability-v461-verification.json",
+      "size": 1285,
+      "sha256": "3b693259cbc42892d5266f0b4de7af04a51d30878a7fb0e57521a77249467d7c"
     },
     {
       "path": "project/output/module-integration/verification.json",

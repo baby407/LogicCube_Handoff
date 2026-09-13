@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-09-13",
+  "version": "v4.6.1 Stable Modules",
+  "diagnosis": [
+    "Crypto v2 raw ADC bytes normally fluctuate by a few counts",
+    "previous publishModuleState treated every raw change as a UI revision",
+    "battery test GPIO1 conflicts with pogo SDA and must not be used"
+  ],
+  "fix": [
+    "raw ADC-only packet changes update telemetry without triggering redraw",
+    "algorithm selection, flags, change count, connection and identity still trigger redraw",
+    "battery ADC remains GPIO8"
+  ],
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hardware_test": "NOT RUN - user will verify screen and button stability",
+  "sources": {
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "project/LogicCube_main/ui_screens.h": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3",
+    "project/LogicCube_main/hardware_config.h": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967",
+    "project/LogicCube_main/LogicCube_main.ino": "a07efde946e99f7af1a781b403e794675e9507dace26a39c0bf66f9a06d418e9"
+  }
+}

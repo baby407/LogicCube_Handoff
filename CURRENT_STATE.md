@@ -4,7 +4,7 @@
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.6 Battery Gauge 통합본**이다. v4.5 Crypto Selector 기능을 유지하고 GPIO8 배터리 전압·잔량 표시를 추가했다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.6.1 Stable Modules 통합본**이다. Crypto Selector와 GPIO8 배터리 잔량 표시를 유지하고 Crypto v2의 미세한 ADC 변화가 전체 UI를 반복 갱신하던 문제를 수정했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
@@ -54,7 +54,7 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.6
+### 메인 펌웨어 v4.6.1
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
@@ -64,6 +64,8 @@
 - 모듈이 연결되면 홈 메뉴 `Modules`가 `IR Module`, `Crypto Module` 또는 `WiFi Module`로 바뀐다.
 - 세 번 연속 응답 실패 시 약 1.5초 뒤 연결 해제로 반영한다.
 - GPIO8에서 100kΩ/100kΩ 분압된 배터리 전압을 1초마다 평균 측정해 상단 백분율과 Board Info 전압으로 표시한다.
+- Crypto v2 패킷의 실시간 ADC 하위 변화만 발생했을 때는 화면 revision을 올리지 않아 0.5초 주기의 전체 재렌더링과 버튼 반응 저하를 막는다.
+- GPIO1은 포고핀 SDA 전용이다. 배터리 분압과 0.1µF 필터는 GPIO8에만 연결한다.
 
 ### IR 모듈
 

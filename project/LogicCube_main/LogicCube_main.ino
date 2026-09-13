@@ -56,7 +56,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.6 Battery Gauge"
+#define FIRMWARE_VER "v4.6.1 Stable Modules"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -1020,6 +1020,26 @@ bool detectKnownModule(ModuleView &detected) {
 }
 
 void publishModuleState(const ModuleView &next) {
+  // Protocol v2 includes the live rotary ADC value in resultTag[0..1]. A few
+  // raw counts of normal ADC noise must not advance the UI revision every
+  // 500 ms; doing so makes the screen look as if it continuously reloads.
+  const bool cryptoAdcOnly = moduleView.connected && next.connected &&
+                             moduleView.kind == MODULE_CRYPTO &&
+                             next.kind == MODULE_CRYPTO &&
+                             moduleView.version >= 2 && next.version >= 2 &&
+                             moduleView.address == next.address &&
+                             moduleView.version == next.version &&
+                             moduleView.flags == next.flags &&
+                             moduleView.events == next.events &&
+                             moduleView.resultTag[2] == next.resultTag[2] &&
+                             (moduleView.resultTag[0] != next.resultTag[0] ||
+                              moduleView.resultTag[1] != next.resultTag[1]);
+  if (cryptoAdcOnly) {
+    moduleView.resultTag[0] = next.resultTag[0];
+    moduleView.resultTag[1] = next.resultTag[1];
+    return;
+  }
+
   const bool changed = moduleView.connected != next.connected ||
                        moduleView.kind != next.kind ||
                        moduleView.address != next.address ||
@@ -1399,7 +1419,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.6 Battery Gauge / Physical Power",
+    "v4.6.1 Stable Modules / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1436,7 +1456,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.6 Battery Gauge"
+    "LogicCube v4.6.1 Stable Modules"
   );
 
   Serial.println(
