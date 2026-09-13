@@ -16,7 +16,7 @@
 | 루트의 AI 문서 | 새 AI용 프롬프트, 첫 메시지, 현재 상태, 환경 안내 |
 | `project/LogicCube_main/` | 지금 수정·빌드할 최신 펌웨어와 헤더 |
 | `project/ATtiny85_IR_Module/` | I²C 주소 0x30 IR 송수신 모듈 펌웨어 |
-| `project/ATtiny85_Crypto_Module/` | I²C 주소 0x31의 현재 XTEA v1 펌웨어. 최종 6단 로터리 회로용 펌웨어는 후속 작업 |
+| `project/ATtiny85_Crypto_Module/` | I²C 주소 0x31, 6단 로터리 선택을 보내는 프로토콜 v2 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | I²C 주소 0x32 Wi-Fi 기능 식별 모듈 펌웨어 |
 | `project/circuit-diagrams/` | 독립 포고 포트 2개와 IR·암호·Wi-Fi·FM/RDS 라디오 모듈 텍스트 회로도 |
 | `project/ESP32_IR_Module_Test/` | 포고핀과 IR 모듈 단독 통신 검사 코드 |
@@ -24,8 +24,8 @@
 | `project/design/` | 디자인 JSON |
 | `project/docs/` | UI 적용 내역, 브라우저 편집기 제작 명세, 인수인계 문서 원본 |
 | `project/tools/`, `project/tests/` | 설정 변환·렌더링·빌드 보조 도구와 테스트 |
-| `project/output/ui-redesign/` | v4.4 UI 화면 PNG와 과거 v4.1 빌드 검증 기록 |
-| `project/output/module-integration/` | v4.4 모듈 통합 검증 기록과 소스 해시 |
+| `project/output/ui-redesign/` | v4.5 UI 화면 PNG와 과거 v4.1 빌드 검증 기록 |
+| `project/output/module-integration/` | 과거 v4.4 빌드 기록과 최신 v4.5 소프트웨어 검증 기록 |
 | `project/output/diagnostics/` | 동영상 진단 이미지·스크립트, 초기 메뉴 수정 전 백업 |
 | `project/output/build-menu-redraw/` | 이전 빌드 중간 파일 |
 | `project/sketch_may7a/` | 기존 작업공간의 과거 GPIO10 감지 실험 코드. 현재 메인 펌웨어 아님 |
@@ -34,13 +34,13 @@
 | `environment/` | 원래 빌드 명령 데이터베이스 등 환경 참고 자료 |
 | `MANIFEST.json` | 포함 파일 목록, 원본 경로, 분류, 크기, SHA-256 |
 
-최신 UI 이미지는 `project/output/ui-redesign/`의 `modules-ir.png`, `modules-crypto.png`, `modules-crypto-result.png`를 포함한다. 검색 결과와 암호 TAG는 테스트 데이터이며, PNG는 실제 UI 코드로 렌더링한 PC 결과다.
+최신 UI 이미지는 `project/output/ui-redesign/`의 `modules-ir.png`, `modules-crypto.png`, `crypto-input.png`, `crypto-key.png`, `crypto-result.png`를 포함한다. 암호 결과는 테스트 데이터이며 PNG는 실제 UI 코드로 렌더링한 PC 결과다.
 
 ## 현재 펌웨어 사용
 
 Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. ATtiny85 모듈은 해당 모듈 폴더의 `.ino`를 UNO의 `Arduino as ISP`로 프로그래밍한다. 메인 보드에는 Arduino IDE의 일반 업로드를 사용한다.
 
-현재 실물 상태에서 IR 모듈은 인식과 시험 송신까지 확인됐다. Crypto 모듈이 UNO ISP 선을 제거하면 인식되지 않던 배선 문제는 사용자가 해결했다고 확인했다. 2026-09-11 암호 회로는 6단 로터리 선택기로 개편했고 라디오 회로와 교육 범위를 확정했으나 두 기능의 새 펌웨어/UI는 아직 구현 전이다. 메인 회로에는 보안 GPIO1/2와 기타 GPIO43/44 독립 포트가 있으며, GPIO43/44용 두 번째 I²C 펌웨어도 아직 구현 전이다.
+현재 실물 상태에서 배터리 전원으로 메인 모듈과 포고핀 연결 시험을 완료했다. IR 모듈은 인식과 시험 송신까지 확인됐고 Crypto 모듈의 UNO ISP 선 제거 문제도 해결됐다. 암호 회로용 프로토콜 v2와 메인 Crypto Lab은 구현·PC 검증됐으며 새 펌웨어의 실물 업로드와 로터리 위치 보정은 남아 있다. GPIO43/44용 두 번째 I²C와 라디오 펌웨어/UI도 아직 구현 전이다.
 
 `LogicCube_main.ino.bin`은 앱 이미지다. 부트로더·파티션을 합친 범용 설치 파일이라고 가정하지 말고 Arduino IDE의 업로드 경로를 사용한다.
 

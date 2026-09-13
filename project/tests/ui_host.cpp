@@ -16,6 +16,7 @@ public:
   String(int n) : std::string(std::to_string(n)) {}
   String(unsigned n) : std::string(std::to_string(n)) {}
   String(unsigned long n) : std::string(std::to_string(n)) {}
+  String(char c) : std::string(1, c) {}
   String substring(unsigned begin, unsigned end) const {
     if (begin > end) std::swap(begin, end);
     if (begin >= size()) return "";
@@ -25,9 +26,10 @@ public:
 };
 #define PROGMEM
 #include "hardware_config.h"
+#include "crypto_engine.h"
 #include "ui_theme.h"
 #include "font5x7.h"
-#define FIRMWARE_VER "v4.4 WiFi Module"
+#define FIRMWARE_VER "v4.5 Crypto Selector"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -111,6 +113,17 @@ bool clearCryptoModuleState() {
   needRedraw = true;
   return true;
 }
+bool executeCryptoLab() {
+  LogicCubeCrypto::Result result;
+  if (!LogicCubeCrypto::run(cryptoSelection(), cryptoPlain, cryptoKeySlot, result)) return false;
+  cryptoResultAlgorithm = cryptoSelection();
+  cryptoCipherText = "";
+  for (uint8_t i = 0; i < result.cipherLength; ++i)
+    cryptoCipherText += hexByte(result.cipher[i]);
+  cryptoRecoveredText = result.recovered;
+  cryptoResultVerified = result.verified;
+  return true;
+}
 bool requestWiFiModuleBlink() {
   ++wifiBlinkCalls;
   moduleActionStatus = MODULE_ACTION_WIFI_BLINK_SENT;
@@ -155,6 +168,13 @@ int main() {
   assert(asciiText("abc\n\t") == "abc??");
   assert(asciiText("\xEA\xB0\x80\xEB\x82\x98") == "??");
   assert(logicCubePinsUnique());
+  for (uint8_t algorithm = 1; algorithm <= 6; ++algorithm) {
+    LogicCubeCrypto::Result result;
+    assert(LogicCubeCrypto::run(algorithm, "PAY10000", 1, result));
+    assert(result.verified);
+    assert(std::string(result.recovered) == "PAY10000");
+    assert(result.cipherLength == (algorithm == 6 ? 16 : 8));
+  }
   fresh(SCREEN_MAIN_MENU); save("home");
   press('L'); assert(currentScreen==SCREEN_MAIN_MENU);
   press('U'); assert(menuIndex==4); press('D'); assert(menuIndex==0);
@@ -209,12 +229,19 @@ int main() {
   ++moduleView.revision; needRedraw=true;
   drawCurrentScreen(); parity("IR module disconnected");
   moduleView.connected=true; moduleView.kind=MODULE_CRYPTO; moduleView.address=CRYPTO_MODULE_ADDRESS;
-  moduleView.version=1; ++moduleView.revision; moduleActionIndex=0; moduleActionStatus=MODULE_ACTION_NONE;
+  moduleView.version=2; moduleView.flags=CRYPTO_MODULE_V2_FLAG_SELECTION_VALID;
+  moduleView.events=4; moduleView.resultTag[0]=0x02; moduleView.resultTag[1]=0x00;
+  moduleView.resultTag[2]=3; ++moduleView.revision; moduleActionIndex=0; moduleActionStatus=MODULE_ACTION_NONE;
   needRedraw=true; drawCurrentScreen(); save("modules-crypto"); parity("Crypto module connected");
-  press('O'); assert(cryptoCalls==1 && moduleActionStatus==MODULE_ACTION_CRYPTO_STARTED);
-  save("modules-crypto-result"); parity("Crypto demo result");
-  press('D'); press('O'); assert(cryptoClearCalls==1 && moduleView.events==0);
-  parity("Crypto clear result"); press('L');
+  press('O'); assert(currentScreen==SCREEN_CRYPTO_INPUT); save("crypto-input");
+  press('R'); press('U'); parity("Crypto input edit"); press('O');
+  assert(currentScreen==SCREEN_CRYPTO_KEY); save("crypto-key");
+  press('D'); press('O'); assert(currentScreen==SCREEN_CRYPTO_RESULT && cryptoResultVerified);
+  save("crypto-result"); parity("Crypto result"); press('R');
+  assert(currentScreen==SCREEN_CRYPTO_KEY); press('L'); assert(currentScreen==SCREEN_CRYPTO_INPUT);
+  cryptoCursor=0; press('L'); assert(currentScreen==SCREEN_MODULE_SCAN);
+  press('D'); press('O'); assert(cryptoClearCalls==1);
+  parity("Crypto clear change count"); press('L');
   moduleView.connected=true; moduleView.kind=MODULE_WIFI; moduleView.address=WIFI_MODULE_ADDRESS;
   moduleView.version=1; moduleView.flags=WIFI_MODULE_FLAG_READY; moduleView.events=0;
   ++moduleView.revision; moduleActionIndex=0; moduleActionStatus=MODULE_ACTION_NONE;

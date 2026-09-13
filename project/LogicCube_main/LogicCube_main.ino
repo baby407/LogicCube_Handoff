@@ -49,11 +49,12 @@
 #include "hardware_config.h"
 #include "ui_theme.h"
 #include "font5x7.h"
+#include "crypto_engine.h"
 
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.4 WiFi Module"
+#define FIRMWARE_VER "v4.5 Crypto Selector"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -1029,6 +1030,29 @@ bool clearCryptoModuleState() {
   return sent;
 }
 
+bool executeCryptoLab() {
+  const uint8_t selection = cryptoSelection();
+  LogicCubeCrypto::Result result;
+  if (!LogicCubeCrypto::run(selection, cryptoPlain, cryptoKeySlot, result)) {
+    cryptoResultAlgorithm = 0;
+    cryptoCipherText = "";
+    cryptoRecoveredText = "NO ROTARY SELECTION";
+    cryptoResultVerified = false;
+    serialLog("CRYPTO", "Cannot run: rotary selection is invalid");
+    return false;
+  }
+
+  cryptoResultAlgorithm = selection;
+  cryptoCipherText = "";
+  for (uint8_t i = 0; i < result.cipherLength; ++i)
+    cryptoCipherText += hexByte(result.cipher[i]);
+  cryptoRecoveredText = result.recovered;
+  cryptoResultVerified = result.verified;
+  serialLog("CRYPTO", String(cryptoAlgorithmName(selection)) +
+                      (result.verified ? " round trip verified" : " round trip failed"));
+  return true;
+}
+
 bool requestWiFiModuleBlink() {
   const bool sent = sendModuleCommand(MODULE_WIFI, WIFI_MODULE_COMMAND_BLINK_STATUS);
   moduleActionStatus = sent ? MODULE_ACTION_WIFI_BLINK_SENT : MODULE_ACTION_FAILED;
@@ -1298,7 +1322,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.4 WiFi Module / Physical Power",
+    "v4.5 Crypto Selector / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1335,7 +1359,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.4 WiFi Module"
+    "LogicCube v4.5 Crypto Selector"
   );
 
   Serial.println(

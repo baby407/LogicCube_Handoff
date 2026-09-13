@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-13",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 163,
+  "file_count": 168,
   "files": [
     {
       "path": ".gitignore",
@@ -11,13 +11,13 @@
     },
     {
       "path": "AI_FIRST_MESSAGE_KO.md",
-      "size": 2139,
-      "sha256": "ed07c4906347d13a7d8e6f215e80b9fec488239bfdc0c797ef7053874636b8a9"
+      "size": 2225,
+      "sha256": "ba4ad31338ee8e2b6db759fa38901259d6d45d71e06040d7ef7e1f422a7628ea"
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17013,
-      "sha256": "fcc1465b9e7fc59efc329f58dc988abc0214760f7661b62909c03437ab2bbf37"
+      "size": 17130,
+      "sha256": "2679c6c104c0afb385d9a7e439acb07cfa98f5ec00f677cb30a55a7d20efb850"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
@@ -26,8 +26,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 13047,
-      "sha256": "f653b5d93c1199b54aaf6bd0a6f06f23fe71bc055517a5ad3f838ceecc35a452"
+      "size": 13482,
+      "sha256": "436b1a83d274be34dfa6488ceb6fcffe48b0861d6c69402fd53dc6aa2eb36009"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -41,18 +41,18 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 12916,
-      "sha256": "009cf2408842ea826d744f10a81499ff76e9cb401e9e28798ac3e1164c59fc34"
+      "size": 13932,
+      "sha256": "9c43c53a64f748328802fabf70c9865227b08b9d99557167ed1fd2a80ff22854"
     },
     {
       "path": "README.md",
-      "size": 4729,
-      "sha256": "1eaad01a3003f5bbc530bf59cbade69a9c6f9c5896d555be3efb7c2761eea33e"
+      "size": 4830,
+      "sha256": "08ab0c0c68bf4933779249bcabe2a270e03acf38d585422e9e5686cee962ae1f"
     },
     {
       "path": "START_HERE.md",
-      "size": 5289,
-      "sha256": "181af4ac529fc6a6bfdcf6cb12c211fdc7aa01abe1231172a098835a9c210494"
+      "size": 5224,
+      "sha256": "d27c34a4e2cd6c974e74f083b47925a26970b152f449e8e9f356b36181fd989f"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -156,8 +156,8 @@
     },
     {
       "path": "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino",
-      "size": 4497,
-      "sha256": "e60afeecc819a8a1fa2b88fd29fb2975510260db534590a5296707486198c570"
+      "size": 3524,
+      "sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2"
     },
     {
       "path": "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino",
@@ -191,8 +191,13 @@
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 25657,
-      "sha256": "b4a37905558421d0115e7bb772ba73a09d4fa4a4f8e86817899053150c4ba599"
+      "size": 26530,
+      "sha256": "74977c38aad311b46e109c5ceab3e2769966d89081807678c0cab425f173674c"
+    },
+    {
+      "path": "project/LogicCube_main/crypto_engine.h",
+      "size": 8062,
+      "sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
     },
     {
       "path": "project/LogicCube_main/font5x7.h",
@@ -201,13 +206,13 @@
     },
     {
       "path": "project/LogicCube_main/hardware_config.h",
-      "size": 1625,
-      "sha256": "a16f0e95b2064f88000093485aae62576e56e457554e9e6f18dca51152c8799d"
+      "size": 1804,
+      "sha256": "57582071c7eb3fbd415c443c9af72389b82485021d6d7d9bc1b8dc0a2af15723"
     },
     {
       "path": "project/LogicCube_main/ui_screens.h",
-      "size": 29766,
-      "sha256": "3a8a4c967608c492148d2bcd4ebafb1b27daea3cad2a602937f5afdff3973227"
+      "size": 37214,
+      "sha256": "8b9e58d8c4d2c183b1e22155da79367a4e6bbce5e23e99ca00c914aff17490fe"
     },
     {
       "path": "project/LogicCube_main/ui_theme.h",
@@ -226,8 +231,8 @@
     },
     {
       "path": "project/circuit-diagrams/02-crypto-module.md",
-      "size": 5637,
-      "sha256": "139963cb5711f2aad40938a72cbfad6b4ba8c2eb19ddf2cb393243a800711443"
+      "size": 5635,
+      "sha256": "077230c993a3de1c271a14caaa77bcab428c25082a862843c678fcd8694188a1"
     },
     {
       "path": "project/circuit-diagrams/03-attiny85-programming.md",
@@ -301,33 +306,33 @@
     },
     {
       "path": "project/docs/crypto-module-programming.md",
-      "size": 4632,
-      "sha256": "46648a033cf2864e9809d6d78d47c1b19da32af0e399d5d5eba1edeb50446c03"
+      "size": 4621,
+      "sha256": "4ac66de0b07555fddac64c91f48f0a465c4cd98b8094e2a6e10cb8afaee350dd"
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 2287,
-      "sha256": "60287e43d0ae644736d26fd8d4417d29d5baa2597a8c5d76ede40dba1b817a51"
+      "size": 2225,
+      "sha256": "ba4ad31338ee8e2b6db759fa38901259d6d45d71e06040d7ef7e1f422a7628ea"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17331,
-      "sha256": "83d4fcbab54087e3996ea3d49bd6c1bf4fe53cfa29d6dab4ad8eaab13870d218"
+      "size": 17130,
+      "sha256": "2679c6c104c0afb385d9a7e439acb07cfa98f5ec00f677cb30a55a7d20efb850"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
-      "size": 3272,
-      "sha256": "2784f1236a3480b8eaefd52bef8a56a17aa2e0a6376f61e5e4240a0e3079a5dd"
+      "size": 3262,
+      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 13047,
-      "sha256": "f653b5d93c1199b54aaf6bd0a6f06f23fe71bc055517a5ad3f838ceecc35a452"
+      "size": 13482,
+      "sha256": "436b1a83d274be34dfa6488ceb6fcffe48b0861d6c69402fd53dc6aa2eb36009"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5289,
-      "sha256": "181af4ac529fc6a6bfdcf6cb12c211fdc7aa01abe1231172a098835a9c210494"
+      "size": 5224,
+      "sha256": "d27c34a4e2cd6c974e74f083b47925a26970b152f449e8e9f356b36181fd989f"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -346,8 +351,8 @@
     },
     {
       "path": "project/docs/module-bus-protocol.md",
-      "size": 3202,
-      "sha256": "33de75e92385fb3526d84a31c9f71eb0ea43244206e97bca983787f9edd8b599"
+      "size": 3125,
+      "sha256": "8f8988433e2cdde1ac8edc15e0b3d8bb6c366fb0683f82db61018676cd52b7dd"
     },
     {
       "path": "project/docs/ui-redesign.md",
@@ -480,6 +485,11 @@
       "sha256": "74308d0644cb5fa95ba119136e989cbeb75004aa065d0ec490089197360e8aba"
     },
     {
+      "path": "project/output/module-integration/crypto-v45-verification.json",
+      "size": 1575,
+      "sha256": "2bf0f9a6709a21cdee4f4bfc8e9694ff44214c510287b0f5e8b3923087d76e00"
+    },
+    {
       "path": "project/output/module-integration/verification.json",
       "size": 3036,
       "sha256": "40d480dde8cbe7a325a241191b85e0267107f241c4901c38bf1fd6d293207f22"
@@ -501,8 +511,8 @@
     },
     {
       "path": "project/output/ui-redesign/board-info.png",
-      "size": 3993,
-      "sha256": "d9df1d727a3342867d3892ed05a9c4351460bff37325f9b21d4aeb61d8cece74"
+      "size": 4019,
+      "sha256": "0a75745dd83a87a33208d3d52325bcfb88a396937496ba55045a3c681f7a5eb3"
     },
     {
       "path": "project/output/ui-redesign/build-verification-v4.1.json",
@@ -513,6 +523,21 @@
       "path": "project/output/ui-redesign/build-verification.json",
       "size": 1150,
       "sha256": "a40ca57a0899806633637394d66fc1dd40b4d8611939a9f90c693a3060d14ef2"
+    },
+    {
+      "path": "project/output/ui-redesign/crypto-input.png",
+      "size": 3518,
+      "sha256": "74f4c62de557e539165a19f72b38328fcbf905738c26f496b42c85eb322b7623"
+    },
+    {
+      "path": "project/output/ui-redesign/crypto-key.png",
+      "size": 3044,
+      "sha256": "e391412dbe61370c18dccc6b072e235888ed81b8657ffa5ec0695f4f5851457e"
+    },
+    {
+      "path": "project/output/ui-redesign/crypto-result.png",
+      "size": 3587,
+      "sha256": "9991df41ba6585dd41785888e773c1d3c1dc9742e1306f729da8196b9ff805db"
     },
     {
       "path": "project/output/ui-redesign/home-wifi.png",
@@ -531,8 +556,8 @@
     },
     {
       "path": "project/output/ui-redesign/modules-crypto.png",
-      "size": 3499,
-      "sha256": "16ef0b9c35e245a0deedff113cf1394f97973c248bea33f100d6dfb3de616a08"
+      "size": 3646,
+      "sha256": "7c89c787ebb9f2ae9d5aabc8491e74eb6b68f53996e5ae716d7525b1cb874c05"
     },
     {
       "path": "project/output/ui-redesign/modules-empty.png",
@@ -686,8 +711,8 @@
     },
     {
       "path": "project/tests/ui_host.cpp",
-      "size": 11049,
-      "sha256": "0d5f0741e1fda615c49d3fa4350e7a09000a1519e506efedfe67a97d6841fb16"
+      "size": 12407,
+      "sha256": "d6ec68829fec653f9a5a9b85b6af20871aaf9f6985d226fb4884d1ed20bea43c"
     },
     {
       "path": "project/tools/build_ui_cached.py",

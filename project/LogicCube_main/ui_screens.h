@@ -7,7 +7,8 @@
 enum ScreenState {
   SCREEN_MAIN_MENU, SCREEN_MODULE_SCAN, SCREEN_BADUSB, SCREEN_WIFI_SCAN,
   SCREEN_BLE_SCAN, SCREEN_BOARD_INFO, SCREEN_MENU_INFO,
-  SCREEN_WIFI_DETAIL, SCREEN_BLE_DETAIL
+  SCREEN_WIFI_DETAIL, SCREEN_BLE_DETAIL,
+  SCREEN_CRYPTO_INPUT, SCREEN_CRYPTO_KEY, SCREEN_CRYPTO_RESULT
 };
 enum ScanStage { SCAN_IDLE, SCAN_RUNNING, SCAN_READY, SCAN_FAILED };
 enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI };
@@ -98,6 +99,36 @@ bool clearIRModuleActivity();
 bool requestCryptoDemo();
 bool clearCryptoModuleState();
 bool requestWiFiModuleBlink();
+bool executeCryptoLab();
+
+char cryptoPlain[9] = "PAY10000";
+uint8_t cryptoCursor = 0;
+uint8_t cryptoKeySlot = 0;
+unsigned cryptoEditRevision = 0;
+uint8_t cryptoResultAlgorithm = 0;
+String cryptoCipherText;
+String cryptoRecoveredText;
+bool cryptoResultVerified = false;
+
+const char *cryptoAlgorithmName(uint8_t selection) {
+  static const char *names[] = {
+    "NO SELECTION", "Caesar", "Vigenere", "XOR Compare", "XTEA", "SPECK", "LEA"
+  };
+  return selection <= 6 ? names[selection] : names[0];
+}
+
+const char *cryptoKeyName(uint8_t slot) {
+  static const char *names[] = {"WEAK KEY", "KEY A", "KEY B"};
+  return names[slot < 3 ? slot : 0];
+}
+
+uint8_t cryptoSelection() {
+  return moduleView.kind == MODULE_CRYPTO && moduleView.version >= 2 ? moduleView.events : 0;
+}
+
+uint16_t cryptoRawAdc() {
+  return ((uint16_t)moduleView.resultTag[0] << 8) | moduleView.resultTag[1];
+}
 
 String asciiText(const String &value) {
   String result;
@@ -240,8 +271,12 @@ void drawHomeDescription() {
       uiText(x + 10, y + 120, "Send a 38 kHz test.", C_MUTED, C_BG, 1, w - 20);
     } else if (moduleView.kind == MODULE_CRYPTO) {
       uiText(x + 10, y + 80, "Crypto module connected.", C_ACCENT, C_BG, 1, w - 20);
-      uiText(x + 10, y + 100, "Run an XTEA cipher demo.", C_MUTED, C_BG, 1, w - 20);
-      uiText(x + 10, y + 120, "Verify the result tag.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 100, moduleView.version >= 2 ?
+             String("Selected: ") + cryptoAlgorithmName(cryptoSelection()) :
+             "Legacy XTEA self test.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 120, moduleView.version >= 2 ?
+             "Edit text, choose key, compare." : "Update selector firmware to v2.",
+             C_MUTED, C_BG, 1, w - 20);
     } else {
       uiText(x + 10, y + 80, "WiFi module connected.", C_ACCENT, C_BG, 1, w - 20);
       uiText(x + 10, y + 100, "Use the ESP32-S3 radio.", C_MUTED, C_BG, 1, w - 20);
@@ -321,7 +356,9 @@ void drawModuleScan(bool full) {
   } else {
     drawBadge(24, 48, "CONNECTED", C_ACCENT, C_BG);
     drawText(24, 76, moduleView.kind == MODULE_IR ? "IR Transceiver" :
-             moduleView.kind == MODULE_CRYPTO ? "XTEA Demo Engine" : "WiFi Feature Module",
+             moduleView.kind == MODULE_CRYPTO ?
+               (moduleView.version >= 2 ? "Crypto Selector" : "XTEA Demo Engine") :
+               "WiFi Feature Module",
              C_WHITE, C_BG, 2);
     drawText(24, 100,
              String(moduleView.kind == MODULE_IR ? "I2C 0x30   Protocol v" :
@@ -335,15 +372,24 @@ void drawModuleScan(bool full) {
                (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? C_ACCENT : C_MUTED, C_BG, 2);
       textRight(442, 134, String("EVENTS ") + String(moduleView.events), C_WHITE, C_BG, 2, 180);
     } else if (moduleView.kind == MODULE_CRYPTO) {
-      const bool passed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_PASS;
-      const bool failed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_FAIL;
-      drawText(38, 128, failed ? "SELF TEST FAIL" : passed ? "SELF TEST PASS" : "READY",
-               failed ? C_DANGER : passed ? C_ACCENT : C_MUTED, C_BG, 1);
-      textRight(442, 128, String("OPS ") + String(moduleView.events), C_WHITE, C_BG, 1, 100);
-      const String tag = String("TAG ") + hexByte(moduleView.resultTag[0]) + " " +
-                         hexByte(moduleView.resultTag[1]) + " " + hexByte(moduleView.resultTag[2]);
-      drawText(38, 148, (moduleView.flags & CRYPTO_MODULE_FLAG_RESULT_READY) ? tag : "TAG -- -- --",
-               C_MUTED, C_BG, 1);
+      if (moduleView.version >= 2) {
+        const bool valid = moduleView.flags & CRYPTO_MODULE_V2_FLAG_SELECTION_VALID;
+        drawText(38, 128, valid ? cryptoAlgorithmName(cryptoSelection()) : "NO SELECTION",
+                 valid ? C_ACCENT : C_WARNING, C_BG, 1);
+        textRight(442, 128, String("ADC ") + String(cryptoRawAdc()), C_WHITE, C_BG, 1, 100);
+        drawText(38, 148, String("ROTARY CHANGES ") + String(moduleView.resultTag[2]),
+                 C_MUTED, C_BG, 1);
+      } else {
+        const bool passed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_PASS;
+        const bool failed = moduleView.flags & CRYPTO_MODULE_FLAG_SELF_TEST_FAIL;
+        drawText(38, 128, failed ? "SELF TEST FAIL" : passed ? "SELF TEST PASS" : "READY",
+                 failed ? C_DANGER : passed ? C_ACCENT : C_MUTED, C_BG, 1);
+        textRight(442, 128, String("OPS ") + String(moduleView.events), C_WHITE, C_BG, 1, 100);
+        const String tag = String("TAG ") + hexByte(moduleView.resultTag[0]) + " " +
+                           hexByte(moduleView.resultTag[1]) + " " + hexByte(moduleView.resultTag[2]);
+        drawText(38, 148, (moduleView.flags & CRYPTO_MODULE_FLAG_RESULT_READY) ? tag : "TAG -- -- --",
+                 C_MUTED, C_BG, 1);
+      }
     } else {
       const bool ready = moduleView.flags & WIFI_MODULE_FLAG_READY;
       drawText(38, 134, ready ? "WIFI READY" : "NOT READY",
@@ -354,10 +400,14 @@ void drawModuleScan(bool full) {
 
     drawModuleActionRow(0, 176,
                         moduleView.kind == MODULE_IR ? "Send IR Test" :
-                        moduleView.kind == MODULE_CRYPTO ? "Run Cipher Demo" : "Blink Status LED");
+                        moduleView.kind == MODULE_CRYPTO ?
+                          (moduleView.version >= 2 ? "Open Crypto Lab" : "Run Cipher Demo") :
+                          "Blink Status LED");
     drawModuleActionRow(1, 224,
                         moduleView.kind == MODULE_IR ? "Clear Activity" :
-                        moduleView.kind == MODULE_CRYPTO ? "Clear Results" : "Open WiFi Scan");
+                        moduleView.kind == MODULE_CRYPTO ?
+                          (moduleView.version >= 2 ? "Clear Change Count" : "Clear Results") :
+                          "Open WiFi Scan");
 
     const char *message = moduleActionStatus == MODULE_ACTION_TX_SENT ? "IR test command sent." :
                           moduleActionStatus == MODULE_ACTION_CRYPTO_STARTED ? "Cipher demo command sent." :
@@ -526,8 +576,12 @@ void drawMenuInfo(bool full) {
       uiText(24, 194, "Send a 38 kHz transmitter test.", C_MUTED, C_BG, 1, 432);
     } else if (moduleView.kind == MODULE_CRYPTO) {
       uiText(24, 142, "Crypto module detected at I2C 0x31.", C_ACCENT, C_BG, 1, 432);
-      uiText(24, 168, "Run the XTEA round-trip self test.", C_MUTED, C_BG, 1, 432);
-      uiText(24, 194, "Read operation count and result tag.", C_MUTED, C_BG, 1, 432);
+      uiText(24, 168, moduleView.version >= 2 ?
+             "The rotary selects one of six algorithms." :
+             "Legacy firmware runs an XTEA self test.", C_MUTED, C_BG, 1, 432);
+      uiText(24, 194, moduleView.version >= 2 ?
+             "ESP32 edits text, applies keys and verifies." :
+             "Install selector protocol v2 for Crypto Lab.", C_MUTED, C_BG, 1, 432);
     } else {
       uiText(24, 142, "WiFi module detected at I2C 0x32.", C_ACCENT, C_BG, 1, 432);
       uiText(24, 168, "Blink its LED to verify the pogo link.", C_MUTED, C_BG, 1, 432);
@@ -562,6 +616,75 @@ void drawBoardInfo(bool full) {
   renderCache.revision = moduleView.revision;
 }
 
+void drawCryptoInput(bool full) {
+  if (!full && renderCache.selected == cryptoCursor &&
+      renderCache.revision == moduleView.revision &&
+      renderCache.status == (int)cryptoEditRevision) return;
+  if (full) beginScreen("Crypto Input");
+  fillRect(20, 46, 440, 224, C_BG);
+  drawBadge(24, 52, cryptoAlgorithmName(cryptoSelection()),
+            cryptoSelection() ? C_ACCENT : C_WARNING, C_BG);
+  textRight(456, 57, String("ADC ") + String(cryptoRawAdc()), C_MUTED, C_BG, 1, 90);
+  drawText(24, 88, "Edit an 8-character practice value", C_WHITE, C_BG, 1);
+  for (uint8_t i = 0; i < 8; ++i) {
+    const int x = 52 + i * 47;
+    const bool selected = i == cryptoCursor;
+    fillRect(x, 116, 40, 48, selected ? C_PANEL_HI : C_PANEL);
+    drawRect(x, 116, 40, 48, selected ? C_ACCENT : C_LINE);
+    drawText(x + 11, 128, String(cryptoPlain[i]),
+             selected ? C_ACCENT : C_WHITE, selected ? C_PANEL_HI : C_PANEL, 3);
+  }
+  drawText(24, 190, "UP/DOWN change   LEFT/RIGHT move", C_MUTED, C_BG, 1);
+  drawText(24, 214, "Use practice data only. Default: PAY10000", C_WARNING, C_BG, 1);
+  drawBottomBar("LEFT@0 Back", "UP/DOWN Character", "OK Key");
+  renderCache.selected = cryptoCursor;
+  renderCache.revision = moduleView.revision;
+  renderCache.status = (int)cryptoEditRevision;
+}
+
+void drawCryptoKey(bool full) {
+  if (!full && renderCache.selected == cryptoKeySlot &&
+      renderCache.revision == moduleView.revision) return;
+  if (full) beginScreen("Crypto Key");
+  fillRect(20, 46, 440, 224, C_BG);
+  drawText(24, 54, String("PLAIN  ") + cryptoPlain, C_WHITE, C_BG, 2);
+  drawText(24, 86, String("ALGO   ") + cryptoAlgorithmName(cryptoSelection()),
+           cryptoSelection() ? C_ACCENT : C_WARNING, C_BG, 2);
+  drawText(24, 124, "Choose an educational key slot", C_MUTED, C_BG, 1);
+  for (uint8_t i = 0; i < 3; ++i) {
+    const int y = 148 + i * 34;
+    const bool selected = i == cryptoKeySlot;
+    fillRect(24, y, 432, 28, selected ? C_PANEL_HI : C_PANEL);
+    drawRect(24, y, 432, 28, selected ? C_ACCENT : C_LINE);
+    drawText(38, y + 10, String(selected ? "> " : "  ") + cryptoKeyName(i),
+             selected ? C_ACCENT : C_WHITE, selected ? C_PANEL_HI : C_PANEL, 1);
+  }
+  drawBottomBar("LEFT Edit", "UP/DOWN Key", "OK Encrypt");
+  renderCache.selected = cryptoKeySlot;
+  renderCache.revision = moduleView.revision;
+}
+
+void drawCryptoResult(bool full) {
+  if (!full && renderCache.revision == moduleView.revision &&
+      renderCache.status == (cryptoResultVerified ? 1 : 0)) return;
+  if (full) beginScreen("Crypto Result");
+  fillRect(20, 46, 440, 224, C_BG);
+  drawBadge(24, 50, cryptoAlgorithmName(cryptoResultAlgorithm), C_ACCENT, C_BG);
+  textRight(456, 55, cryptoKeyName(cryptoKeySlot), C_MUTED, C_BG, 1, 100);
+  drawText(24, 84, "PLAIN", C_MUTED, C_BG, 1);
+  drawText(120, 80, cryptoPlain, C_WHITE, C_BG, 2);
+  drawText(24, 118, "CIPHER HEX", C_MUTED, C_BG, 1);
+  uiText(24, 138, cryptoCipherText, C_ACCENT, C_BG, 2, 432);
+  drawText(24, 178, "RECOVERED", C_MUTED, C_BG, 1);
+  drawText(120, 174, cryptoRecoveredText, C_WHITE, C_BG, 2);
+  drawText(24, 216, cryptoResultVerified ? "ROUND TRIP VERIFIED" : "ROUND TRIP FAILED",
+           cryptoResultVerified ? C_ACCENT : C_DANGER, C_BG, 2);
+  drawText(24, 248, "Demo only: encryption does not provide authentication.", C_WARNING, C_BG, 1);
+  drawBottomBar("LEFT Edit", "RIGHT Key", "OK Run Again");
+  renderCache.revision = moduleView.revision;
+  renderCache.status = cryptoResultVerified ? 1 : 0;
+}
+
 void drawCurrentScreen() {
   const bool full = !screenDrawn || lastDrawnScreen != currentScreen;
   if (full) renderCache = RenderCache();
@@ -575,6 +698,9 @@ void drawCurrentScreen() {
     case SCREEN_MENU_INFO: drawMenuInfo(full); break;
     case SCREEN_WIFI_DETAIL: drawDetail(wifiScan, true, full); break;
     case SCREEN_BLE_DETAIL: drawDetail(bleScan, false, full); break;
+    case SCREEN_CRYPTO_INPUT: drawCryptoInput(full); break;
+    case SCREEN_CRYPTO_KEY: drawCryptoKey(full); break;
+    case SCREEN_CRYPTO_RESULT: drawCryptoResult(full); break;
   }
   lastDrawnScreen = currentScreen;
   screenDrawn = true;
@@ -644,7 +770,9 @@ void handleCurrentScreen() {
             if (moduleActionIndex == 0) requestIRTestTransmission();
             else clearIRModuleActivity();
           } else if (moduleView.kind == MODULE_CRYPTO) {
-            if (moduleActionIndex == 0) requestCryptoDemo();
+            if (moduleActionIndex == 0 && moduleView.version >= 2)
+              goToScreen(SCREEN_CRYPTO_INPUT);
+            else if (moduleActionIndex == 0) requestCryptoDemo();
             else clearCryptoModuleState();
           } else if (moduleView.kind == MODULE_WIFI) {
             if (moduleActionIndex == 0) requestWiFiModuleBlink();
@@ -661,6 +789,46 @@ void handleCurrentScreen() {
     case SCREEN_BLE_SCAN: handleScan(bleScan, false); break;
     case SCREEN_WIFI_DETAIL: handleDetail(wifiScan, true); break;
     case SCREEN_BLE_DETAIL: handleDetail(bleScan, false); break;
+    case SCREEN_CRYPTO_INPUT: {
+      if (keyLeft) {
+        if (cryptoCursor == 0) goToScreen(SCREEN_MODULE_SCAN);
+        else { --cryptoCursor; needRedraw = true; }
+      } else if (keyRight && cryptoCursor < 7) {
+        ++cryptoCursor;
+        needRedraw = true;
+      } else if (keyUp || keyDown) {
+        const char charset[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const uint8_t count = sizeof(charset) - 1;
+        uint8_t index = 0;
+        while (index < count && charset[index] != cryptoPlain[cryptoCursor]) ++index;
+        if (index >= count) index = 0;
+        index = keyUp ? (index + 1) % count : (index + count - 1) % count;
+        cryptoPlain[cryptoCursor] = charset[index];
+        cryptoCipherText = "";
+        ++cryptoEditRevision;
+        needRedraw = true;
+      } else if (keyOk) {
+        goToScreen(SCREEN_CRYPTO_KEY);
+      }
+      break;
+    }
+    case SCREEN_CRYPTO_KEY:
+      if (keyLeft) goToScreen(SCREEN_CRYPTO_INPUT);
+      else {
+        const int next = movedIndex(cryptoKeySlot, 3);
+        if (next != cryptoKeySlot) {
+          cryptoKeySlot = (uint8_t)next;
+          cryptoCipherText = "";
+          needRedraw = true;
+        }
+        if (keyOk && executeCryptoLab()) goToScreen(SCREEN_CRYPTO_RESULT);
+      }
+      break;
+    case SCREEN_CRYPTO_RESULT:
+      if (keyLeft) goToScreen(SCREEN_CRYPTO_INPUT);
+      else if (keyRight) goToScreen(SCREEN_CRYPTO_KEY);
+      else if (keyOk) { executeCryptoLab(); needRedraw = true; }
+      break;
     case SCREEN_BADUSB: {
       if (badUsbRunning) break;
       if (keyLeft) { badUsbExecuted = false; goToScreen(SCREEN_MAIN_MENU); break; }

@@ -1,10 +1,10 @@
 # LogicCube ATtiny85 암호 모듈
 
-## 2026-09-11 설계 상태
+## 2026-09-13 구현 상태
 
 암호 모듈의 최종 회로 역할은 6단 로터리 스위치의 위치를 읽어 메인 ESP32-S3에 전달하는 알고리즘 선택기다. 문자와 키 입력, Caesar/Vigenère/XOR/XTEA/SPECK/LEA 계산 및 화면 시각화는 메인 모듈이 담당한다.
 
-현재 저장소의 `ATtiny85_Crypto_Module.ino`는 이전 단계의 프로토콜 v1 구현이다. 공개 데모 키로 고정 XTEA 암호화·복호화 자체 검사를 실행하며 아직 로터리 ADC를 읽지 않는다. 따라서 아래의 프로그래밍 절차는 현재 v1을 업로드하는 절차이고, 새 로터리 기능은 후속 펌웨어 작업이다.
+현재 `ATtiny85_Crypto_Module.ino`는 프로토콜 v2로 PB3 로터리 ADC를 읽는다. 메인 v4.5는 8자 입력, `WEAK KEY`/`KEY A`/`KEY B`, Caesar/Vigenère/XOR/XTEA/SPECK/LEA 실행과 복호화 왕복 확인을 담당한다. 기존 프로토콜 v1 모듈도 감지하면 과거 XTEA 자체 검사 화면으로 동작한다.
 
 ## 현재 확정 회로
 
@@ -60,39 +60,38 @@ Programmer: Arduino as ISP
 
 UNO 5V와 LogicCube 포고 버스의 3.3V를 동시에 공급하지 않는다.
 
-## 현재 구현된 v1 시험
+## 프로토콜 v2 시험
 
-현재 펌웨어와 메인 UI를 그대로 시험할 때는 다음 순서를 사용한다.
+ATtiny85와 메인 v4.5를 모두 업로드한 뒤 다음 순서로 시험한다.
 
 1. 메인 화면에서 `Crypto Module`을 연다.
-2. `Run Cipher Demo`에서 OK를 누른다.
-3. 약 0.5초 뒤 `SELF TEST PASS`, `OPS 1`, `TAG XX XX XX`가 표시되는지 확인한다.
-4. `Clear Results`를 실행해 `READY`, `OPS 0`, `TAG -- -- --`로 돌아오는지 확인한다.
+2. 로터리를 1~6으로 돌리고 화면에 Caesar, Vigenère, XOR Compare, XTEA, SPECK, LEA가 각각 표시되는지 확인한다.
+3. 표시되는 ADC가 회로도의 예상값과 가까운지 기록한다.
+4. `Open Crypto Lab`을 열고 LEFT/RIGHT로 위치를 옮기며 UP/DOWN으로 8자 연습 값을 편집한다.
+5. OK를 누르고 `WEAK KEY`, `KEY A`, `KEY B` 중 하나를 선택한다.
+6. OK로 실행해 `CIPHER HEX`, `RECOVERED`, `ROUND TRIP VERIFIED`를 확인한다.
+7. 모듈 화면의 `Clear Change Count`가 변경 횟수를 0으로 만드는지 확인한다.
 
-v1 상태 패킷은 8바이트다.
+v2 상태 패킷은 8바이트다.
 
 ```text
 0: 0x4C ('L')
 1: 0x43 ('C')
-2: protocol version = 1
-3: status flags
-4: operation count
-5..7: encrypted result tag
+2: protocol version = 2
+3: bit0 selection valid, bit1 selection changed
+4: rotary selection 1..6, invalid이면 0
+5: filtered ADC high byte
+6: filtered ADC low byte
+7: selection change count
 ```
 
-명령은 `0x10`이 고정 XTEA 데모 실행, `0x01`이 결과 초기화다. 키는 공개된 교육용 값이며 보안 키 저장소가 아니다.
+명령 `0x01`은 선택 변경 플래그와 변경 횟수를 초기화한다. 암호 계산은 메인에서 실행하며 키 슬롯은 공개된 교육용 값이므로 보안 키 저장소가 아니다.
 
-## 로터리 펌웨어 후속 작업
+## 로터리 판정과 보정
 
-1. PB3에서 ADC 값을 여러 번 읽어 평균 또는 중앙값을 구한다.
-2. 6개 위치의 실측 ADC 값을 기록한다.
-3. 인접 실측값 사이의 중간점을 판정 경계로 사용한다.
-4. 경계 부근 떨림을 막기 위해 히스테리시스와 짧은 디바운스를 적용한다.
-5. 프로토콜 버전을 올리고 선택 위치 `1~6`과 유효 상태를 메인 모듈에 전달한다.
-6. 메인 ESP32-S3에서 선택 위치를 Caesar, Vigenère, XOR, XTEA, SPECK, LEA에 매핑한다.
-7. 메인 화면의 5개 버튼으로 가상 업무 예제 또는 최대 8자의 영문·숫자와 교육용 키 슬롯을 선택한다.
+펌웨어는 PB3를 8회 평균하고 예상 ADC `930/838/696/512/320/179` 중 오차 110 이내의 가장 가까운 위치를 선택한다. 같은 판정이 25ms 간격으로 네 번 이어져야 선택을 확정한다.
 
-기존 v1 메인 펌웨어는 8바이트 패킷과 고정 XTEA 결과를 기대하므로 ATtiny85만 먼저 변경하지 않는다. ATtiny85 프로토콜과 메인 펌웨어를 같은 변경에서 함께 갱신하고 검증해야 한다.
+실물 저항 오차로 특정 위치가 `NO SELECTION`이 되거나 옆 위치로 판정되면 여섯 위치의 ADC를 기록해 `expected[]`와 허용 오차를 보정한다. ATtiny85 v2와 메인 v4.5는 함께 업로드한다.
 
 ## 과거 인식 문제
 

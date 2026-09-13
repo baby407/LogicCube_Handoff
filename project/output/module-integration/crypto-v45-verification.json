@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-09-13",
+  "version": "v4.5 Crypto Selector",
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "host_ui_and_crypto_roundtrip": "PASS - six algorithms, navigation, bounds, partial/full framebuffer parity",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hardware_test": "NOT RUN for v4.5 - user will test rotary positions",
+  "historical_pre_final_build": {
+    "result": "PASS before final Vigenere key-slot adjustment",
+    "core_version": "3.3.11",
+    "flash_bytes": 1224095,
+    "flash_limit": 1310720,
+    "ram_bytes": 82312,
+    "ram_limit": 327680,
+    "authoritative_for_final_revision": false
+  },
+  "attiny85_v2_intermediate_compile": {
+    "result": "PASS before final handoff",
+    "flash_bytes": 1348,
+    "flash_limit": 8192,
+    "ram_bytes": 110,
+    "ram_limit": 512,
+    "final_upload": "NOT RUN"
+  },
+  "sources": {
+    "project/LogicCube_main/ui_screens.h": "8b9e58d8c4d2c183b1e22155da79367a4e6bbce5e23e99ca00c914aff17490fe",
+    "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2",
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "project/LogicCube_main/hardware_config.h": "57582071c7eb3fbd415c443c9af72389b82485021d6d7d9bc1b8dc0a2af15723",
+    "project/LogicCube_main/LogicCube_main.ino": "74977c38aad311b46e109c5ceab3e2769966d89081807678c0cab425f173674c"
+  }
+}

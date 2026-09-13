@@ -8,7 +8,7 @@
 - Arduino IDE에 포함된 Arduino CLI.
 - Arduino-ESP32 3.3.8, ESP32-S3용 Xtensa 컴파일러.
 - ATtiny25/45/85 보드 코어, 내부 8MHz 설정, `Arduino as ISP` 프로그래머.
-- `project/libraries/TinyWireS/`: ATtiny85 IR/Crypto/WiFi I²C 슬레이브 펌웨어 의존성.
+- `project/libraries/TinyWireS/`: ATtiny85 IR/Crypto I²C 슬레이브 펌웨어 의존성.
 - 호스트 C++ 테스트: g++ 15.2, `C:/mingw64/bin/g++.exe`.
 - Python 3.12 계열 + Pillow: 테마 생성, 단위 검사, 미리보기 이미지, ZIP 생성.
 - Node.js + Playwright + Chrome: 이전 동영상의 프레임 확인에 사용.
@@ -20,7 +20,7 @@
 1. 압축을 해제한다. Windows ESP32 링커의 출력 경로 문제를 피하려면 빌드 임시 경로는 `C:/LogicCubeBuild`처럼 ASCII 경로를 사용한다.
 2. Arduino IDE와 필요한 Arduino-ESP32 코어를 준비한다.
 3. `project/LogicCube_main/LogicCube_main.ino`를 연다.
-4. IR/Crypto/WiFi 모듈을 빌드하려면 TinyWireS를 Arduino 라이브러리 폴더에 설치한다.
+4. IR/Crypto 모듈을 빌드하려면 TinyWireS를 Arduino 라이브러리 폴더에 설치한다.
 5. Python·Pillow와 호스트 g++를 준비하면 PC UI 테스트도 실행할 수 있다.
 
 프로젝트 폴더에서:
@@ -35,7 +35,7 @@ python tools/test_ui.py --compiler C:/mingw64/bin/g++.exe --build-dir C:/LogicCu
 
 ## 캐시 빌드
 
-`tools/build_ui_cached.py`는 같은 코어·라이브러리·FQBN의 기존 객체와 컴파일 명령 데이터베이스를 요구하는 로컬 검증 도구다. `build_snapshots/logiccube-link-check`와 `environment/compile_commands.original.json`이 참고 자료지만, JSON 내부와 응답 파일의 원래 절대 경로가 자동으로 다른 PC에 맞춰지는 것은 아니다. v4.4의 최신 빌드 용량과 바이너리 해시는 `project/output/module-integration/verification.json`을 따른다.
+`tools/build_ui_cached.py`는 같은 코어·라이브러리·FQBN의 기존 객체와 컴파일 명령 데이터베이스를 요구하는 로컬 검증 도구다. `build_snapshots/logiccube-link-check`와 `environment/compile_commands.original.json`이 참고 자료지만, JSON 내부와 응답 파일의 원래 절대 경로가 자동으로 다른 PC에 맞춰지는 것은 아니다. v4.3의 최신 빌드 용량과 바이너리 해시는 `project/output/module-integration/verification.json`을 따른다.
 
 새 PC에서는 Arduino IDE/CLI의 일반 빌드를 우선한다. 이전 캐시를 사용하려면 경로, 도구체인, 라이브러리, 옵션 일치부터 확인한다. 캐시 빌드 성공을 전체 의존성의 새 빌드 성공으로 표현하지 않는다.
 

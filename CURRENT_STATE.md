@@ -4,18 +4,18 @@
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.4 WiFi Module 통합본**이다. IR/Crypto 기능과 Wi-Fi/BLE 상세 UI에 주소 0x32 Wi-Fi 식별 모듈 지원을 추가했다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.5 Crypto Selector 통합본**이다. IR/WiFi 기능을 유지하고 6단 로터리 암호 선택기와 Crypto Lab을 추가했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
 - IR 모듈의 단독 I²C 통신, 시험 송신, 메인 UI 자동 인식은 사용자가 실물에서 성공을 확인했다.
-- Crypto 모듈 코드와 메인 UI 통합은 빌드·PC UI 테스트를 통과했다. UNO ISP의 D10~D13을 제거하면 모듈이 사라지던 배선 문제는 사용자가 해결했다고 확인했다.
+- Crypto 프로토콜 v2는 PB3 ADC로 6단 로터리를 읽어 선택 위치·ADC·변경 횟수를 전송한다. 메인 Crypto Lab은 8자 입력, 3개 교육용 키와 Caesar/Vigenère/XOR/XTEA/SPECK/LEA 암복호화 왕복 비교를 구현했고 PC UI·알고리즘 테스트를 통과했다.
 - Wi-Fi 식별 모듈은 ATtiny85 주소 `0x32`, 식별자 `LW` 펌웨어와 텍스트 회로도를 추가했고 컴파일을 통과했다. 메인 펌웨어의 자동 인식, 동적 메뉴, LED 시험 명령과 Wi-Fi Scan 진입 UI도 구현·빌드됐다. 실물 업로드와 포고핀 시험은 아직 남아 있다.
 - EasyEDA 메인 회로는 TP4056→MT3608→MST-12D18G4 물리 스위치→SYS_5V 구조와 5버튼·LCD·독립 포트 2개 연결 검사를 24/24 통과했다.
-- 배터리 전원 실물 시험에서 배터리/TP4056 B 단자는 `3.9V`, TP4056 OUT과 MT3608 IN은 `1.7V`로 측정됐다. MT3608 출력 조정 전 단계에서 TP4056 출력 저하를 확인했으며, MT3608을 분리한 무부하 OUT 재측정과 TP4056 가장자리 납땜 재작업은 아직 완료 보고가 없다.
+- 초기 배터리 시험의 TP4056 출력 저하를 수정하고 MT3608을 5V로 조정했다. 사용자는 배터리 전원에서 메인 모듈과 포고핀 연결 시험을 모두 완료했다고 확인했다. 배터리 잔량과 충전 상태를 메인 UI에 표시하는 감지 회로·펌웨어는 아직 없다.
 - EasyEDA IR 회로는 수신기와 트랜지스터 구동 IR LED를 유지하고 별도 상태 LED를 생략했다. 하드웨어는 녹화·재송신에 필요한 수신/송신 경로를 갖췄지만 현재 펌웨어는 활동 감지와 고정 시험 패턴까지만 구현했다.
 - EasyEDA 라디오 회로는 RDA5807M RRD-102 V2.0, ATtiny85, SMA 안테나와 스테레오 오디오 잭의 전원·통신·오디오 배선을 확인했다. RDS 추출과 수신 상태 분석 펌웨어/UI는 아직 없다.
-- EasyEDA 암호 회로는 ATtiny85 PB3 ADC와 1kΩ/2.2kΩ/4.7kΩ/10kΩ/22kΩ/47kΩ 저항을 사용하는 6단 로터리 선택기로 확정했다. 현재 고정 XTEA 펌웨어와 메인 UI는 이 회로 개편 전 버전이다.
+- EasyEDA 암호 회로는 ATtiny85 PB3 ADC와 1kΩ/2.2kΩ/4.7kΩ/10kΩ/22kΩ/47kΩ 저항을 사용하는 6단 로터리 선택기다. 프로토콜 v2와 메인 Crypto Lab이 이 회로 계약을 구현한다.
 
 ## 하드웨어 기준
 
@@ -54,7 +54,7 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.4
+### 메인 펌웨어 v4.5
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
@@ -76,12 +76,13 @@
 ### Crypto 모듈
 
 - 소스: `project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino`.
-- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x31`.
-- 상태 패킷: `4C 43 version flags operationCount tag[3]` 8바이트.
-- `0x10`: 공개 데모 키로 XTEA 암호화·복호화 왕복 자체 검사를 실행한다.
-- `0x01`: 결과, 횟수와 TAG를 초기화한다.
-- 키는 교육용 공개 값이며 보안 키 저장소로 사용하지 않는다.
-- 위 항목은 현재 구현된 프로토콜 v1이다. 최종 회로는 6단 로터리 위치를 전송하고 Caesar/Vigenère/XOR/XTEA/SPECK/LEA 계산은 메인 ESP32-S3가 담당하도록 개편할 예정이다.
+- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x31`, 프로토콜 v2.
+- 상태 패킷: `4C 43 02 flags selection adcHigh adcLow changeCount` 8바이트.
+- PB3 ADC를 8회 평균하고 25ms 간격 네 번의 같은 판정으로 로터리 위치를 확정한다.
+- 위치 1~6은 Caesar/Vigenère/XOR/XTEA/SPECK/LEA에 대응한다.
+- `0x01`은 선택 변경 플래그와 변경 횟수를 초기화한다.
+- 메인 Crypto Lab에서 8자 영문·숫자 입력, `WEAK KEY`/`KEY A`/`KEY B`, 암호문 HEX와 복원 검증을 제공한다.
+- 기존 프로토콜 v1 모듈을 연결하면 과거 XTEA 자체 검사 화면으로 호환한다.
 
 ### Radio 모듈
 
@@ -109,43 +110,46 @@
 | IR 모듈 I²C | TESTED | `CONNECTED version=1 IR=IDLE events=0 TX=READY` 반복 출력 확인 |
 | IR 시험 송신 | TESTED | `t` 명령 뒤 `IR test command sent`, `TX=TESTED`, KY-022 LED 점멸 확인 |
 | 메인 펌웨어 IR 자동 인식 | TESTED | 포고핀 연결 시 IR 기능이 추가되는 것을 사용자가 확인 |
-| Crypto 소스 업로드 | PARTIAL | 2184 bytes/8192, RAM 112/512 컴파일 성공. ISP 서명은 정상/오류 사례가 혼재 |
-| Crypto 독립 포고핀 동작 | RESOLVED | UNO ISP 선 제거 시 인식되지 않던 배선 문제를 사용자가 해결했다고 확인 |
+| Crypto v2 소스 빌드 | SOFTWARE PASS | Flash 1348/8192, RAM 110/512. 로터리 ADC·I²C 패킷 컴파일 성공 |
+| Crypto 독립 포고핀 동작 | TESTED | UNO ISP 선 제거 문제 해결 후 사용자가 포고핀 연결 시험 완료를 확인 |
 | Wi-Fi ATtiny85 펌웨어 | PARTIAL | Flash 1340/8192, RAM 91/512 컴파일 성공. 현재 ISP 서명 오류로 실물 업로드 미완료 |
-| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트와 ESP32 전체 빌드 통과 |
-| 배터리→TP4056→MT3608 전원 경로 | BLOCKED | 배터리/B 단자 3.9V, TP OUT·MT IN 1.7V. 출력 납땜 또는 보호회로/부하 문제를 분리 진단 중이며 ESP32·LCD 연결 전 단계 |
+| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트 통과. v4.5 최종 컴파일·링크는 사용자 수행 예정 |
+| 배터리→TP4056→MT3608 전원 경로 | TESTED | 초기 1.7V 출력 저하를 수정하고 MT3608 5V 조정 후 배터리 메인·포고핀 시험 완료 |
+| Crypto Lab v4.5 | SOFTWARE PASS | 6개 알고리즘 왕복, 입력·키·결과 화면, 경계·부분/전체 렌더링 동등성 통과. 실물 업로드 전 |
 
 `Device signature = 1E 93 0B`는 정상 ATtiny85 응답이다. `00 FF 00`, `FF 00 FF`, `00 00 FF`는 업로드 성공이 아니며 ISP 배선·접촉·주변 회로 간섭을 확인한다. `-F` 강제 업로드는 사용하지 않는다.
 
 ## 소프트웨어 검증
 
-2026-09-10 저장소 반영 후 실행한 결과:
+2026-09-13 저장소 반영 후 실행한 결과:
 
 | 검사 | 결과 |
 |---|---|
 | 브라우저 편집기 Node 테스트 | 28/28 통과 |
 | Python 디자인/생성기 테스트 | 5/5 통과 |
 | `generate_ui_theme.py --check` | 통과 |
-| v4.4 C++ UI 경계·이동·부분/전체 렌더링 동등성 | 통과 |
+| v4.5 C++ UI 경계·이동·부분/전체 렌더링 동등성 | 통과 |
+| Caesar/Vigenère/XOR/XTEA/SPECK/LEA 암복호화 왕복 | 6/6 통과 |
 | C++ 테스트의 한글 작업 경로 직접 링크 | MinGW 경로 인코딩으로 실패 |
 | 같은 C++ 테스트의 ASCII 임시 경로 실행 | 통과 |
 
-2026-09-10 현재 Arduino 빌드 기록:
+Arduino 빌드 기록과 남은 검증:
 
-- ESP32 메인 v4.4: Arduino CLI와 ESP32 코어 3.3.8을 사용한 전체 클린 빌드 통과. Flash `1,229,807 / 1,310,720` bytes, 정적 RAM `78,936 / 327,680` bytes.
-- ATtiny85 Crypto: Flash `2,184 / 8,192` bytes, RAM `112 / 512` bytes, 컴파일 성공.
+- ESP32 메인 v4.4: Arduino CLI와 ESP32 코어 3.3.8을 사용한 과거 전체 클린 빌드 통과. Flash `1,229,807 / 1,310,720` bytes, 정적 RAM `78,936 / 327,680` bytes.
+- ESP32 메인 v4.5 최종 리비전: 코드·Arduino 작업 폴더 동기화 완료. 컴파일·링크·보드 업로드·실물 시험은 사용자 수행 예정이다.
+- ATtiny85 Crypto v2: Flash `1,348 / 8,192` bytes, RAM `110 / 512` bytes로 중간 컴파일 확인. 최종 리비전 업로드와 실물 로터리 시험은 사용자 수행 예정이다.
 - ATtiny85 Wi-Fi: Flash `1,340 / 8,192` bytes, RAM `91 / 512` bytes, 컴파일 성공.
 - 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
 - 생성 바이너리와 로컬 빌드 캐시는 저장소에 넣지 않고 소스와 해시만 기록한다.
-- IR 자동 인식은 사용자가 실물에서 확인했다. v4.4 Wi-Fi 모듈 통합본은 빌드했지만 아직 ESP32-S3에 업로드하지 않았다.
+- IR 자동 인식과 배터리·포고핀 전원 경로는 사용자가 실물에서 확인했다. v4.5 Crypto Selector 통합본은 아직 ESP32-S3에 업로드하지 않았다.
 
-브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.4 IR/Crypto/WiFi 화면 PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 최신 모듈 화면으로 확장되지 않았다.
+브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.5 IR/Crypto/WiFi 화면과 Crypto Lab PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 최신 모듈 화면으로 확장되지 않았다.
 
 ## 주요 파일
 
 | 경로 | 역할 |
 |---|---|
-| `project/LogicCube_main/` | 최신 ESP32-S3 v4.4 메인 펌웨어 |
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.5 메인 펌웨어와 `crypto_engine.h` |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
@@ -164,14 +168,13 @@
 
 ## 다음 작업
 
-1. MT3608을 완전히 분리하고 TP4056 OUT을 무부하로 재측정한다. 배터리와 비슷한 약 3.9V로 회복하지 않으면 가장자리 납땜과 USB 금속 외함 접촉을 정리하고 TP4056 보호회로 또는 모듈 불량을 확인한다.
-2. TP4056 출력이 정상화된 뒤 MT3608 OUT을 무부하 5.00V로 조정하고 그 전에는 ESP32와 LCD를 연결하지 않는다.
+1. ATtiny85 Crypto v2와 ESP32-S3 메인 v4.5를 각각 컴파일·링크한 뒤 실물에 업로드하고, 여섯 로터리 위치의 ADC를 기록해 필요하면 예상값과 허용 오차를 보정한다.
+2. 배터리 전압 분배 ADC와 TP4056 충전 상태 감지 회로를 확정한 뒤 잔량·충전 UI를 구현한다.
 3. GPIO43/44에 `TwoWire(1)` 두 번째 I²C 버스를 구현하고 검색·명령 전송이 검출된 포트를 사용하도록 수정한다.
 4. USB CDC/UART0 설정에서 GPIO43/44와 `Serial` 충돌 여부를 실물 확인한다.
 5. 두 커넥터의 실제 피치와 EasyEDA 풋프린트를 대조한다.
 6. Wi-Fi ATtiny85 업로드에서 정상 서명 `1E 93 0B`를 확보하고 포고핀 연결 시 `WiFi Module` 자동 인식과 LED 점멸을 실물 확인한다.
-7. 암호 모듈의 PB3 ADC 로터리 판독, 새 I²C 패킷과 메인 문자·키 입력 및 6개 알고리즘 비교 UI를 함께 구현한다.
-8. IR 리모컨 프레임 녹화·저장·재송신 프로토콜과 메인 화면 조작을 구현한다.
-9. 라디오 모듈의 주파수 제어, RDS 블록 중계, 수신 상태 분석과 메인 UI를 구현한다.
-10. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
-11. 편집기 상태 모델과 픽셀 비교를 최신 모듈 화면까지 확장한다.
+7. IR 리모컨 프레임 녹화·저장·재송신 프로토콜과 메인 화면 조작을 구현한다.
+8. 라디오 모듈의 주파수 제어, RDS 블록 중계, 수신 상태 분석과 메인 UI를 구현한다.
+9. 브라우저 편집기 3단계 JSON 입출력·임시 저장·실행 취소/다시 실행을 구현한다.
+10. 편집기 상태 모델과 픽셀 비교를 최신 모듈 화면까지 확장한다.
