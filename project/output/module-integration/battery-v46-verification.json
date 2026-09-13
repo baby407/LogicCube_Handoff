@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-09-13",
+  "version": "v4.6 Battery Gauge",
+  "wiring": "Battery B+ -> 100k -> GPIO8 -> 100k -> common GND; GPIO8 -> 0.1uF -> GND",
+  "features": [
+    "16-sample calibrated ADC millivolt average",
+    "3.4V to 4.2V approximate Li-ion percentage curve",
+    "top-bar battery icon and percentage",
+    "Board Info voltage and percentage",
+    "red low-battery indication at 15 percent or below"
+  ],
+  "charge_status": "NOT IMPLEMENTED - TP4056 CHRG/STDBY signals are not wired",
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hardware_calibration": "NOT RUN - user will compare against multimeter",
+  "sources": {
+    "project/LogicCube_main/LogicCube_main.ino": "e03133c7b97a3ecd815f4039688a4dcdd74134767bcdb32fc4403a6c3e894d37",
+    "project/LogicCube_main/ui_screens.h": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3",
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "project/LogicCube_main/hardware_config.h": "fb486f1b09b30ccf44db881808d16a5ef6d0d55d148bb8dd3f5342c6831ad26c"
+  }
+}

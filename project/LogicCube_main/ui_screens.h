@@ -62,6 +62,11 @@ RenderCache renderCache;
 ScanView wifiScan;
 ScanView bleScan;
 ModuleView moduleView;
+bool batteryReadingValid = false;
+uint16_t batteryMillivolts = 0;
+uint8_t batteryPercent = 0;
+unsigned batteryRevision = 0;
+unsigned batteryDrawnRevision = ~0U;
 int moduleActionIndex = 0;
 ModuleActionStatus moduleActionStatus = MODULE_ACTION_NONE;
 int menuIndex = 0;
@@ -158,12 +163,40 @@ void textRight(int edge, int y, const String &value, uint16_t color, uint16_t bg
   drawText(edge - text.length() * 6 * scale, y, text, color, bg, scale);
 }
 
+String batteryTopText() {
+  return batteryReadingValid ? String(batteryPercent) + "%" : "--%";
+}
+
+String batteryDetailText() {
+  if (!batteryReadingValid) return "CHECK GPIO8";
+  const uint8_t hundredths = (batteryMillivolts % 1000) / 10;
+  const String decimals = hundredths < 10 ? String("0") + String(hundredths) : String(hundredths);
+  return String(batteryMillivolts / 1000) + "." + decimals + "V  " +
+         String(batteryPercent) + "%";
+}
+
+void drawBatteryStatus() {
+  const int x = 184;
+  fillRect(x, 4, 72, 30, C_BG);
+  drawRect(x, 10, 22, 12, batteryReadingValid ? C_ACCENT : C_MUTED);
+  fillRect(x + 22, 13, 3, 6, batteryReadingValid ? C_ACCENT : C_MUTED);
+  if (batteryReadingValid) {
+    const int fill = (18 * batteryPercent) / 100;
+    if (fill > 0) fillRect(x + 2, 12, fill, 8,
+                          batteryPercent <= 15 ? C_DANGER : C_ACCENT);
+  }
+  drawText(x + 30, 12, batteryTopText(),
+           batteryReadingValid && batteryPercent <= 15 ? C_DANGER : C_WHITE,
+           C_BG, 1);
+}
+
 void drawTopBar(const String &title) {
   fillRect(0, 0, TFT_W, UiTheme::headerHeight, C_BG);
   drawFastHLine(0, UiTheme::headerHeight - 1, TFT_W, C_LINE);
   uiText(UiTheme::margin, 10, "LogicCube", C_ACCENT, C_BG, UiTheme::titleScale, 150);
   textRight(TFT_W - UiTheme::margin, 10, title, C_WHITE, C_BG,
             title == "MAIN MENU" ? 1 : UiTheme::titleScale, 288);
+  drawBatteryStatus();
 }
 
 void drawBottomBar(const String &left, const String &center, const String &right) {
@@ -602,7 +635,7 @@ void drawBoardInfo(bool full) {
     drawText(24, 54, "LogicCube Hardware", C_WHITE, C_BG, 2);
     drawRect(24, 86, 432, 182, C_LINE);
     const char* labels[] = {"Board", "Firmware", "Display", "Buttons", "Module bus", "Power", "Free heap"};
-    const char* values[] = {"ESP32-S3 N16R8", FIRMWARE_VER, "ILI9488 480x320", "4/5/6/7/15", "I2C GPIO1/2", "Physical switch"};
+    const char* values[] = {"ESP32-S3 N16R8", FIRMWARE_VER, "ILI9488 480x320", "4/5/6/7/15", "I2C GPIO1/2", ""};
     for (int i = 0; i < 7; ++i) {
       drawText(40, 102 + i * 23, labels[i], C_MUTED, C_BG, 1);
       if (i < 6) drawText(176, 102 + i * 23, values[i], C_WHITE, C_BG, 1);
@@ -611,6 +644,9 @@ void drawBoardInfo(bool full) {
   fillRect(300, 194, 136, 8, C_BG);
   textRight(436, 194, moduleView.connected ? moduleOnlineBadge() : "READY",
             moduleView.connected ? C_ACCENT : C_MUTED, C_BG, 1, 120);
+  fillRect(176, 217, 260, 8, C_BG);
+  drawText(176, 217, batteryDetailText(),
+           batteryReadingValid ? C_ACCENT : C_WARNING, C_BG, 1);
   fillRect(176, 240, 260, 8, C_BG);
   drawText(176, 240, String(boardFreeHeap() / 1024) + " KB", C_ACCENT, C_BG, 1);
   renderCache.revision = moduleView.revision;
@@ -701,6 +737,10 @@ void drawCurrentScreen() {
     case SCREEN_CRYPTO_INPUT: drawCryptoInput(full); break;
     case SCREEN_CRYPTO_KEY: drawCryptoKey(full); break;
     case SCREEN_CRYPTO_RESULT: drawCryptoResult(full); break;
+  }
+  if (full || batteryDrawnRevision != batteryRevision) {
+    drawBatteryStatus();
+    batteryDrawnRevision = batteryRevision;
   }
   lastDrawnScreen = currentScreen;
   screenDrawn = true;

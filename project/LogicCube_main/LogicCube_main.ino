@@ -36,6 +36,8 @@
 // [POWER]
 // Physical power switch
 // No GPIO control
+// Battery B+ -> 100k -> GPIO8 -> 100k -> GND
+// GPIO8 -> 0.1uF -> GND
 //
 // [SERIAL]
 // W = UP
@@ -54,7 +56,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.5 Crypto Selector"
+#define FIRMWARE_VER "v4.6 Battery Gauge"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -896,6 +898,50 @@ void readInputs() {
 
 #include "ui_screens.h"
 
+constexpr unsigned long BATTERY_READ_INTERVAL_MS = 1000;
+unsigned long lastBatteryReadMs = 0;
+
+uint8_t batteryPercentFromMillivolts(uint16_t mv) {
+  static const uint16_t volts[] = {3400, 3600, 3700, 3800, 3900, 4000, 4100, 4200};
+  static const uint8_t levels[] = {0, 10, 25, 45, 65, 80, 90, 100};
+  if (mv <= volts[0]) return 0;
+  if (mv >= volts[7]) return 100;
+  for (uint8_t i = 1; i < 8; ++i) {
+    if (mv <= volts[i]) {
+      const uint32_t span = volts[i] - volts[i - 1];
+      return levels[i - 1] +
+             (uint32_t)(mv - volts[i - 1]) * (levels[i] - levels[i - 1]) / span;
+    }
+  }
+  return 0;
+}
+
+bool updateBatteryReading(bool force = false) {
+  const unsigned long now = millis();
+  if (!force && now - lastBatteryReadMs < BATTERY_READ_INTERVAL_MS) return false;
+  lastBatteryReadMs = now;
+
+  analogRead(BATTERY_ADC_PIN);  // Discard the first sample after ADC switching.
+  uint32_t pinMillivolts = 0;
+  for (uint8_t i = 0; i < 16; ++i) pinMillivolts += analogReadMilliVolts(BATTERY_ADC_PIN);
+  pinMillivolts /= 16;
+  const uint32_t measured = pinMillivolts * BATTERY_DIVIDER_NUMERATOR /
+                            BATTERY_DIVIDER_DENOMINATOR;
+  const bool valid = measured >= 2500 && measured <= 4500;
+  const uint16_t nextMillivolts = valid ? (uint16_t)measured : 0;
+  const uint8_t nextPercent = valid ? batteryPercentFromMillivolts(nextMillivolts) : 0;
+  const uint16_t difference = nextMillivolts > batteryMillivolts ?
+                              nextMillivolts - batteryMillivolts :
+                              batteryMillivolts - nextMillivolts;
+  const bool changed = batteryReadingValid != valid ||
+                       batteryPercent != nextPercent || difference >= 20;
+  batteryReadingValid = valid;
+  batteryMillivolts = nextMillivolts;
+  batteryPercent = nextPercent;
+  if (changed) ++batteryRevision;
+  return changed;
+}
+
 // =====================================================
 // 14. Pogo module bus
 // =====================================================
@@ -1322,7 +1368,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.5 Crypto Selector / Physical Power",
+    "v4.6 Battery Gauge / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1359,7 +1405,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.5 Crypto Selector"
+    "LogicCube v4.6 Battery Gauge"
   );
 
   Serial.println(
@@ -1424,6 +1470,10 @@ void setup() {
     BTN_OK,
     INPUT_PULLUP
   );
+
+  pinMode(BATTERY_ADC_PIN, INPUT);
+  analogSetPinAttenuation(BATTERY_ADC_PIN, ADC_11db);
+  updateBatteryReading(true);
 
 
   // ---------------------------------
@@ -1545,6 +1595,8 @@ void setup() {
 void loop() {
 
   pollModuleBus();
+
+  if (updateBatteryReading()) needRedraw = true;
 
   readInputs();
 

@@ -14,6 +14,12 @@
 #define BTN_RIGHT  7
 #define BTN_OK    15
 
+// 100k/100k divider from battery B+ to this ADC input.
+// Battery B+ -> 100k -> GPIO8 -> 100k -> GND, with 0.1uF GPIO8 -> GND.
+#define BATTERY_ADC_PIN 8
+#define BATTERY_DIVIDER_NUMERATOR 2
+#define BATTERY_DIVIDER_DENOMINATOR 1
+
 // Four-contact pogo module bus. Modules use 3.3 V I2C and identify themselves
 // with a fixed packet. IR, Crypto, and Wi-Fi identity modules are supported.
 #define MODULE_SDA_PIN 1
@@ -40,7 +46,7 @@
 constexpr bool logicCubePinsUnique() {
   constexpr int pins[] = {BTN_UP, BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_OK,
                           TFT_SCK, TFT_MOSI, TFT_RST, TFT_DC,
-                          MODULE_SDA_PIN, MODULE_SCL_PIN};
+                          MODULE_SDA_PIN, MODULE_SCL_PIN, BATTERY_ADC_PIN};
   for (unsigned i = 0; i < sizeof(pins) / sizeof(pins[0]); ++i)
     for (unsigned j = i + 1; j < sizeof(pins) / sizeof(pins[0]); ++j)
       if (pins[i] == pins[j]) return false;

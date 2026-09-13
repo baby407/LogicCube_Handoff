@@ -4,7 +4,7 @@
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.5 Crypto Selector 통합본**이다. IR/WiFi 기능을 유지하고 6단 로터리 암호 선택기와 Crypto Lab을 추가했다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.6 Battery Gauge 통합본**이다. v4.5 Crypto Selector 기능을 유지하고 GPIO8 배터리 전압·잔량 표시를 추가했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
@@ -12,7 +12,7 @@
 - Crypto 프로토콜 v2는 PB3 ADC로 6단 로터리를 읽어 선택 위치·ADC·변경 횟수를 전송한다. 메인 Crypto Lab은 8자 입력, 3개 교육용 키와 Caesar/Vigenère/XOR/XTEA/SPECK/LEA 암복호화 왕복 비교를 구현했고 PC UI·알고리즘 테스트를 통과했다.
 - Wi-Fi 식별 모듈은 ATtiny85 주소 `0x32`, 식별자 `LW` 펌웨어와 텍스트 회로도를 추가했고 컴파일을 통과했다. 메인 펌웨어의 자동 인식, 동적 메뉴, LED 시험 명령과 Wi-Fi Scan 진입 UI도 구현·빌드됐다. 실물 업로드와 포고핀 시험은 아직 남아 있다.
 - EasyEDA 메인 회로는 TP4056→MT3608→MST-12D18G4 물리 스위치→SYS_5V 구조와 5버튼·LCD·독립 포트 2개 연결 검사를 24/24 통과했다.
-- 초기 배터리 시험의 TP4056 출력 저하를 수정하고 MT3608을 5V로 조정했다. 사용자는 배터리 전원에서 메인 모듈과 포고핀 연결 시험을 모두 완료했다고 확인했다. 배터리 잔량과 충전 상태를 메인 UI에 표시하는 감지 회로·펌웨어는 아직 없다.
+- 초기 배터리 시험의 TP4056 출력 저하를 수정하고 MT3608을 5V로 조정했다. 사용자는 배터리 전원에서 메인 모듈과 포고핀 연결 시험을 모두 완료했다. v4.6은 B+의 100kΩ/100kΩ 분압을 GPIO8에서 읽어 잔량을 표시하며, 충전 상태 표시는 CHRG/STDBY 배선이 없어 아직 없다.
 - EasyEDA IR 회로는 수신기와 트랜지스터 구동 IR LED를 유지하고 별도 상태 LED를 생략했다. 하드웨어는 녹화·재송신에 필요한 수신/송신 경로를 갖췄지만 현재 펌웨어는 활동 감지와 고정 시험 패턴까지만 구현했다.
 - EasyEDA 라디오 회로는 RDA5807M RRD-102 V2.0, ATtiny85, SMA 안테나와 스테레오 오디오 잭의 전원·통신·오디오 배선을 확인했다. RDS 추출과 수신 상태 분석 펌웨어/UI는 아직 없다.
 - EasyEDA 암호 회로는 ATtiny85 PB3 ADC와 1kΩ/2.2kΩ/4.7kΩ/10kΩ/22kΩ/47kΩ 저항을 사용하는 6단 로터리 선택기다. 프로토콜 v2와 메인 Crypto Lab이 이 회로 계약을 구현한다.
@@ -54,7 +54,7 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.5
+### 메인 펌웨어 v4.6
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
@@ -63,6 +63,7 @@
 - 0.5초마다 IR/Crypto/WiFi 주소를 확인하고 유효한 식별 패킷을 검사한다.
 - 모듈이 연결되면 홈 메뉴 `Modules`가 `IR Module`, `Crypto Module` 또는 `WiFi Module`로 바뀐다.
 - 세 번 연속 응답 실패 시 약 1.5초 뒤 연결 해제로 반영한다.
+- GPIO8에서 100kΩ/100kΩ 분압된 배터리 전압을 1초마다 평균 측정해 상단 백분율과 Board Info 전압으로 표시한다.
 
 ### IR 모듈
 
@@ -113,8 +114,9 @@
 | Crypto v2 소스 빌드 | SOFTWARE PASS | Flash 1348/8192, RAM 110/512. 로터리 ADC·I²C 패킷 컴파일 성공 |
 | Crypto 독립 포고핀 동작 | TESTED | UNO ISP 선 제거 문제 해결 후 사용자가 포고핀 연결 시험 완료를 확인 |
 | Wi-Fi ATtiny85 펌웨어 | PARTIAL | Flash 1340/8192, RAM 91/512 컴파일 성공. 현재 ISP 서명 오류로 실물 업로드 미완료 |
-| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트 통과. v4.5 최종 컴파일·링크는 사용자 수행 예정 |
+| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트 통과. v4.6 최종 컴파일·링크는 사용자 수행 예정 |
 | 배터리→TP4056→MT3608 전원 경로 | TESTED | 초기 1.7V 출력 저하를 수정하고 MT3608 5V 조정 후 배터리 메인·포고핀 시험 완료 |
+| v4.6 배터리 잔량 표시 | NOT TESTED | GPIO8 분압 코드와 UI 구현 완료. 최종 컴파일·업로드·실측 보정은 사용자 수행 예정 |
 | Crypto Lab v4.5 | SOFTWARE PASS | 6개 알고리즘 왕복, 입력·키·결과 화면, 경계·부분/전체 렌더링 동등성 통과. 실물 업로드 전 |
 
 `Device signature = 1E 93 0B`는 정상 ATtiny85 응답이다. `00 FF 00`, `FF 00 FF`, `00 00 FF`는 업로드 성공이 아니며 ISP 배선·접촉·주변 회로 간섭을 확인한다. `-F` 강제 업로드는 사용하지 않는다.
@@ -136,12 +138,13 @@
 Arduino 빌드 기록과 남은 검증:
 
 - ESP32 메인 v4.4: Arduino CLI와 ESP32 코어 3.3.8을 사용한 과거 전체 클린 빌드 통과. Flash `1,229,807 / 1,310,720` bytes, 정적 RAM `78,936 / 327,680` bytes.
-- ESP32 메인 v4.5 최종 리비전: 코드·Arduino 작업 폴더 동기화 완료. 컴파일·링크·보드 업로드·실물 시험은 사용자 수행 예정이다.
+- ESP32 메인 v4.5: 사용자가 COM8 업로드를 완료했고 부트로더·파티션·앱의 `Hash of data verified`와 하드 리셋까지 확인했다.
+- ESP32 메인 v4.6 최종 리비전: 코드·Arduino 작업 폴더 동기화 완료. 컴파일·링크·보드 업로드·배터리 실측 시험은 사용자 수행 예정이다.
 - ATtiny85 Crypto v2: Flash `1,348 / 8,192` bytes, RAM `110 / 512` bytes로 중간 컴파일 확인. 최종 리비전 업로드와 실물 로터리 시험은 사용자 수행 예정이다.
 - ATtiny85 Wi-Fi: Flash `1,340 / 8,192` bytes, RAM `91 / 512` bytes, 컴파일 성공.
 - 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
 - 생성 바이너리와 로컬 빌드 캐시는 저장소에 넣지 않고 소스와 해시만 기록한다.
-- IR 자동 인식과 배터리·포고핀 전원 경로는 사용자가 실물에서 확인했다. v4.5 Crypto Selector 통합본은 아직 ESP32-S3에 업로드하지 않았다.
+- IR 자동 인식과 배터리·포고핀 전원 경로는 사용자가 실물에서 확인했다. v4.5 Crypto Selector는 ESP32-S3에 업로드됐고, Crypto v2 기능에는 ATtiny85 Crypto v2의 별도 업로드가 필요하다. v4.6 Battery Gauge는 아직 업로드 전이다.
 
 브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.5 IR/Crypto/WiFi 화면과 Crypto Lab PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 최신 모듈 화면으로 확장되지 않았다.
 
@@ -149,7 +152,7 @@ Arduino 빌드 기록과 남은 검증:
 
 | 경로 | 역할 |
 |---|---|
-| `project/LogicCube_main/` | 최신 ESP32-S3 v4.5 메인 펌웨어와 `crypto_engine.h` |
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.6 메인 펌웨어와 `crypto_engine.h` |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
@@ -168,8 +171,8 @@ Arduino 빌드 기록과 남은 검증:
 
 ## 다음 작업
 
-1. ATtiny85 Crypto v2와 ESP32-S3 메인 v4.5를 각각 컴파일·링크한 뒤 실물에 업로드하고, 여섯 로터리 위치의 ADC를 기록해 필요하면 예상값과 허용 오차를 보정한다.
-2. 배터리 전압 분배 ADC와 TP4056 충전 상태 감지 회로를 확정한 뒤 잔량·충전 UI를 구현한다.
+1. ATtiny85 Crypto v2와 ESP32-S3 메인 v4.6을 각각 컴파일·링크한 뒤 실물에 업로드하고, 여섯 로터리 위치의 ADC를 기록해 필요하면 예상값과 허용 오차를 보정한다.
+2. GPIO8 표시 전압을 멀티미터와 비교해 분압 오차를 보정하고, TP4056 CHRG/STDBY 배선을 확정한 뒤 충전 상태 UI를 추가한다.
 3. GPIO43/44에 `TwoWire(1)` 두 번째 I²C 버스를 구현하고 검색·명령 전송이 검출된 포트를 사용하도록 수정한다.
 4. USB CDC/UART0 설정에서 GPIO43/44와 `Serial` 충돌 여부를 실물 확인한다.
 5. 두 커넥터의 실제 피치와 EasyEDA 풋프린트를 대조한다.

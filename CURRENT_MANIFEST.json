@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-13",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 168,
+  "file_count": 170,
   "files": [
     {
       "path": ".gitignore",
@@ -11,13 +11,13 @@
     },
     {
       "path": "AI_FIRST_MESSAGE_KO.md",
-      "size": 2225,
-      "sha256": "ba4ad31338ee8e2b6db759fa38901259d6d45d71e06040d7ef7e1f422a7628ea"
+      "size": 2263,
+      "sha256": "766116ef08d5234fad670a7a6e9fae5299faf18c93e1d137632060da739adcaa"
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17130,
-      "sha256": "2679c6c104c0afb385d9a7e439acb07cfa98f5ec00f677cb30a55a7d20efb850"
+      "size": 17166,
+      "sha256": "f52036c656546b11eb63efa8860a86cffeaf7f5d4c020d0bb444993e0c26b659"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
@@ -26,8 +26,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 13482,
-      "sha256": "436b1a83d274be34dfa6488ceb6fcffe48b0861d6c69402fd53dc6aa2eb36009"
+      "size": 14121,
+      "sha256": "f733520041974c27becc670b617c703fefc81f9f9f5cef7da36031bde998957e"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -41,18 +41,18 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 13932,
-      "sha256": "9c43c53a64f748328802fabf70c9865227b08b9d99557167ed1fd2a80ff22854"
+      "size": 14495,
+      "sha256": "c2d2ffc2f65f4dc161bd1d4950bf9d0efbdf5a416f6792814e638f36ed47a67c"
     },
     {
       "path": "README.md",
-      "size": 4830,
-      "sha256": "08ab0c0c68bf4933779249bcabe2a270e03acf38d585422e9e5686cee962ae1f"
+      "size": 4806,
+      "sha256": "f645d9b96febe6f6b77c1aa645ce2fe89dfed24d58238ceac3141b3be4da8767"
     },
     {
       "path": "START_HERE.md",
-      "size": 5224,
-      "sha256": "d27c34a4e2cd6c974e74f083b47925a26970b152f449e8e9f356b36181fd989f"
+      "size": 5258,
+      "sha256": "35d8da674090cba95fcd1ff3e8a63e2dd7904919f77e9ad457563ee0cf73b567"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -191,8 +191,8 @@
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 26530,
-      "sha256": "74977c38aad311b46e109c5ceab3e2769966d89081807678c0cab425f173674c"
+      "size": 28621,
+      "sha256": "e03133c7b97a3ecd815f4039688a4dcdd74134767bcdb32fc4403a6c3e894d37"
     },
     {
       "path": "project/LogicCube_main/crypto_engine.h",
@@ -206,13 +206,13 @@
     },
     {
       "path": "project/LogicCube_main/hardware_config.h",
-      "size": 1804,
-      "sha256": "57582071c7eb3fbd415c443c9af72389b82485021d6d7d9bc1b8dc0a2af15723"
+      "size": 2050,
+      "sha256": "fb486f1b09b30ccf44db881808d16a5ef6d0d55d148bb8dd3f5342c6831ad26c"
     },
     {
       "path": "project/LogicCube_main/ui_screens.h",
-      "size": 37214,
-      "sha256": "8b9e58d8c4d2c183b1e22155da79367a4e6bbce5e23e99ca00c914aff17490fe"
+      "size": 38669,
+      "sha256": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3"
     },
     {
       "path": "project/LogicCube_main/ui_theme.h",
@@ -260,6 +260,11 @@
       "sha256": "1c1e15fbcd49266bffbd94785cd715307cacb3c29b2211c34bd6e095e57a8e77"
     },
     {
+      "path": "project/circuit-diagrams/08-battery-gauge.md",
+      "size": 1137,
+      "sha256": "40e3c3d88569ed2af481f8dad26a6c823af2db91ea8721d9979a3985b304fbc5"
+    },
+    {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
       "size": 1385,
       "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b"
@@ -271,8 +276,8 @@
     },
     {
       "path": "project/circuit-diagrams/README.md",
-      "size": 3105,
-      "sha256": "b3fd465890f5b4b3d6cd3f60341e9e4420bfdb79c7b6dfd16e38df03ff69e68c"
+      "size": 3235,
+      "sha256": "916410be40eba4cc8145eacd66c07381edb319f25cc97efccaae9f4ba6fe16b1"
     },
     {
       "path": "project/design/ir-module-pogo-schematic.png",
@@ -311,13 +316,13 @@
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 2225,
-      "sha256": "ba4ad31338ee8e2b6db759fa38901259d6d45d71e06040d7ef7e1f422a7628ea"
+      "size": 2263,
+      "sha256": "766116ef08d5234fad670a7a6e9fae5299faf18c93e1d137632060da739adcaa"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17130,
-      "sha256": "2679c6c104c0afb385d9a7e439acb07cfa98f5ec00f677cb30a55a7d20efb850"
+      "size": 17166,
+      "sha256": "f52036c656546b11eb63efa8860a86cffeaf7f5d4c020d0bb444993e0c26b659"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
@@ -326,13 +331,13 @@
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 13482,
-      "sha256": "436b1a83d274be34dfa6488ceb6fcffe48b0861d6c69402fd53dc6aa2eb36009"
+      "size": 14121,
+      "sha256": "f733520041974c27becc670b617c703fefc81f9f9f5cef7da36031bde998957e"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5224,
-      "sha256": "d27c34a4e2cd6c974e74f083b47925a26970b152f449e8e9f356b36181fd989f"
+      "size": 5258,
+      "sha256": "35d8da674090cba95fcd1ff3e8a63e2dd7904919f77e9ad457563ee0cf73b567"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -483,6 +488,11 @@
       "path": "project/output/ir-module/reference/SCH_Schematic1_IR_1-P1_2026-04-11.png",
       "size": 75193,
       "sha256": "74308d0644cb5fa95ba119136e989cbeb75004aa065d0ec490089197360e8aba"
+    },
+    {
+      "path": "project/output/module-integration/battery-v46-verification.json",
+      "size": 1260,
+      "sha256": "a8b961a10673bdcec2d69f6fd779db6fb3dd4f94bc8a6a8f458db3092c8e2f0a"
     },
     {
       "path": "project/output/module-integration/crypto-v45-verification.json",
