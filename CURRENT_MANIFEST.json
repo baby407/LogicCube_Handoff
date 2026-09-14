@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-14",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 174,
+  "file_count": 175,
   "files": [
     {
       "path": ".gitignore",
@@ -11,13 +11,13 @@
     },
     {
       "path": "AI_FIRST_MESSAGE_KO.md",
-      "size": 2151,
-      "sha256": "acfe3097939627eb552c690f189650ee2f47d14c5ec1d2e467075691746a6eaa"
+      "size": 2117,
+      "sha256": "4eb818f442bea9d6ee3872965cffa867317115820554a66baf5876a151003a2c"
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17263,
-      "sha256": "78c0ef2e903c008830cf8c7210f58ef448149af8e68b66ad5c175366dd9c76c6"
+      "size": 17298,
+      "sha256": "544e96d8bec04d4b11fa71b9653904b47b8ae0f3fc1cbd108a78e135b355b49c"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
@@ -26,8 +26,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 15493,
-      "sha256": "09d8e0093d868d5b19ffff38e1f9290067ee991ff35ef7ebdc4780e02cc2da31"
+      "size": 15729,
+      "sha256": "872ed2ee26577401225674fe3ec618945c8d06342a118e83d472669c483fafda"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -41,18 +41,18 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 17459,
-      "sha256": "14505751a1bc75635b79454e3c8850bd97d14362111cfc3a19128f83ff1e57ee"
+      "size": 18068,
+      "sha256": "587c70f6ca010e062a644ae3aced73a073ca39fc157d1e0204d7d9f49e7d4889"
     },
     {
       "path": "README.md",
-      "size": 4953,
-      "sha256": "b6e29fe05a8705cf9e0d3755222c41d78c89683b779c7f4d9a9d28cf9d6dc4f3"
+      "size": 4928,
+      "sha256": "939a25bc3af6ba876a3f51135391f6fd25cbcf34151b3f7711a51e4c2b81c528"
     },
     {
       "path": "START_HERE.md",
-      "size": 5256,
-      "sha256": "abba437d8cba4c6df2f14c932f8809ad6cccaf53d33f64cb18f4a92c1e5da70f"
+      "size": 5262,
+      "sha256": "4591e949a32d6c2f7c73923ce76ff2ab017da17cd6139b42559d81f371a11f15"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -191,8 +191,8 @@
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 33903,
-      "sha256": "676e6b024fdecc69dd5e76964bc2439cb9fe91c93a2b093b500915906e4adfce"
+      "size": 34534,
+      "sha256": "673203e2c27fccd0ba04448f47074c71518ae45985f8e8f910fe07f4c6f40829"
     },
     {
       "path": "project/LogicCube_main/crypto_engine.h",
@@ -316,13 +316,13 @@
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 2151,
-      "sha256": "acfe3097939627eb552c690f189650ee2f47d14c5ec1d2e467075691746a6eaa"
+      "size": 2117,
+      "sha256": "4eb818f442bea9d6ee3872965cffa867317115820554a66baf5876a151003a2c"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17263,
-      "sha256": "78c0ef2e903c008830cf8c7210f58ef448149af8e68b66ad5c175366dd9c76c6"
+      "size": 17298,
+      "sha256": "544e96d8bec04d4b11fa71b9653904b47b8ae0f3fc1cbd108a78e135b355b49c"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
@@ -331,13 +331,13 @@
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 15493,
-      "sha256": "09d8e0093d868d5b19ffff38e1f9290067ee991ff35ef7ebdc4780e02cc2da31"
+      "size": 15729,
+      "sha256": "872ed2ee26577401225674fe3ec618945c8d06342a118e83d472669c483fafda"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5256,
-      "sha256": "abba437d8cba4c6df2f14c932f8809ad6cccaf53d33f64cb18f4a92c1e5da70f"
+      "size": 5262,
+      "sha256": "4591e949a32d6c2f7c73923ce76ff2ab017da17cd6139b42559d81f371a11f15"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -498,6 +498,11 @@
       "path": "project/output/module-integration/crypto-v45-verification.json",
       "size": 1575,
       "sha256": "2bf0f9a6709a21cdee4f4bfc8e9694ff44214c510287b0f5e8b3923087d76e00"
+    },
+    {
+      "path": "project/output/module-integration/deferred-display-v465-verification.json",
+      "size": 1556,
+      "sha256": "a7231ddabdc9b6c5989342099ca426f8c34282d19a89423e878815ce1eb84552"
     },
     {
       "path": "project/output/module-integration/display-recovery-v463-verification.json",

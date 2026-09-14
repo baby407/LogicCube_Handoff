@@ -56,7 +56,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.6.4 Hotplug Settle"
+#define FIRMWARE_VER "v4.6.5 Deferred Display Recovery"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -983,12 +983,15 @@ constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 8;
 constexpr uint16_t MODULE_I2C_TIMEOUT_MS = 20;
 constexpr unsigned long MODULE_RECOVERY_COOLDOWN_MS = 500;
 constexpr unsigned long MODULE_SETTLE_AFTER_RECOVERY_MS = 1200;
+constexpr unsigned long DISPLAY_RECOVERY_DELAY_MS = 1500;
 constexpr unsigned long DISPLAY_RECOVERY_REARM_MS = 5000;
 unsigned long lastModulePollMs = 0;
 unsigned long lastModuleRecoveryMs = 0;
 unsigned long moduleProbeBlockedUntilMs = 0;
 unsigned long moduleHealthySinceMs = 0;
+unsigned long displayRecoveryDueMs = 0;
 bool displayRecoveryArmed = true;
+bool displayRecoveryPending = false;
 uint8_t moduleMisses = 0;
 
 void configureModuleBus() {
@@ -1031,16 +1034,28 @@ void recoverModuleBus(const char *reason) {
   configureModuleBus();
   serialLog("MODULE", String("I2C bus recovered: ") + reason);
 
-  // A pogo hotplug can disturb the ILI9488 without resetting the ESP32. In
-  // that case the loop and serial buttons continue while the panel appears
-  // frozen. Reset the display controller and force a complete redraw.
-  if (screenDrawn && displayRecoveryArmed) {
+  // The display can lose state during the same power transient. Do not send
+  // its reset/init sequence while the pogo contacts are still settling.
+  if (displayRecoveryPending) {
+    // Debounce repeated contact faults; recover after the last disturbance.
+    displayRecoveryDueMs = now + DISPLAY_RECOVERY_DELAY_MS;
+  } else if (screenDrawn && displayRecoveryArmed) {
     displayRecoveryArmed = false;
-    ili9488Init();
-    screenDrawn = false;
-    needRedraw = true;
-    serialLog("DISPLAY", "ILI9488 reinitialized after module bus fault");
+    displayRecoveryPending = true;
+    displayRecoveryDueMs = now + DISPLAY_RECOVERY_DELAY_MS;
+    serialLog("DISPLAY", "ILI9488 recovery scheduled after power settle");
   }
+}
+
+void serviceDeferredDisplayRecovery() {
+  if (!displayRecoveryPending ||
+      (int32_t)(millis() - displayRecoveryDueMs) < 0) return;
+
+  displayRecoveryPending = false;
+  ili9488Init();
+  screenDrawn = false;
+  needRedraw = true;
+  serialLog("DISPLAY", "ILI9488 reinitialized after power settle");
 }
 
 bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
@@ -1505,7 +1520,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.6.4 Hotplug Settle / Physical Power",
+    "v4.6.5 Deferred Recovery / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1542,7 +1557,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.6.4 Hotplug Settle"
+    "LogicCube v4.6.5 Deferred Display Recovery"
   );
 
   Serial.println(
@@ -1726,6 +1741,8 @@ void setup() {
 void loop() {
 
   pollModuleBus();
+
+  serviceDeferredDisplayRecovery();
 
   if (updateBatteryReading()) needRedraw = true;
 

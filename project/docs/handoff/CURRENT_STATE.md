@@ -4,7 +4,7 @@
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.6.4 Hotplug Settle 통합본**이다. Crypto Selector와 GPIO8 배터리 잔량 표시, I²C/ILI9488 복구를 유지하고 복구 후 1.2초 ATtiny85 안정화 대기와 장애 구간당 한 번의 화면 복구를 추가했다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.6.5 Deferred Display Recovery 통합본**이다. Crypto Selector와 GPIO8 배터리 잔량 표시, I²C 복구 후 1.2초 ATtiny85 안정화 대기를 유지하고 마지막 접촉 장애 1.5초 뒤 ILI9488을 재초기화하도록 변경했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
@@ -54,7 +54,7 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.6.4
+### 메인 펌웨어 v4.6.5
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
@@ -68,7 +68,7 @@
 - GPIO1은 포고핀 SDA 전용이다. 배터리 분압과 0.1µF 필터는 GPIO8에만 연결한다.
 - I²C 요청은 20ms 안에 종료하며 SDA/SCL이 LOW로 고정되거나 연속 패킷 실패가 발생하면 9회 SCL 복구 클록, STOP 조건과 Wire 재초기화를 수행한다.
 - 연속 실패 뒤 버스를 복구하고 1.2초 동안 탐색을 멈춰 ATtiny85 전원과 USI 상태가 안정될 시간을 준다.
-- I²C 복구 때 ILI9488도 재초기화하고 전체 화면을 다시 그린다. 장애 구간당 한 번만 실행하며 모듈 통신이 5초 동안 안정된 뒤에만 다음 화면 복구를 허용한다.
+- I²C 장애에서 LCD 복구를 예약하고 반복 장애마다 예약 시점을 뒤로 미룬다. 마지막 장애 1.5초 뒤 ILI9488을 재초기화하고 전체 화면을 다시 그리며, 통신이 5초간 안정된 뒤 다음 복구를 허용한다.
 
 ### IR 모듈
 
@@ -119,7 +119,7 @@
 | Crypto v2 소스 빌드 | SOFTWARE PASS | Flash 1348/8192, RAM 110/512. 로터리 ADC·I²C 패킷 컴파일 성공 |
 | Crypto 독립 포고핀 동작 | TESTED | UNO ISP 선 제거 문제 해결 후 사용자가 포고핀 연결 시험 완료를 확인 |
 | Wi-Fi ATtiny85 펌웨어 | PARTIAL | Flash 1340/8192, RAM 91/512 컴파일 성공. 현재 ISP 서명 오류로 실물 업로드 미완료 |
-| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트 통과. v4.6.4 최종 컴파일·링크는 사용자 수행 예정 |
+| 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트 통과. v4.6.5 최종 컴파일·링크는 사용자 수행 예정 |
 | 배터리→TP4056→MT3608 전원 경로 | TESTED | 초기 1.7V 출력 저하를 수정하고 MT3608 5V 조정 후 배터리 메인·포고핀 시험 완료 |
 | v4.6 배터리 잔량 표시 | NOT TESTED | GPIO8 분압 코드와 UI 구현 완료. 최종 컴파일·업로드·실측 보정은 사용자 수행 예정 |
 | Crypto Lab v4.5 | SOFTWARE PASS | 6개 알고리즘 왕복, 입력·키·결과 화면, 경계·부분/전체 렌더링 동등성 통과. 실물 업로드 전 |
@@ -146,12 +146,13 @@ Arduino 빌드 기록과 남은 검증:
 - ESP32 메인 v4.5: 사용자가 COM8 업로드를 완료했고 부트로더·파티션·앱의 `Hash of data verified`와 하드 리셋까지 확인했다.
 - ESP32 메인 v4.6.2: 사용자가 업로드하고 Crypto 핫플러그를 시험했다. I²C 복구와 모듈 재인식 뒤에도 버튼 로그는 계속 출력됐으나 LCD 화면만 멈췄다.
 - ESP32 메인 v4.6.3: 사용자가 업로드해 LCD 재초기화 로그를 확인했다. 화면 복구는 실행됐지만 I²C 복구가 반복됐다.
-- ESP32 메인 v4.6.4 최종 리비전: 복구 후 1.2초 탐색 대기와 장애 구간당 한 번의 LCD 복구 구현 완료. 코드·Arduino 작업 폴더 동기화 후 컴파일·링크·보드 업로드·핫플러그 시험은 사용자 수행 예정이다.
+- ESP32 메인 v4.6.4: 복구 후 탐색 대기와 화면 복구 제한을 적용했지만 사용자가 핫플러그 화면 정지를 다시 확인했다.
+- ESP32 메인 v4.6.5 최종 리비전: 마지막 접촉 장애 1.5초 뒤 LCD를 복구하도록 구현 완료. 코드·Arduino 작업 폴더 동기화 후 컴파일·링크·보드 업로드·핫플러그 시험은 사용자 수행 예정이다.
 - ATtiny85 Crypto v2: Flash `1,348 / 8,192` bytes, RAM `110 / 512` bytes로 중간 컴파일 확인. 최종 리비전 업로드와 실물 로터리 시험은 사용자 수행 예정이다.
 - ATtiny85 Wi-Fi: Flash `1,340 / 8,192` bytes, RAM `91 / 512` bytes, 컴파일 성공.
 - 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
 - 생성 바이너리와 로컬 빌드 캐시는 저장소에 넣지 않고 소스와 해시만 기록한다.
-- IR 자동 인식과 배터리·포고핀 전원 경로는 사용자가 실물에서 확인했다. v4.6.3 Display Recovery도 업로드해 LCD 복구 로그를 확인했다. v4.6.4 Hotplug Settle은 아직 업로드 전이다.
+- IR 자동 인식과 배터리·포고핀 전원 경로는 사용자가 실물에서 확인했다. v4.6.4까지 업로드해 시험했으며 화면 정지가 재현됐다. v4.6.5 Deferred Display Recovery는 아직 업로드 전이다.
 
 브라우저 미리보기는 v4.1 기본 화면 계약의 1~2단계 구현이다. 최신 C++ 호스트 렌더러는 v4.5 IR/Crypto/WiFi 화면과 Crypto Lab PNG를 만들지만, 브라우저 편집기의 모듈 상태 모델은 아직 최신 모듈 화면으로 확장되지 않았다.
 
@@ -159,7 +160,7 @@ Arduino 빌드 기록과 남은 검증:
 
 | 경로 | 역할 |
 |---|---|
-| `project/LogicCube_main/` | 최신 ESP32-S3 v4.6.4 메인 펌웨어와 `crypto_engine.h` |
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.6.5 메인 펌웨어와 `crypto_engine.h` |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
@@ -178,7 +179,7 @@ Arduino 빌드 기록과 남은 검증:
 
 ## 다음 작업
 
-1. ESP32-S3 메인 v4.6.4를 컴파일·업로드하고 전원이 켜진 상태의 Crypto 모듈 연결에서 LCD 복구가 한 번만 발생한 뒤 모듈 연결이 안정적으로 유지되는지 확인한다.
+1. ESP32-S3 메인 v4.6.5를 컴파일·업로드하고 전원이 켜진 상태의 Crypto 모듈 연결에서 `recovery scheduled` 뒤 1.5초 후 `reinitialized after power settle`가 출력되고 화면이 복귀하는지 확인한다.
 2. GPIO8 표시 전압을 멀티미터와 비교해 분압 오차를 보정하고, TP4056 CHRG/STDBY 배선을 확정한 뒤 충전 상태 UI를 추가한다.
 3. GPIO43/44에 `TwoWire(1)` 두 번째 I²C 버스를 구현하고 검색·명령 전송이 검출된 포트를 사용하도록 수정한다.
 4. USB CDC/UART0 설정에서 GPIO43/44와 `Serial` 충돌 여부를 실물 확인한다.

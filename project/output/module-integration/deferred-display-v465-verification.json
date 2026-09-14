@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-09-14",
+  "version": "v4.6.5 Deferred Display Recovery",
+  "observed": [
+    "v4.6.4 still leaves the display frozen after live pogo connection",
+    "serial evidence from v4.6.3 showed the main loop and recovery logic continued"
+  ],
+  "implemented": [
+    "schedule display recovery instead of initializing during the contact transient",
+    "debounce repeated faults by postponing recovery until 1500ms after the last fault",
+    "force a full screen redraw after deferred ILI9488 initialization",
+    "retain the 1200ms module probe pause and 5000ms recovery rearm"
+  ],
+  "expected_serial": [
+    "[DISPLAY] ILI9488 recovery scheduled after power settle",
+    "[DISPLAY] ILI9488 reinitialized after power settle"
+  ],
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "static_review": "PASS - diff and source synchronization checks",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hotplug_test": "NOT RUN after v4.6.5 code change",
+  "sources": {
+    "project/LogicCube_main/LogicCube_main.ino": "673203e2c27fccd0ba04448f47074c71518ae45985f8e8f910fe07f4c6f40829",
+    "project/LogicCube_main/hardware_config.h": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967",
+    "project/LogicCube_main/ui_screens.h": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3",
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
+  }
+}
