@@ -56,7 +56,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.6.1 Stable Modules"
+#define FIRMWARE_VER "v4.6.2 Hotplug Recovery"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -979,8 +979,50 @@ bool updateBatteryReading(bool force = false) {
 
 constexpr unsigned long MODULE_POLL_INTERVAL_MS = 500;
 constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 3;
+constexpr uint16_t MODULE_I2C_TIMEOUT_MS = 20;
+constexpr unsigned long MODULE_RECOVERY_COOLDOWN_MS = 500;
 unsigned long lastModulePollMs = 0;
+unsigned long lastModuleRecoveryMs = 0;
 uint8_t moduleMisses = 0;
+
+void configureModuleBus() {
+  Wire.begin(MODULE_SDA_PIN, MODULE_SCL_PIN);
+  Wire.setClock(MODULE_I2C_HZ);
+  Wire.setTimeOut(MODULE_I2C_TIMEOUT_MS);
+}
+
+void recoverModuleBus(const char *reason) {
+  const unsigned long now = millis();
+  if (now - lastModuleRecoveryMs < MODULE_RECOVERY_COOLDOWN_MS) return;
+  lastModuleRecoveryMs = now;
+
+  Wire.end();
+  pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
+  pinMode(MODULE_SCL_PIN, INPUT_PULLUP);
+  delayMicroseconds(50);
+
+  // Clock a slave out of an incomplete byte. Only LOW is actively driven;
+  // HIGH is provided by the existing 4.7k pull-up as required by I2C.
+  for (uint8_t pulse = 0; pulse < 9 && digitalRead(MODULE_SDA_PIN) == LOW; ++pulse) {
+    pinMode(MODULE_SCL_PIN, OUTPUT);
+    digitalWrite(MODULE_SCL_PIN, LOW);
+    delayMicroseconds(20);
+    pinMode(MODULE_SCL_PIN, INPUT_PULLUP);
+    delayMicroseconds(20);
+  }
+
+  // Generate a STOP condition: SDA rises while SCL is released HIGH.
+  pinMode(MODULE_SDA_PIN, OUTPUT);
+  digitalWrite(MODULE_SDA_PIN, LOW);
+  delayMicroseconds(20);
+  pinMode(MODULE_SCL_PIN, INPUT_PULLUP);
+  delayMicroseconds(20);
+  pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
+  delayMicroseconds(50);
+
+  configureModuleBus();
+  serialLog("MODULE", String("I2C bus recovered: ") + reason);
+}
 
 bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
                       ModuleView &detected) {
@@ -1081,8 +1123,17 @@ void pollModuleBus(bool force = false) {
     return;
   }
 
+  if (digitalRead(MODULE_SDA_PIN) == LOW || digitalRead(MODULE_SCL_PIN) == LOW)
+    recoverModuleBus("line held LOW");
+
   if (moduleView.connected && ++moduleMisses >= MODULE_MISSES_BEFORE_DISCONNECT) {
     moduleMisses = 0;
+    recoverModuleBus("repeated packet timeout");
+    ModuleView recovered;
+    if (detectKnownModule(recovered)) {
+      publishModuleState(recovered);
+      return;
+    }
     ModuleView disconnected;
     publishModuleState(disconnected);
   }
@@ -1092,7 +1143,9 @@ bool sendModuleCommand(ModuleKind expectedKind, uint8_t command) {
   if (!moduleView.connected || moduleView.kind != expectedKind) return false;
   Wire.beginTransmission(moduleView.address);
   Wire.write(command);
-  return Wire.endTransmission() == 0;
+  const bool sent = Wire.endTransmission() == 0;
+  if (!sent) recoverModuleBus("command timeout");
+  return sent;
 }
 
 bool requestIRTestTransmission() {
@@ -1419,7 +1472,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.6.1 Stable Modules / Physical Power",
+    "v4.6.2 Hotplug Recovery / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1456,7 +1509,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.6.1 Stable Modules"
+    "LogicCube v4.6.2 Hotplug Recovery"
   );
 
   Serial.println(
@@ -1532,14 +1585,7 @@ void setup() {
   // Four-pin pogo module bus
   // ---------------------------------
 
-  Wire.begin(
-    MODULE_SDA_PIN,
-    MODULE_SCL_PIN
-  );
-
-  Wire.setClock(
-    MODULE_I2C_HZ
-  );
+  configureModuleBus();
 
   serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31 WiFi=0x32");
 

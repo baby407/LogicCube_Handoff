@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-09-14",
+  "version": "v4.6.2 Hotplug Recovery",
+  "observed": [
+    "cold-plug before power-on works",
+    "live pogo connection can freeze UI and fail detection"
+  ],
+  "implemented": [
+    "20ms Wire transaction timeout",
+    "SDA LOW recovery with up to nine open-drain SCL pulses",
+    "STOP generation and Wire reinitialization",
+    "recovery on held-low lines, repeated packet failures, and command timeouts",
+    "post-recovery packet retry before publishing disconnect"
+  ],
+  "limitation": "Software recovery cannot guarantee safe power/contact sequencing on equal-length pogo pins",
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hotplug_test": "NOT RUN after code change",
+  "sources": {
+    "project/LogicCube_main/LogicCube_main.ino": "e56dda13dcac387927987464e43774d3884ebf1f6e2af1b15dcb6bba57444dd1",
+    "project/LogicCube_main/hardware_config.h": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967",
+    "project/LogicCube_main/ui_screens.h": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3",
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
+  }
+}
