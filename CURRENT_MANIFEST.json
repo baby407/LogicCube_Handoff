@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-09-14",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 172,
+  "file_count": 173,
   "files": [
     {
       "path": ".gitignore",
@@ -11,13 +11,13 @@
     },
     {
       "path": "AI_FIRST_MESSAGE_KO.md",
-      "size": 2147,
-      "sha256": "e5a7ab463f30b146cb6593692cc2ed8d1d9e5b8372fe706552ac2f213d2d5351"
+      "size": 2212,
+      "sha256": "341dc5ced05f630c3543c22d1f44bc4af674903b8569ad7d20e184dddf5949bd"
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17230,
-      "sha256": "3ad03e57aa673329ec5194e50ddec49f38bc9e0577e09d932c8f7dd18317a8bd"
+      "size": 17259,
+      "sha256": "e50ec793e89edaa0b0513089b6530144d788feaf3a2110422563134da42bc149"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
@@ -26,8 +26,8 @@
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 14666,
-      "sha256": "6b84d6a90eb2e438f74af9075dc8fd72b070a8c17663e1b48444ceaee8a0b2e0"
+      "size": 15283,
+      "sha256": "740fd9a221cd1410c85d4c2b28d528ade1afbf30a5fa05613fdef0fd03f3b3b2"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
@@ -41,18 +41,18 @@
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 15960,
-      "sha256": "1706ef00337c094a3ba2670b2561c994651c80ee509bbc5c117801d53d9a4b61"
+      "size": 16813,
+      "sha256": "b7291f0e8483ce6f8f2089888e4dd5a5d38c7ef25842732d4b3dfa7c500f615f"
     },
     {
       "path": "README.md",
-      "size": 4844,
-      "sha256": "2adf1ee9a3f1b430faae6032da8623a54b138f88f07d497db4facbfaedccc174"
+      "size": 4950,
+      "sha256": "d008569bb441ea1d2e8d6fe4d5a1a8f33e022fb98f6a6f8d54f03b1e27d83ea2"
     },
     {
       "path": "START_HERE.md",
-      "size": 5159,
-      "sha256": "ba349c0e1f08c26d805ceac20bba6fa9fc2838da1ce1e5bd5f4ddae2b87fbcfc"
+      "size": 5281,
+      "sha256": "7355c6548283eb91d2442afff8396acf38507ad047c269f78d15c957cc42ba72"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -191,8 +191,8 @@
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 32563,
-      "sha256": "e56dda13dcac387927987464e43774d3884ebf1f6e2af1b15dcb6bba57444dd1"
+      "size": 33547,
+      "sha256": "5a3174bee41e9a34a29a84ecf04d36ec48e45753c6470081c59239c70c575ba4"
     },
     {
       "path": "project/LogicCube_main/crypto_engine.h",
@@ -316,13 +316,13 @@
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 2147,
-      "sha256": "e5a7ab463f30b146cb6593692cc2ed8d1d9e5b8372fe706552ac2f213d2d5351"
+      "size": 2212,
+      "sha256": "341dc5ced05f630c3543c22d1f44bc4af674903b8569ad7d20e184dddf5949bd"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17230,
-      "sha256": "3ad03e57aa673329ec5194e50ddec49f38bc9e0577e09d932c8f7dd18317a8bd"
+      "size": 17259,
+      "sha256": "e50ec793e89edaa0b0513089b6530144d788feaf3a2110422563134da42bc149"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
@@ -331,13 +331,13 @@
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 14666,
-      "sha256": "6b84d6a90eb2e438f74af9075dc8fd72b070a8c17663e1b48444ceaee8a0b2e0"
+      "size": 15283,
+      "sha256": "740fd9a221cd1410c85d4c2b28d528ade1afbf30a5fa05613fdef0fd03f3b3b2"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5159,
-      "sha256": "ba349c0e1f08c26d805ceac20bba6fa9fc2838da1ce1e5bd5f4ddae2b87fbcfc"
+      "size": 5281,
+      "sha256": "7355c6548283eb91d2442afff8396acf38507ad047c269f78d15c957cc42ba72"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
@@ -498,6 +498,11 @@
       "path": "project/output/module-integration/crypto-v45-verification.json",
       "size": 1575,
       "sha256": "2bf0f9a6709a21cdee4f4bfc8e9694ff44214c510287b0f5e8b3923087d76e00"
+    },
+    {
+      "path": "project/output/module-integration/display-recovery-v463-verification.json",
+      "size": 1739,
+      "sha256": "dfdc98a9358f88688ffe15ad50a16530f9c238624bcfa5857da11446f58a3dac"
     },
     {
       "path": "project/output/module-integration/hotplug-v462-verification.json",

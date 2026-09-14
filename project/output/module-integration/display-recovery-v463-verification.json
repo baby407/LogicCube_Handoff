@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-09-14",
+  "version": "v4.6.3 Display Recovery",
+  "observed": [
+    "v4.6.2 recovers the I2C bus and continues logging button input after live pogo connection",
+    "the ILI9488 display can remain frozen while the ESP32-S3 main loop continues"
+  ],
+  "implemented": [
+    "reinitialize the ILI9488 after a module bus fault and force a full redraw",
+    "limit display recovery to once per two seconds during repeated faults",
+    "attempt I2C recovery after three consecutive packet misses",
+    "publish module disconnect only after eight consecutive packet misses"
+  ],
+  "expected_serial": [
+    "[MODULE] I2C bus recovered: repeated packet timeout",
+    "[DISPLAY] ILI9488 reinitialized after module bus fault",
+    "[MODULE] Crypto module connected at 0x31"
+  ],
+  "limitation": "Software recovery reduces controller lockups but cannot guarantee safe contact sequencing on equal-length pogo pins",
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "static_review": "PASS - diff and source synchronization checks",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hotplug_test": "NOT RUN after v4.6.3 code change",
+  "sources": {
+    "project/LogicCube_main/LogicCube_main.ino": "5a3174bee41e9a34a29a84ecf04d36ec48e45753c6470081c59239c70c575ba4",
+    "project/LogicCube_main/hardware_config.h": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967",
+    "project/LogicCube_main/ui_screens.h": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3",
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
+  }
+}

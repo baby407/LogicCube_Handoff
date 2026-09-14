@@ -56,7 +56,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.6.2 Hotplug Recovery"
+#define FIRMWARE_VER "v4.6.3 Display Recovery"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -978,11 +978,14 @@ bool updateBatteryReading(bool force = false) {
 // =====================================================
 
 constexpr unsigned long MODULE_POLL_INTERVAL_MS = 500;
-constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 3;
+constexpr uint8_t MODULE_MISSES_BEFORE_RECOVERY = 3;
+constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 8;
 constexpr uint16_t MODULE_I2C_TIMEOUT_MS = 20;
 constexpr unsigned long MODULE_RECOVERY_COOLDOWN_MS = 500;
+constexpr unsigned long DISPLAY_RECOVERY_COOLDOWN_MS = 2000;
 unsigned long lastModulePollMs = 0;
 unsigned long lastModuleRecoveryMs = 0;
+unsigned long lastDisplayRecoveryMs = 0;
 uint8_t moduleMisses = 0;
 
 void configureModuleBus() {
@@ -1022,6 +1025,21 @@ void recoverModuleBus(const char *reason) {
 
   configureModuleBus();
   serialLog("MODULE", String("I2C bus recovered: ") + reason);
+
+  // A pogo hotplug can disturb the ILI9488 without resetting the ESP32. In
+  // that case the loop and serial buttons continue while the panel appears
+  // frozen. Reset the display controller and force a complete redraw.
+  const bool canRecoverDisplay =
+    screenDrawn &&
+    (lastDisplayRecoveryMs == 0 ||
+     now - lastDisplayRecoveryMs >= DISPLAY_RECOVERY_COOLDOWN_MS);
+  if (canRecoverDisplay) {
+    lastDisplayRecoveryMs = now;
+    ili9488Init();
+    screenDrawn = false;
+    needRedraw = true;
+    serialLog("DISPLAY", "ILI9488 reinitialized after module bus fault");
+  }
 }
 
 bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
@@ -1126,14 +1144,24 @@ void pollModuleBus(bool force = false) {
   if (digitalRead(MODULE_SDA_PIN) == LOW || digitalRead(MODULE_SCL_PIN) == LOW)
     recoverModuleBus("line held LOW");
 
-  if (moduleView.connected && ++moduleMisses >= MODULE_MISSES_BEFORE_DISCONNECT) {
-    moduleMisses = 0;
+  if (moduleView.connected) {
+    ++moduleMisses;
+  }
+
+  if (moduleView.connected && moduleMisses == MODULE_MISSES_BEFORE_RECOVERY) {
     recoverModuleBus("repeated packet timeout");
     ModuleView recovered;
     if (detectKnownModule(recovered)) {
+      moduleMisses = 0;
       publishModuleState(recovered);
       return;
     }
+    // Keep the current identity during a short hotplug settling window.
+    return;
+  }
+
+  if (moduleView.connected && moduleMisses >= MODULE_MISSES_BEFORE_DISCONNECT) {
+    moduleMisses = 0;
     ModuleView disconnected;
     publishModuleState(disconnected);
   }
@@ -1472,7 +1500,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.6.2 Hotplug Recovery / Physical Power",
+    "v4.6.3 Display Recovery / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1509,7 +1537,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.6.2 Hotplug Recovery"
+    "LogicCube v4.6.3 Display Recovery"
   );
 
   Serial.println(
