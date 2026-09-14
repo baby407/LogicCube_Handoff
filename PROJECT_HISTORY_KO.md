@@ -2,6 +2,13 @@
 
 이 문서는 2026-09-14까지 이 PC에서 확인 가능한 소스, 로그, 사진과 사용자 실물 보고를 바탕으로 작업 흐름을 정리한 기록이다. 테스트 상태의 최종 판단은 `CURRENT_STATE.md`를 따른다.
 
+## 2026-09-14 IR 포고핀 재검증 완료
+
+- ESP32-S3에 `ESP32_IR_Module_Test.ino`를 올리고 ATtiny85에는 `ATtiny85_IR_Module.ino`를 사용했다.
+- 초기 `NOT FOUND` 상태에서 SDA와 ATtiny85 배선을 다시 확인한 뒤 주소 `0x30`의 `CONNECTED version=1 IR=IDLE events=0 TX=READY`가 안정적으로 반복됐다.
+- 시리얼 `t` 명령을 여러 차례 전송해 `IR test command sent`와 `TX=TESTED`가 계속 유지되는 것을 확인했다.
+- 사용자가 IR 포고핀 인식과 시험 송신을 완전 성공으로 판정했다.
+
 ## 2026-09-14 메인 v4.6.5 지연 LCD 복구
 
 - v4.6.4를 적용한 뒤에도 핫플러그 시 화면 정지가 재현됐다는 사용자 실물 결과를 반영했다.

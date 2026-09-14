@@ -113,8 +113,8 @@
 | 5개 버튼 | TESTED | 메뉴 이동 확인. 초기 리셋처럼 보인 현상은 전체 다시 그리기였고 부분 갱신 적용 |
 | ATtiny85 기본 프로그래밍 | TESTED | PB4 일반 LED 점멸 코드 동작 확인 |
 | IR LED와 KY-022 기초 회로 | TESTED | 일반 LED/IR LED 교체 시험과 KY-022 내장 LED 반응 확인 |
-| IR 모듈 I²C | TESTED | `CONNECTED version=1 IR=IDLE events=0 TX=READY` 반복 출력 확인 |
-| IR 시험 송신 | TESTED | `t` 명령 뒤 `IR test command sent`, `TX=TESTED`, KY-022 LED 점멸 확인 |
+| IR 모듈 I²C | TESTED | 2026-09-14 재시험에서 초기 `NOT FOUND` 배선 수정 후 `CONNECTED version=1 IR=IDLE events=0 TX=READY`가 장시간 반복되어 포고 3.3V/GND/GPIO1 SDA/GPIO2 SCL 통신을 확인 |
+| IR 시험 송신 | TESTED | 같은 재시험에서 `t` 명령을 반복 전송해 `IR test command sent`와 `TX=TESTED` 지속 출력을 확인하고 사용자가 완전 성공으로 판정 |
 | 메인 펌웨어 IR 자동 인식 | TESTED | 포고핀 연결 시 IR 기능이 추가되는 것을 사용자가 확인 |
 | Crypto v2 소스 빌드 | SOFTWARE PASS | Flash 1348/8192, RAM 110/512. 로터리 ADC·I²C 패킷 컴파일 성공 |
 | Crypto 독립 포고핀 동작 | TESTED | UNO ISP 선 제거 문제 해결 후 사용자가 포고핀 연결 시험 완료를 확인 |
