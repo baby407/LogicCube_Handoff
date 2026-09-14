@@ -6,15 +6,14 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 
 ## 현재 상태
 
-- 메인 펌웨어 v4.6.5 Deferred Display Recovery 구현: Crypto Selector, GPIO8 배터리 표시, I²C 안정화와 지연 LCD 복구
+- 메인 펌웨어 v4.7.0 Stable IR UI Integration: 검증된 IR 포고 설정과 LogicCube UI를 통합하고 모듈 상태가 실제로 변할 때만 LCD를 갱신
 - Wi-Fi/BLE 상세 값 가독성 개선: RSSI·채널/주소·보안·BSSID는 3× 글꼴, 라벨·안내는 2× 글꼴
-- 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 회로 구성. v4.6.5 펌웨어는 GPIO1/2에서 IR(0x30)·Crypto(0x31)·WiFi(0x32)를 자동 인식하며 GPIO43/44 두 번째 버스는 후속 작업
+- 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 회로 구성. v4.7.0 펌웨어는 GPIO1/2, 25kHz에서 IR(0x30)·Crypto(0x31)·WiFi(0x32)를 자동 인식하며 GPIO43/44 두 번째 버스는 후속 작업
 - Crypto 프로토콜 v2는 6단 로터리의 Caesar/Vigenère/XOR/XTEA/SPECK/LEA 선택을 전송하고, 메인 Crypto Lab에서 8자 입력·3개 교육용 키·암복호화 왕복 비교를 수행
 - 브라우저 미리보기 편집기 1~2단계 완료: 480×320 Canvas, 예제 상태, 디자인 속성 편집, 즉시 갱신, 픽셀 격자, 전후 비교
 - 자동 검증 완료: Node 테스트 28개, Python 테스트 5개, v4.5 C++ 화면 경계·이동·부분 갱신 및 6개 알고리즘 왕복 검사
-- ESP32 v4.5는 2026-09-13 COM8 업로드와 플래시 해시 검증 완료. v4.6 최종 리비전의 컴파일·링크는 사용자 수행 예정
-- 실물 확인: LCD와 버튼, IR 모듈 I²C 인식·시험 송신, 메인 펌웨어의 IR 자동 인식
-- v4.6.4 실물 핫플러그에서도 화면 정지가 재현됐다. v4.6.5는 마지막 접촉 장애 1.5초 뒤 LCD를 복구하도록 변경했으며 최종 컴파일·링크·보드 업로드·핫플러그 시험은 사용자 수행 예정
+- 실물 확인: LCD와 버튼, IR 모듈 I²C 인식·시험 송신, IR+LCD 통합 시험 및 v4.7.0 메인 UI 통합 동작. USB와 배터리 전원 모두에서 정상 동작
+- 과거 자동 LCD 재초기화는 모듈 오류 때 화면 정지와 반복 갱신을 만들 수 있어 제거했다. v4.7.0은 I²C 복구와 LCD 상태를 분리한다.
 - Crypto 모듈의 UNO ISP 선 제거 후 인식 문제는 사용자 실물 수정으로 해결됨
 - 메인 EasyEDA 회로를 TP4056→MT3608→물리 스위치 전원과 독립 4핀 모듈 포트 2개 구성으로 갱신하고 연결 검사 24/24 통과
 - RDA5807M·ATtiny85·SMA 안테나·스테레오 오디오 잭으로 구성한 FM/RDS 라디오 회로와 수신기 관점의 신호 간섭 교육 범위 확정
@@ -34,13 +33,14 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 | `project/circuit-diagrams/07-radio-module.md` | FM/RDS 라디오 모듈 최종 연결과 교육 범위 |
 | `project/easyeda/MainModule.eprj2` | 최신 EasyEDA Pro 메인 회로도 원본 |
 | `project/ESP32_IR_Module_Test/` | IR 모듈 단독 I²C 검사 스케치 |
+| `project/ESP32_IR_LCD_Test/` | 검증된 포고 설정에 ILI9488 상태 화면과 OK 송신을 더한 통합 시험 스케치 |
 | `project/libraries/TinyWireS/` | ATtiny85 I²C 슬레이브 의존 라이브러리 |
 | `project/preview-editor/` | 브라우저 UI 미리보기 편집기와 Node 테스트 |
 | `project/design/` | UI 테마·레이아웃 JSON 원본 |
 | `project/tools/`, `project/tests/` | 생성·렌더링·빌드 검증 도구와 Python/C++ 테스트 |
 | `project/output/ui-redesign/` | UI PNG와 최신 빌드 검증 기록 |
 | `references/` | 배선 사진, UI 시안, 로그와 원본 참고 자료 |
-| `PROJECT_HISTORY_KO.md` | 초기 하드웨어 구성부터 v4.6.5 Deferred Display Recovery까지 작업 이력 |
+| `PROJECT_HISTORY_KO.md` | 초기 하드웨어 구성부터 v4.7.0 Stable IR UI Integration까지 작업 이력 |
 | `build_snapshots/logiccube-ui-host/` | 픽셀 회귀 검사용 기준 프레임 |
 
 ## 브라우저 미리보기 실행

@@ -20,6 +20,7 @@
 | `project/ATtiny85_WiFi_Module/` | I²C 주소 0x32 Wi-Fi 기능 식별 모듈 펌웨어 |
 | `project/circuit-diagrams/` | 독립 포고 포트 2개와 IR·암호·Wi-Fi·FM/RDS 라디오 모듈 텍스트 회로도 |
 | `project/ESP32_IR_Module_Test/` | 포고핀과 IR 모듈 단독 통신 검사 코드 |
+| `project/ESP32_IR_LCD_Test/` | 같은 포고 설정과 ILI9488 화면을 함께 검증하는 단계별 통합 코드 |
 | `project/libraries/TinyWireS/` | ATtiny85 슬레이브 펌웨어 빌드 의존성 |
 | `project/design/` | 디자인 JSON |
 | `project/docs/` | UI 적용 내역, 브라우저 편집기 제작 명세, 인수인계 문서 원본 |
@@ -40,7 +41,7 @@
 
 Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. ATtiny85 모듈은 해당 모듈 폴더의 `.ino`를 UNO의 `Arduino as ISP`로 프로그래밍한다. 메인 보드에는 Arduino IDE의 일반 업로드를 사용한다.
 
-전원을 끈 뒤 Crypto 모듈을 연결하면 정상이다. v4.6.4 실물 핫플러그에서도 화면 정지가 재현돼, LCD 초기화가 전원·접점 과도현상 중 너무 일찍 실행되는 문제로 판단했다. 메인 v4.6.5는 I²C 복구 뒤 탐색을 1.2초 멈추고 마지막 접촉 장애 1.5초 뒤 ILI9488을 재초기화한다. 최종 컴파일·업로드·핫플러그 확인은 사용자 수행 예정이다. GPIO1은 포고 SDA이므로 배터리 회로를 연결하지 않는다.
+IR 모듈은 GPIO1 SDA/GPIO2 SCL, 25kHz, 주소 0x30 구성에서 단독 시험과 LCD 통합 시험을 통과했다. 메인 v4.7.0은 이 설정을 그대로 사용하며 모듈 연결 또는 유효 상태가 바뀔 때만 UI를 갱신한다. I²C 복구는 LCD를 자동 재초기화하지 않는다. 사용자가 메인 UI 통합 동작 성공을 확인했다. GPIO1은 포고 SDA이므로 배터리 회로를 연결하지 않는다.
 
 `LogicCube_main.ino.bin`은 앱 이미지다. 부트로더·파티션을 합친 범용 설치 파일이라고 가정하지 말고 Arduino IDE의 업로드 경로를 사용한다.
 

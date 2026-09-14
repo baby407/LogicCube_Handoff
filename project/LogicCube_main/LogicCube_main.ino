@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <esp_system.h>
 #include <SPI.h>
 #include <pgmspace.h>
 #include <Preferences.h>
@@ -56,7 +57,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.6.5 Deferred Display Recovery"
+#define FIRMWARE_VER "v4.7.0 Stable IR UI Integration"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -79,6 +80,8 @@ struct ModuleView;
 enum ModuleKind : uint8_t;
 void beginScan(ScanView &view);
 void finishScan(ScanView &view, bool success);
+void printDiagnostics();
+void scheduleDisplayRecovery(const char *reason);
 
 void spiWrite(uint8_t data) {
   SPI.transfer(data);
@@ -784,6 +787,16 @@ void readSerialControl() {
         "OK serial"
       );
     }
+
+
+    if (c == '?') {
+      printDiagnostics();
+    }
+
+
+    if (c == '!') {
+      scheduleDisplayRecovery("serial test");
+    }
   }
 }
 
@@ -978,7 +991,6 @@ bool updateBatteryReading(bool force = false) {
 // =====================================================
 
 constexpr unsigned long MODULE_POLL_INTERVAL_MS = 500;
-constexpr uint8_t MODULE_MISSES_BEFORE_RECOVERY = 3;
 constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 8;
 constexpr uint16_t MODULE_I2C_TIMEOUT_MS = 20;
 constexpr unsigned long MODULE_RECOVERY_COOLDOWN_MS = 500;
@@ -988,8 +1000,8 @@ constexpr unsigned long DISPLAY_RECOVERY_REARM_MS = 5000;
 unsigned long lastModulePollMs = 0;
 unsigned long lastModuleRecoveryMs = 0;
 unsigned long moduleProbeBlockedUntilMs = 0;
-unsigned long moduleHealthySinceMs = 0;
 unsigned long displayRecoveryDueMs = 0;
+unsigned long displayRecoveryAllowedMs = 0;
 bool displayRecoveryArmed = true;
 bool displayRecoveryPending = false;
 uint8_t moduleMisses = 0;
@@ -1000,12 +1012,29 @@ void configureModuleBus() {
   Wire.setTimeOut(MODULE_I2C_TIMEOUT_MS);
 }
 
+void scheduleDisplayRecovery(const char *reason) {
+  if (!screenDrawn) return;
+
+  const unsigned long now = millis();
+  unsigned long due = now + DISPLAY_RECOVERY_DELAY_MS;
+  if (!displayRecoveryArmed &&
+      (int32_t)(due - displayRecoveryAllowedMs) < 0) {
+    due = displayRecoveryAllowedMs;
+  }
+
+  const bool newlyPending = !displayRecoveryPending;
+  displayRecoveryPending = true;
+  displayRecoveryDueMs = due;
+  if (newlyPending) {
+    serialLog("DISPLAY", String("ILI9488 recovery scheduled: ") + reason);
+  }
+}
+
 void recoverModuleBus(const char *reason) {
   const unsigned long now = millis();
   if (now - lastModuleRecoveryMs < MODULE_RECOVERY_COOLDOWN_MS) return;
   lastModuleRecoveryMs = now;
   moduleProbeBlockedUntilMs = now + MODULE_SETTLE_AFTER_RECOVERY_MS;
-  moduleHealthySinceMs = 0;
 
   Wire.end();
   pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
@@ -1032,29 +1061,29 @@ void recoverModuleBus(const char *reason) {
   delayMicroseconds(50);
 
   configureModuleBus();
+  // GPIO1/2 and the ILI9488 SPI bus are independent. Recover only I2C here.
+  // Resetting the LCD for a transient module miss caused visible reloads and
+  // could freeze the panel while pogo contacts were still moving.
   serialLog("MODULE", String("I2C bus recovered: ") + reason);
-
-  // The display can lose state during the same power transient. Do not send
-  // its reset/init sequence while the pogo contacts are still settling.
-  if (displayRecoveryPending) {
-    // Debounce repeated contact faults; recover after the last disturbance.
-    displayRecoveryDueMs = now + DISPLAY_RECOVERY_DELAY_MS;
-  } else if (screenDrawn && displayRecoveryArmed) {
-    displayRecoveryArmed = false;
-    displayRecoveryPending = true;
-    displayRecoveryDueMs = now + DISPLAY_RECOVERY_DELAY_MS;
-    serialLog("DISPLAY", "ILI9488 recovery scheduled after power settle");
-  }
 }
 
 void serviceDeferredDisplayRecovery() {
-  if (!displayRecoveryPending ||
-      (int32_t)(millis() - displayRecoveryDueMs) < 0) return;
+  const unsigned long now = millis();
+  if (!displayRecoveryPending) {
+    if (!displayRecoveryArmed &&
+        (int32_t)(now - displayRecoveryAllowedMs) >= 0) {
+      displayRecoveryArmed = true;
+    }
+    return;
+  }
+  if ((int32_t)(now - displayRecoveryDueMs) < 0) return;
 
   displayRecoveryPending = false;
   ili9488Init();
   screenDrawn = false;
   needRedraw = true;
+  displayRecoveryArmed = false;
+  displayRecoveryAllowedMs = millis() + DISPLAY_RECOVERY_REARM_MS;
   serialLog("DISPLAY", "ILI9488 reinitialized after power settle");
 }
 
@@ -1116,15 +1145,18 @@ void publishModuleState(const ModuleView &next) {
     return;
   }
 
+  // The verified IR+LCD test redraws only for a connection transition or a
+  // real packet change. Ignore default/stale metadata while disconnected.
   const bool changed = moduleView.connected != next.connected ||
-                       moduleView.kind != next.kind ||
-                       moduleView.address != next.address ||
-                       moduleView.version != next.version ||
-                       moduleView.flags != next.flags ||
-                       moduleView.events != next.events ||
-                       moduleView.resultTag[0] != next.resultTag[0] ||
-                       moduleView.resultTag[1] != next.resultTag[1] ||
-                       moduleView.resultTag[2] != next.resultTag[2];
+                       (moduleView.connected && next.connected &&
+                        (moduleView.kind != next.kind ||
+                         moduleView.address != next.address ||
+                         moduleView.version != next.version ||
+                         moduleView.flags != next.flags ||
+                         moduleView.events != next.events ||
+                         moduleView.resultTag[0] != next.resultTag[0] ||
+                         moduleView.resultTag[1] != next.resultTag[1] ||
+                         moduleView.resultTag[2] != next.resultTag[2]));
   if (!changed) return;
 
   const bool identityChanged = moduleView.connected != next.connected ||
@@ -1154,12 +1186,6 @@ void pollModuleBus(bool force = false) {
 
   ModuleView detected;
   if (detectKnownModule(detected)) {
-    if (!moduleView.connected || moduleMisses != 0) {
-      moduleHealthySinceMs = now;
-    } else if (!displayRecoveryArmed && moduleHealthySinceMs != 0 &&
-               now - moduleHealthySinceMs >= DISPLAY_RECOVERY_REARM_MS) {
-      displayRecoveryArmed = true;
-    }
     moduleMisses = 0;
     publishModuleState(detected);
     return;
@@ -1172,12 +1198,6 @@ void pollModuleBus(bool force = false) {
 
   if (moduleView.connected) {
     ++moduleMisses;
-  }
-
-  if (moduleView.connected && moduleMisses == MODULE_MISSES_BEFORE_RECOVERY) {
-    recoverModuleBus("repeated packet timeout");
-    // Give the ATtiny85 power and USI state time to settle before probing it.
-    return;
   }
 
   if (moduleView.connected && moduleMisses >= MODULE_MISSES_BEFORE_DISCONNECT) {
@@ -1194,6 +1214,44 @@ bool sendModuleCommand(ModuleKind expectedKind, uint8_t command) {
   const bool sent = Wire.endTransmission() == 0;
   if (!sent) recoverModuleBus("command timeout");
   return sent;
+}
+
+const char *resetReasonName(esp_reset_reason_t reason) {
+  switch (reason) {
+    case ESP_RST_POWERON: return "power-on";
+    case ESP_RST_EXT: return "external";
+    case ESP_RST_SW: return "software";
+    case ESP_RST_PANIC: return "panic";
+    case ESP_RST_INT_WDT: return "interrupt-watchdog";
+    case ESP_RST_TASK_WDT: return "task-watchdog";
+    case ESP_RST_WDT: return "watchdog";
+    case ESP_RST_DEEPSLEEP: return "deep-sleep";
+    case ESP_RST_BROWNOUT: return "brownout";
+    case ESP_RST_SDIO: return "sdio";
+    default: return "unknown";
+  }
+}
+
+void printDiagnostics() {
+  const esp_reset_reason_t resetReason = esp_reset_reason();
+  const char *moduleName = !moduleView.connected ? "none" :
+                           moduleView.kind == MODULE_IR ? "IR" :
+                           moduleView.kind == MODULE_CRYPTO ? "crypto" : "WiFi";
+
+  Serial.printf("[DIAG] uptime_ms=%lu reset=%s(%d)\n",
+                millis(), resetReasonName(resetReason), (int)resetReason);
+  Serial.printf("[DIAG] flash=%lu psram=%lu free_heap=%lu\n",
+                (unsigned long)ESP.getFlashChipSize(),
+                (unsigned long)ESP.getPsramSize(),
+                (unsigned long)ESP.getFreeHeap());
+  Serial.printf("[DIAG] battery_valid=%u battery_mv=%u percent=%u\n",
+                batteryReadingValid ? 1 : 0, batteryMillivolts, batteryPercent);
+  Serial.printf("[DIAG] i2c_sda=%u i2c_scl=%u module=%s address=0x%02X misses=%u\n",
+                digitalRead(MODULE_SDA_PIN), digitalRead(MODULE_SCL_PIN),
+                moduleName, moduleView.address, moduleMisses);
+  Serial.printf("[DIAG] display_pending=%u recovery_armed=%u screen_drawn=%u\n",
+                displayRecoveryPending ? 1 : 0, displayRecoveryArmed ? 1 : 0,
+                screenDrawn ? 1 : 0);
 }
 
 bool requestIRTestTransmission() {
@@ -1520,7 +1578,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.6.5 Deferred Recovery / Physical Power",
+    FIRMWARE_VER,
     C_WARNING,
     C_BG,
     1
@@ -1556,8 +1614,11 @@ void setup() {
     "============================"
   );
 
+  Serial.print(
+    "LogicCube "
+  );
   Serial.println(
-    "LogicCube v4.6.5 Deferred Display Recovery"
+    FIRMWARE_VER
   );
 
   Serial.println(
