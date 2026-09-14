@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-09-14",
+  "version": "v4.6.4 Hotplug Settle",
+  "observed": [
+    "v4.6.3 executes display recovery after a pogo I2C fault",
+    "I2C recovery repeats and the module alternates between connected and disconnected",
+    "serial input continues, so the main loop remains alive"
+  ],
+  "implemented": [
+    "pause module probing for 1200ms after bus recovery",
+    "allow one ILI9488 reinitialization per fault episode",
+    "rearm display recovery only after 5000ms of healthy module communication",
+    "keep the eight-miss disconnect grace"
+  ],
+  "source_sync": "PASS - repository and Arduino workspace hashes match",
+  "static_review": "PASS - diff and source synchronization checks",
+  "final_compile": "NOT RUN - user will compile and link",
+  "board_upload": "NOT RUN - user will upload",
+  "hotplug_test": "NOT RUN after v4.6.4 code change",
+  "sources": {
+    "project/LogicCube_main/LogicCube_main.ino": "676e6b024fdecc69dd5e76964bc2439cb9fe91c93a2b093b500915906e4adfce",
+    "project/LogicCube_main/hardware_config.h": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967",
+    "project/LogicCube_main/ui_screens.h": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3",
+    "project/LogicCube_main/crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
+  }
+}

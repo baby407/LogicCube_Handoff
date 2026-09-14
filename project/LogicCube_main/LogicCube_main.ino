@@ -56,7 +56,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.6.3 Display Recovery"
+#define FIRMWARE_VER "v4.6.4 Hotplug Settle"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -982,10 +982,13 @@ constexpr uint8_t MODULE_MISSES_BEFORE_RECOVERY = 3;
 constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 8;
 constexpr uint16_t MODULE_I2C_TIMEOUT_MS = 20;
 constexpr unsigned long MODULE_RECOVERY_COOLDOWN_MS = 500;
-constexpr unsigned long DISPLAY_RECOVERY_COOLDOWN_MS = 2000;
+constexpr unsigned long MODULE_SETTLE_AFTER_RECOVERY_MS = 1200;
+constexpr unsigned long DISPLAY_RECOVERY_REARM_MS = 5000;
 unsigned long lastModulePollMs = 0;
 unsigned long lastModuleRecoveryMs = 0;
-unsigned long lastDisplayRecoveryMs = 0;
+unsigned long moduleProbeBlockedUntilMs = 0;
+unsigned long moduleHealthySinceMs = 0;
+bool displayRecoveryArmed = true;
 uint8_t moduleMisses = 0;
 
 void configureModuleBus() {
@@ -998,6 +1001,8 @@ void recoverModuleBus(const char *reason) {
   const unsigned long now = millis();
   if (now - lastModuleRecoveryMs < MODULE_RECOVERY_COOLDOWN_MS) return;
   lastModuleRecoveryMs = now;
+  moduleProbeBlockedUntilMs = now + MODULE_SETTLE_AFTER_RECOVERY_MS;
+  moduleHealthySinceMs = 0;
 
   Wire.end();
   pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
@@ -1029,12 +1034,8 @@ void recoverModuleBus(const char *reason) {
   // A pogo hotplug can disturb the ILI9488 without resetting the ESP32. In
   // that case the loop and serial buttons continue while the panel appears
   // frozen. Reset the display controller and force a complete redraw.
-  const bool canRecoverDisplay =
-    screenDrawn &&
-    (lastDisplayRecoveryMs == 0 ||
-     now - lastDisplayRecoveryMs >= DISPLAY_RECOVERY_COOLDOWN_MS);
-  if (canRecoverDisplay) {
-    lastDisplayRecoveryMs = now;
+  if (screenDrawn && displayRecoveryArmed) {
+    displayRecoveryArmed = false;
     ili9488Init();
     screenDrawn = false;
     needRedraw = true;
@@ -1133,16 +1134,26 @@ void pollModuleBus(bool force = false) {
   const unsigned long now = millis();
   if (!force && now - lastModulePollMs < MODULE_POLL_INTERVAL_MS) return;
   lastModulePollMs = now;
+  if (!force && moduleProbeBlockedUntilMs != 0 &&
+      (int32_t)(now - moduleProbeBlockedUntilMs) < 0) return;
 
   ModuleView detected;
   if (detectKnownModule(detected)) {
+    if (!moduleView.connected || moduleMisses != 0) {
+      moduleHealthySinceMs = now;
+    } else if (!displayRecoveryArmed && moduleHealthySinceMs != 0 &&
+               now - moduleHealthySinceMs >= DISPLAY_RECOVERY_REARM_MS) {
+      displayRecoveryArmed = true;
+    }
     moduleMisses = 0;
     publishModuleState(detected);
     return;
   }
 
-  if (digitalRead(MODULE_SDA_PIN) == LOW || digitalRead(MODULE_SCL_PIN) == LOW)
+  if (digitalRead(MODULE_SDA_PIN) == LOW || digitalRead(MODULE_SCL_PIN) == LOW) {
     recoverModuleBus("line held LOW");
+    return;
+  }
 
   if (moduleView.connected) {
     ++moduleMisses;
@@ -1150,13 +1161,7 @@ void pollModuleBus(bool force = false) {
 
   if (moduleView.connected && moduleMisses == MODULE_MISSES_BEFORE_RECOVERY) {
     recoverModuleBus("repeated packet timeout");
-    ModuleView recovered;
-    if (detectKnownModule(recovered)) {
-      moduleMisses = 0;
-      publishModuleState(recovered);
-      return;
-    }
-    // Keep the current identity during a short hotplug settling window.
+    // Give the ATtiny85 power and USI state time to settle before probing it.
     return;
   }
 
@@ -1500,7 +1505,7 @@ void drawBootScreen() {
 
   drawCenteredText(
     205,
-    "v4.6.3 Display Recovery / Physical Power",
+    "v4.6.4 Hotplug Settle / Physical Power",
     C_WARNING,
     C_BG,
     1
@@ -1537,7 +1542,7 @@ void setup() {
   );
 
   Serial.println(
-    "LogicCube v4.6.3 Display Recovery"
+    "LogicCube v4.6.4 Hotplug Settle"
   );
 
   Serial.println(
