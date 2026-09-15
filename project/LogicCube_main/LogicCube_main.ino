@@ -57,7 +57,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.8.0 Stable Battery Gauge"
+#define FIRMWARE_VER "v4.8.1 Fast Module Removal"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -1046,7 +1046,10 @@ bool updateBatteryReading(bool force = false) {
 // =====================================================
 
 constexpr unsigned long MODULE_POLL_INTERVAL_MS = 500;
-constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 8;
+// Two consecutive complete probe failures remove a module in 0.5-1.0 s.
+// Keeping one confirmation prevents a single transient NACK from flickering
+// the Modules entry while still making a physical disconnect feel immediate.
+constexpr uint8_t MODULE_MISSES_BEFORE_DISCONNECT = 2;
 constexpr uint16_t MODULE_I2C_TIMEOUT_MS = 20;
 constexpr unsigned long MODULE_RECOVERY_COOLDOWN_MS = 500;
 constexpr unsigned long MODULE_SETTLE_AFTER_RECOVERY_MS = 1200;
