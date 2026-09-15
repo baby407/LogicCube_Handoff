@@ -178,15 +178,20 @@ String batteryDetailText() {
 void drawBatteryStatus() {
   const int x = 184;
   fillRect(x, 4, 72, 30, C_BG);
-  drawRect(x, 10, 22, 12, batteryReadingValid ? C_ACCENT : C_MUTED);
-  fillRect(x + 22, 13, 3, 6, batteryReadingValid ? C_ACCENT : C_MUTED);
+  const uint16_t batteryColor = !batteryReadingValid ? C_MUTED :
+                                batteryPercent <= 15 ? C_DANGER :
+                                batteryPercent <= 35 ? C_WARNING : C_ACCENT;
+  drawRect(x, 10, 22, 12, batteryColor);
+  fillRect(x + 22, 13, 3, 6, batteryColor);
   if (batteryReadingValid) {
-    const int fill = (18 * batteryPercent) / 100;
-    if (fill > 0) fillRect(x + 2, 12, fill, 8,
-                          batteryPercent <= 15 ? C_DANGER : C_ACCENT);
+    const uint8_t filledSegments = (batteryPercent + 24) / 25;
+    for (uint8_t segment = 0; segment < 4; ++segment) {
+      if (segment < filledSegments)
+        fillRect(x + 2 + segment * 5, 12, 4, 8, batteryColor);
+    }
   }
   drawText(x + 30, 12, batteryTopText(),
-           batteryReadingValid && batteryPercent <= 15 ? C_DANGER : C_WHITE,
+           batteryColor,
            C_BG, 1);
 }
 

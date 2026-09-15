@@ -57,7 +57,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.7.0 Stable IR UI Integration"
+#define FIRMWARE_VER "v4.8.0 Stable Battery Gauge"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -913,23 +913,77 @@ void readInputs() {
 
 constexpr unsigned long BATTERY_READ_INTERVAL_MS = 1000;
 unsigned long lastBatteryReadMs = 0;
+uint16_t filteredBatteryMillivolts = 0;
+uint8_t pendingBatteryPercent = 0;
+uint8_t pendingBatteryPercentSamples = 0;
+uint8_t invalidBatterySamples = 0;
+
+struct BatteryCurvePoint {
+  uint16_t millivolts;
+  uint8_t percent;
+};
+
+// Resting-voltage approximation for a single-cell Li-ion/LiPo battery.
+// The display is deliberately quantized to 5% because voltage alone cannot
+// provide fuel-gauge precision while the ESP32 and display load is changing.
+constexpr BatteryCurvePoint BATTERY_CURVE[] = {
+  {3200, 0}, {3350, 5}, {3450, 10}, {3520, 15}, {3570, 20},
+  {3610, 25}, {3650, 30}, {3680, 35}, {3710, 40}, {3750, 45},
+  {3790, 50}, {3830, 55}, {3870, 60}, {3910, 65}, {3950, 70},
+  {3980, 75}, {4020, 80}, {4080, 85}, {4110, 90}, {4150, 95},
+  {4200, 100}
+};
 
 uint8_t batteryPercentFromMillivolts(uint16_t mv) {
-  if (mv >= 4200) return 100;
-  if (mv >= 4100) return 90;
-  if (mv >= 4000) return 80;
-  if (mv >= 3900) return 70;
-  if (mv >= 3800) return 60;
-  if (mv >= 3700) return 50;
-  if (mv >= 3600) return 40;
-  if (mv >= 3500) return 30;
-  if (mv >= 3400) return 20;
-  if (mv >= 3300) return 10;
-  return 0;
+  if (mv <= BATTERY_CURVE[0].millivolts) return 0;
+  constexpr size_t pointCount = sizeof(BATTERY_CURVE) / sizeof(BATTERY_CURVE[0]);
+  for (size_t i = 1; i < pointCount; ++i) {
+    if (mv > BATTERY_CURVE[i].millivolts) continue;
+    const BatteryCurvePoint &low = BATTERY_CURVE[i - 1];
+    const BatteryCurvePoint &high = BATTERY_CURVE[i];
+    const uint16_t span = high.millivolts - low.millivolts;
+    const uint16_t offset = mv - low.millivolts;
+    const uint8_t interpolated = low.percent +
+      ((uint32_t)offset * (high.percent - low.percent) + span / 2) / span;
+    const uint8_t rounded = ((interpolated + 2) / 5) * 5;
+    return rounded > 100 ? 100 : rounded;
+  }
+  return 100;
 }
 
-uint16_t batteryThresholdForPercent(uint8_t percent) {
-  return percent == 0 ? 0 : 3200 + (uint16_t)percent * 10;
+uint16_t readBatteryMillivolts() {
+  // The divider node is high impedance, so discard initial conversions after
+  // other ADC activity. Arduino-ESP32 then applies the chip's ADC calibration.
+  for (uint8_t i = 0; i < 8; ++i) {
+    analogReadMilliVolts(BATTERY_ADC_PIN);
+    delayMicroseconds(100);
+  }
+
+  constexpr uint8_t SAMPLE_COUNT = 31;
+  constexpr uint8_t TRIM_COUNT = 5;
+  uint16_t samples[SAMPLE_COUNT];
+  for (uint8_t i = 0; i < SAMPLE_COUNT; ++i) {
+    samples[i] = (uint16_t)analogReadMilliVolts(BATTERY_ADC_PIN);
+    delayMicroseconds(150);
+  }
+  for (uint8_t i = 1; i < SAMPLE_COUNT; ++i) {
+    const uint16_t value = samples[i];
+    int8_t j = i - 1;
+    while (j >= 0 && samples[j] > value) {
+      samples[j + 1] = samples[j];
+      --j;
+    }
+    samples[j + 1] = value;
+  }
+
+  uint32_t trimmedSum = 0;
+  for (uint8_t i = TRIM_COUNT; i < SAMPLE_COUNT - TRIM_COUNT; ++i)
+    trimmedSum += samples[i];
+  constexpr uint8_t KEPT_SAMPLES = SAMPLE_COUNT - 2 * TRIM_COUNT;
+  const uint16_t adcMillivolts = (trimmedSum + KEPT_SAMPLES / 2) / KEPT_SAMPLES;
+  return (uint32_t)adcMillivolts * BATTERY_DIVIDER_NUMERATOR *
+         BATTERY_ADC_CALIBRATION_PERMILLE /
+         (BATTERY_DIVIDER_DENOMINATOR * 1000UL);
 }
 
 bool updateBatteryReading(bool force = false) {
@@ -937,50 +991,51 @@ bool updateBatteryReading(bool force = false) {
   if (!force && now - lastBatteryReadMs < BATTERY_READ_INTERVAL_MS) return false;
   lastBatteryReadMs = now;
 
-  // A 100k/100k divider has a relatively high source impedance. The 0.1uF
-  // capacitor and the discarded samples let the ADC sampling node settle.
-  for (uint8_t i = 0; i < 8; ++i) {
-    analogRead(BATTERY_ADC_PIN);
-    delayMicroseconds(100);
-  }
-  uint32_t rawSum = 0;
-  for (uint8_t i = 0; i < 64; ++i) {
-    rawSum += analogRead(BATTERY_ADC_PIN);
-    delayMicroseconds(100);
-  }
-  const uint16_t rawAverage = (rawSum + 32) / 64;
-  const uint32_t measured =
-    (uint64_t)rawAverage * BATTERY_ADC_REFERENCE_MV *
-    BATTERY_DIVIDER_NUMERATOR * BATTERY_ADC_CALIBRATION_PERMILLE /
-    (4095ULL * BATTERY_DIVIDER_DENOMINATOR * 1000ULL);
+  const uint16_t measured = readBatteryMillivolts();
   const bool valid = measured >= 2500 && measured <= 4500;
   const bool wasValid = batteryReadingValid;
-  const uint16_t nextMillivolts = !valid ? 0 : !wasValid ? (uint16_t)measured :
-    (uint16_t)(((uint32_t)batteryMillivolts * 7 + measured + 4) / 8);
-  const uint8_t candidatePercent = valid ? batteryPercentFromMillivolts(nextMillivolts) : 0;
+
+  // Do not blank the indicator for one noisy conversion.
+  if (!valid && wasValid && ++invalidBatterySamples < 3) return false;
+  if (valid) invalidBatterySamples = 0;
+
+  if (!valid) {
+    filteredBatteryMillivolts = 0;
+  } else if (!wasValid || filteredBatteryMillivolts == 0) {
+    filteredBatteryMillivolts = measured;
+  } else {
+    filteredBatteryMillivolts =
+      ((uint32_t)filteredBatteryMillivolts * 7 + measured + 4) / 8;
+  }
+
+  const uint16_t displayedMillivolts = valid ?
+    (uint16_t)(((filteredBatteryMillivolts + 5) / 10) * 10) : 0;
+  const uint8_t candidatePercent = valid ?
+    batteryPercentFromMillivolts(filteredBatteryMillivolts) : 0;
   uint8_t nextPercent = batteryPercent;
-  constexpr uint16_t PERCENT_HYSTERESIS_MV = 20;
   if (!valid) {
     nextPercent = 0;
+    pendingBatteryPercentSamples = 0;
   } else if (!wasValid) {
     nextPercent = candidatePercent;
-  } else if (candidatePercent > batteryPercent) {
-    const uint16_t upperBoundary = batteryThresholdForPercent(candidatePercent) +
-      (candidatePercent == 100 ? 0 : PERCENT_HYSTERESIS_MV);
-    if (nextMillivolts >= upperBoundary)
+    pendingBatteryPercent = candidatePercent;
+    pendingBatteryPercentSamples = 0;
+  } else if (candidatePercent == batteryPercent) {
+    pendingBatteryPercent = candidatePercent;
+    pendingBatteryPercentSamples = 0;
+  } else if (candidatePercent != pendingBatteryPercent) {
+    pendingBatteryPercent = candidatePercent;
+    pendingBatteryPercentSamples = 1;
+  } else if (++pendingBatteryPercentSamples >= 3) {
       nextPercent = candidatePercent;
-  } else if (candidatePercent < batteryPercent) {
-    const uint16_t lowerBoundary = batteryThresholdForPercent(batteryPercent);
-    if (nextMillivolts + PERCENT_HYSTERESIS_MV < lowerBoundary)
-      nextPercent = candidatePercent;
+    pendingBatteryPercentSamples = 0;
   }
-  const uint16_t difference = nextMillivolts > batteryMillivolts ?
-                              nextMillivolts - batteryMillivolts :
-                              batteryMillivolts - nextMillivolts;
+
   const bool changed = batteryReadingValid != valid ||
-                       batteryPercent != nextPercent || difference >= 20;
+                       batteryPercent != nextPercent ||
+                       batteryMillivolts != displayedMillivolts;
   batteryReadingValid = valid;
-  batteryMillivolts = nextMillivolts;
+  batteryMillivolts = displayedMillivolts;
   batteryPercent = nextPercent;
   if (changed) ++batteryRevision;
   return changed;

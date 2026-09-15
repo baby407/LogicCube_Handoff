@@ -41,7 +41,7 @@
 
 Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. ATtiny85 모듈은 해당 모듈 폴더의 `.ino`를 UNO의 `Arduino as ISP`로 프로그래밍한다. 메인 보드에는 Arduino IDE의 일반 업로드를 사용한다.
 
-IR 모듈은 GPIO1 SDA/GPIO2 SCL, 25kHz, 주소 0x30 구성에서 단독 시험과 LCD 통합 시험을 통과했다. 메인 v4.7.0은 이 설정을 그대로 사용하며 모듈 연결 또는 유효 상태가 바뀔 때만 UI를 갱신한다. I²C 복구는 LCD를 자동 재초기화하지 않는다. 사용자가 메인 UI 통합 동작 성공을 확인했다. GPIO1은 포고 SDA이므로 배터리 회로를 연결하지 않는다.
+IR 모듈은 GPIO1 SDA/GPIO2 SCL, 25kHz, 주소 0x30 구성에서 단독 시험과 LCD 통합 시험을 통과했다. 메인 v4.8.0은 이 설정과 상태 변화 기반 UI 갱신을 유지한다. 배터리 표시는 보정 ADC·이상값 제거·저역 통과 필터·5% 확정 지연을 사용한다. GPIO1은 포고 SDA이므로 배터리 회로를 연결하지 않는다.
 
 `LogicCube_main.ino.bin`은 앱 이미지다. 부트로더·파티션을 합친 범용 설치 파일이라고 가정하지 말고 Arduino IDE의 업로드 경로를 사용한다.
 

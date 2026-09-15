@@ -19,7 +19,7 @@
 #define BATTERY_ADC_PIN 8
 #define BATTERY_DIVIDER_NUMERATOR 2
 #define BATTERY_DIVIDER_DENOMINATOR 1
-#define BATTERY_ADC_REFERENCE_MV 3300
+// Fine adjustment after comparing the displayed voltage with a multimeter.
 #define BATTERY_ADC_CALIBRATION_PERMILLE 1014
 
 // Four-contact pogo module bus. Modules use 3.3 V I2C and identify themselves

@@ -4,7 +4,7 @@
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.7.0 Stable IR UI Integration 통합본**이다. 검증된 GPIO1/2·25kHz 포고 설정을 유지하고 I²C 복구와 LCD 초기화를 분리했으며, 연결 전환이나 의미 있는 모듈 상태 변화가 있을 때만 UI를 갱신한다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.8.0 Stable Battery Gauge 통합본**이다. v4.7.0의 안정된 GPIO1/2·25kHz 포고 동작을 유지하고 배터리 측정과 표시 안정성을 개선했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
@@ -54,7 +54,7 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.7.0
+### 메인 펌웨어 v4.8.0
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
@@ -63,7 +63,9 @@
 - 0.5초마다 IR/Crypto/WiFi 주소를 확인하고 유효한 식별 패킷을 검사한다.
 - 모듈이 연결되면 홈 메뉴 `Modules`가 `IR Module`, `Crypto Module` 또는 `WiFi Module`로 바뀐다.
 - 연결된 모듈이 여덟 번 연속 응답하지 않을 때 약 4초 뒤 연결 해제로 한 번 반영한다. 모듈이 없는 동안에는 화면 revision을 변경하지 않는다.
-- GPIO8에서 100kΩ/100kΩ 분압된 배터리 전압을 1초마다 평균 측정해 상단 백분율과 Board Info 전압으로 표시한다.
+- GPIO8에서 100kΩ/100kΩ 분압 전압을 `analogReadMilliVolts()`로 보정 측정하고, 31개 표본의 상하 이상값을 제거한 평균과 1/8 저역 통과 필터를 적용한다.
+- 단일 셀 Li-ion/LiPo 전압 곡선을 사용해 5% 단위로 변환하며 같은 후보가 3회 유지된 뒤 표시를 변경한다. 한두 번의 비정상 ADC 값으로 잔량 표시를 지우지 않는다.
+- 상단 아이콘은 4구간으로 채우고 잔량에 따라 청록색·노란색·빨간색으로 표시한다. Board Info 전압은 10mV 단위로 안정화한다.
 - Crypto v2 패킷의 실시간 ADC 하위 변화만 발생했을 때는 화면 revision을 올리지 않아 0.5초 주기의 전체 재렌더링과 버튼 반응 저하를 막는다.
 - GPIO1은 포고핀 SDA 전용이다. 배터리 분압과 0.1µF 필터는 GPIO8에만 연결한다.
 - I²C 요청은 20ms 안에 종료하며 SDA/SCL이 LOW로 고정되거나 명령 전송이 실패하면 9회 SCL 복구 클록, STOP 조건과 Wire 재초기화를 수행한다.
@@ -122,7 +124,7 @@
 | Wi-Fi ATtiny85 펌웨어 | PARTIAL | Flash 1340/8192, RAM 91/512 컴파일 성공. 현재 ISP 서명 오류로 실물 업로드 미완료 |
 | 메인 Wi-Fi 모듈 통합 | SOFTWARE PASS | 주소 0x32 자동 인식, 동적 메뉴, LED 명령, Wi-Fi Scan 진입 UI의 호스트 테스트 통과. Wi-Fi ATtiny85 실물 시험은 남아 있음 |
 | 배터리→TP4056→MT3608 전원 경로 | TESTED | 초기 1.7V 출력 저하를 수정하고 MT3608 5V 조정 후 배터리 메인·포고핀 시험 완료 |
-| v4.6 배터리 잔량 표시 | NOT TESTED | GPIO8 분압 코드와 UI 구현 완료. 최종 컴파일·업로드·실측 보정은 사용자 수행 예정 |
+| v4.8 배터리 잔량 표시 | SOFTWARE PASS | 보정 ADC·이상값 제거 평균·저역 통과 필터·5% 확정 지연·잔량별 아이콘 구현. 업로드 후 멀티미터 비교 시험 필요 |
 | Crypto Lab v4.5 | SOFTWARE PASS | 6개 알고리즘 왕복, 입력·키·결과 화면, 경계·부분/전체 렌더링 동등성 통과. 실물 업로드 전 |
 
 `Device signature = 1E 93 0B`는 정상 ATtiny85 응답이다. `00 FF 00`, `FF 00 FF`, `00 00 FF`는 업로드 성공이 아니며 ISP 배선·접촉·주변 회로 간섭을 확인한다. `-F` 강제 업로드는 사용하지 않는다.
@@ -149,6 +151,7 @@ Arduino 빌드 기록과 남은 검증:
 - ESP32 메인 v4.6.3: 사용자가 업로드해 LCD 재초기화 로그를 확인했다. 화면 복구는 실행됐지만 I²C 복구가 반복됐다.
 - ESP32 메인 v4.6.4: 복구 후 탐색 대기와 화면 복구 제한을 적용했지만 사용자가 핫플러그 화면 정지를 다시 확인했다.
 - ESP32 메인 v4.7.0: IR+LCD 단계 시험에서 확인한 상태 변화 기반 렌더링과 포고 설정을 메인 UI에 이식하고 사용자가 성공을 확인했다.
+- ESP32 메인 v4.8.0: 배터리 표시 개선 후 전체 클린 빌드 성공. Flash `1,233,169 / 1,310,720` bytes(94%), RAM `82,124 / 327,680` bytes(25%). 실물 전압 비교와 잔량 변화 시험은 남아 있다.
 - ATtiny85 Crypto v2: Flash `1,348 / 8,192` bytes, RAM `110 / 512` bytes로 중간 컴파일 확인. 최종 리비전 업로드와 실물 로터리 시험은 사용자 수행 예정이다.
 - ATtiny85 Wi-Fi: Flash `1,340 / 8,192` bytes, RAM `91 / 512` bytes, 컴파일 성공.
 - 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
@@ -161,7 +164,7 @@ Arduino 빌드 기록과 남은 검증:
 
 | 경로 | 역할 |
 |---|---|
-| `project/LogicCube_main/` | 최신 ESP32-S3 v4.7.0 메인 펌웨어와 `crypto_engine.h` |
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.8.0 메인 펌웨어와 `crypto_engine.h` |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
@@ -181,7 +184,7 @@ Arduino 빌드 기록과 남은 검증:
 
 ## 다음 작업
 
-1. v4.7.0에서 전원을 끈 상태의 IR·Crypto 모듈 연결, 전원 투입, 기능 실행과 분리를 각각 회귀 시험한다.
+1. v4.8.0을 업로드하고 Board Info 표시 전압을 멀티미터와 비교한 뒤 완충부터 방전까지 5% 잔량 변화와 표시 안정성을 확인한다.
 2. GPIO8 표시 전압을 멀티미터와 비교해 분압 오차를 보정하고, TP4056 CHRG/STDBY 배선을 확정한 뒤 충전 상태 UI를 추가한다.
 3. GPIO43/44에 `TwoWire(1)` 두 번째 I²C 버스를 구현하고 검색·명령 전송이 검출된 포트를 사용하도록 수정한다.
 4. USB CDC/UART0 설정에서 GPIO43/44와 `Serial` 충돌 여부를 실물 확인한다.
