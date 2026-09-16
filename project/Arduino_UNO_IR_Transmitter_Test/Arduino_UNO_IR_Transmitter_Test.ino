@@ -1,32 +1,39 @@
-// LogicCube IR transmitter diagnostic test
+// LogicCube IR recording test transmitter
 // Board: Arduino Uno
 // Output: D3 -> 1k resistor -> S8050 base
-// The UNO built-in LED lights while infrared burst groups are generated.
+// Sends the custom IR pattern "-..-.-...--" every second for the LogicCube
+// recorder. Dot = 560 us mark, dash = 1690 us mark, symbol gap = 560 us.
 
 constexpr uint8_t IR_TX_PIN = 3;
-constexpr uint8_t VISIBLE_LED_PIN = LED_BUILTIN;
 constexpr unsigned int IR_CARRIER_HZ = 38000;
+constexpr char TEST_PATTERN[] = "-..-.-...--";
+
+void sendMark(unsigned int durationUs) {
+  tone(IR_TX_PIN, IR_CARRIER_HZ);
+  delayMicroseconds(durationUs);
+  noTone(IR_TX_PIN);
+  digitalWrite(IR_TX_PIN, LOW);
+}
+
+void sendSpace(unsigned int durationUs) {
+  digitalWrite(IR_TX_PIN, LOW);
+  delayMicroseconds(durationUs);
+}
+
+void sendPatternFrame() {
+  const uint8_t symbolCount = sizeof(TEST_PATTERN) - 1;
+  for (uint8_t i = 0; i < symbolCount; ++i) {
+    sendMark(TEST_PATTERN[i] == '-' ? 1690 : 560);
+    if (i + 1 < symbolCount) sendSpace(560);
+  }
+}
 
 void setup() {
   pinMode(IR_TX_PIN, OUTPUT);
-  pinMode(VISIBLE_LED_PIN, OUTPUT);
   digitalWrite(IR_TX_PIN, LOW);
-  digitalWrite(VISIBLE_LED_PIN, LOW);
 }
 
 void loop() {
-  // Repeated short bursts keep the VS1838B responsive and give a phone
-  // camera enough time to show the infrared LED during this half-second.
-  digitalWrite(VISIBLE_LED_PIN, HIGH);
-
-  for (uint8_t i = 0; i < 50; ++i) {
-    tone(IR_TX_PIN, IR_CARRIER_HZ);
-    delay(3);
-    noTone(IR_TX_PIN);
-    digitalWrite(IR_TX_PIN, LOW);
-    delay(7);
-  }
-
-  digitalWrite(VISIBLE_LED_PIN, LOW);
-  delay(500);
+  sendPatternFrame();
+  delay(1000);
 }

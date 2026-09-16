@@ -40,6 +40,8 @@ constexpr uint16_t MAX_DURATION_TICKS = 6000;  // 60 ms per mark/space
 constexpr unsigned long RECORD_WAIT_MS = 5000;
 constexpr unsigned long FRAME_GAP_US = 15000;
 constexpr unsigned long MAX_FRAME_US = 250000;
+constexpr uint8_t REPLAY_REPEAT_COUNT = 2;
+constexpr uint16_t REPLAY_GAP_MS = 300;
 
 constexpr uint8_t EEPROM_MAGIC = 0xA5;
 constexpr uint8_t EEPROM_FORMAT = 0x01;
@@ -176,14 +178,21 @@ void replayRecording() {
     return;
   }
 
-  // KY-022 output starts LOW for the first carrier mark, so even entries are
-  // marks and odd entries are spaces.
-  for (uint8_t i = 0; i < rawCount; ++i) {
-    const uint32_t durationUs = (uint32_t)rawDurations[i] * RAW_TICK_US;
-    if ((i & 1) == 0) send38kHzBurst(durationUs);
-    else delayCarrierSpace(durationUs);
+  for (uint8_t repeat = 0; repeat < REPLAY_REPEAT_COUNT; ++repeat) {
+    // KY-022 output starts LOW for the first carrier mark, so even entries are
+    // marks and odd entries are spaces.
+    for (uint8_t i = 0; i < rawCount; ++i) {
+      const uint32_t durationUs = (uint32_t)rawDurations[i] * RAW_TICK_US;
+      if ((i & 1) == 0) send38kHzBurst(durationUs);
+      else delayCarrierSpace(durationUs);
+    }
+    digitalWrite(IR_TX_PIN, LOW);
+
+    if (repeat + 1 < REPLAY_REPEAT_COUNT) {
+      delay(REPLAY_GAP_MS);
+      TinyWireS_stop_check();
+    }
   }
-  digitalWrite(IR_TX_PIN, LOW);
   statusFlags |= FLAG_LAST_TRANSMITTED;
 }
 
