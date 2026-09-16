@@ -1,19 +1,19 @@
 # LogicCube 현재 상태
 
-기준일: 2026-09-15. 판단 우선순위는 이 문서, 실제 `project/` 소스, 최신 사용자 실물 보고, 과거 참고 자료 순이다.
+기준일: 2026-09-16. 판단 우선순위는 이 문서, 실제 `project/` 소스, 최신 사용자 실물 보고, 과거 참고 자료 순이다.
 
 ## 현재 결론
 
-- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.8.1 Fast Module Removal 통합본**이다. v4.8.0의 배터리 표시와 안정된 GPIO1/2·25kHz 포고 동작을 유지하면서 모듈 분리 표시를 빠르게 했다.
+- 최신 메인 펌웨어는 `project/LogicCube_main/LogicCube_main.ino`의 **v4.9.0 IR Learn Replay 통합본**이다. v4.8.1의 배터리 표시, GPIO1/2·25kHz 포고 동작과 빠른 분리 표시를 유지하면서 IR 학습·EEPROM 저장·재송신 기능을 추가했다.
 - ILI9488 LCD와 5개 버튼 UI, Wi-Fi/BLE 탐색, USB HID 교육 데모를 유지한다.
 - 메인 회로에는 보안 포트 GPIO1/2와 기타 포트 GPIO43/44의 독립 3.3V I²C 포트 2개가 구현되어 있다. 현재 펌웨어는 GPIO1/2만 사용하며 GPIO43/44용 두 번째 `TwoWire` 구현은 후속 작업이다.
 - IR 모듈은 주소 `0x30`, Crypto 모듈은 주소 `0x31`, Wi-Fi 식별 모듈은 주소 `0x32`로 식별한다.
-- IR 모듈의 단독 I²C 통신, 시험 송신, 메인 UI 자동 인식은 사용자가 실물에서 성공을 확인했다. v4.7.0 통합 구성은 USB와 배터리 전원 모두에서 LCD·버튼·포고핀 IR 모듈이 정상 동작했다.
+- IR 모듈의 단독 I²C 통신, 시험 송신, 메인 UI 자동 인식은 사용자가 실물에서 성공을 확인했다. 프로토콜 v2는 최대 100개 원시 펄스를 10µs 단위로 캡처해 EEPROM에 저장하고 38kHz 반송파로 재송신한다. 새 기능의 실물 리모컨 시험은 남아 있다.
 - Crypto 프로토콜 v2는 PB3 ADC로 6단 로터리를 읽어 선택 위치·ADC·변경 횟수를 전송한다. 메인 Crypto Lab은 8자 입력, 3개 교육용 키와 Caesar/Vigenère/XOR/XTEA/SPECK/LEA 암복호화 왕복 비교를 구현했고 PC UI·알고리즘 테스트를 통과했다.
 - Wi-Fi 식별 모듈은 ATtiny85 주소 `0x32`, 식별자 `LW` 펌웨어와 메인 자동 인식·동적 메뉴·LED 시험·Wi-Fi Scan 진입 UI를 구현했다. 실물 연결에서 포고 전원에 직접 단 100µF가 LCD 깨짐과 정지를 일으켰고, 100µF를 제거한 뒤 정상 동작했다. 주소 `0x32` 인식과 LED 명령의 최종 실물 로그 확인은 남아 있다.
 - EasyEDA 메인 회로는 TP4056→MT3608→MST-12D18G4 물리 스위치→SYS_5V 구조와 5버튼·LCD·독립 포트 2개 연결 검사를 24/24 통과했다.
 - 초기 배터리 시험의 TP4056 출력 저하를 수정하고 MT3608을 5V로 조정했다. 사용자는 배터리 전원에서 메인 모듈과 포고핀 연결 시험을 모두 완료했다. v4.6은 B+의 100kΩ/100kΩ 분압을 GPIO8에서 읽어 잔량을 표시하며, 충전 상태 표시는 CHRG/STDBY 배선이 없어 아직 없다.
-- EasyEDA IR 회로는 수신기와 트랜지스터 구동 IR LED를 유지하고 별도 상태 LED를 생략했다. 하드웨어는 녹화·재송신에 필요한 수신/송신 경로를 갖췄지만 현재 펌웨어는 활동 감지와 고정 시험 패턴까지만 구현했다.
+- EasyEDA IR 회로는 수신기와 트랜지스터 구동 IR LED를 유지하고 별도 상태 LED를 생략했다. 펌웨어 v2는 이 경로로 한 프레임 원시 펄스를 녹화·EEPROM 저장·재송신하며 실물 리모컨 검증이 남아 있다.
 - EasyEDA 라디오 회로는 RDA5807M RRD-102 V2.0, ATtiny85, SMA 안테나와 스테레오 오디오 잭의 전원·통신·오디오 배선을 확인했다. RDS 추출과 수신 상태 분석 펌웨어/UI는 아직 없다.
 - EasyEDA 암호 회로는 ATtiny85 PB3 ADC와 1kΩ/2.2kΩ/4.7kΩ/10kΩ/22kΩ/47kΩ 저항을 사용하는 6단 로터리 선택기다. 프로토콜 v2와 메인 Crypto Lab이 이 회로 계약을 구현한다.
 
@@ -55,7 +55,7 @@
 
 ## 구현된 펌웨어
 
-### 메인 펌웨어 v4.8.1
+### 메인 펌웨어 v4.9.0
 
 - 2열 홈 UI, 청록색 선택 강조, 큰 상세 값, 3행 목록, 하단 조작 안내.
 - 메뉴 선택 이동은 부분 갱신해 전체 화면 깜빡임을 줄인다.
@@ -76,10 +76,13 @@
 ### IR 모듈
 
 - 소스: `project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino`.
-- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x30`.
-- 상태 패킷: `4C 49 version flags eventCount` 5바이트.
-- `0x02`: PB1/S8050을 통한 38kHz 시험 패턴 송신.
-- `0x01`: 수신 활동 플래그와 이벤트 수 초기화.
+- ATtiny85 내부 8MHz, TinyWireS I²C 슬레이브 주소 `0x30`, 프로토콜 v2.
+- 상태 패킷: `4C 49 02 flags pulseCount` 5바이트.
+- `0x10`: 최대 5초간 리모컨 입력을 기다린 뒤 한 프레임, 최대 100개 펄스를 10µs 단위로 녹화하고 EEPROM 슬롯 1에 저장한다.
+- `0x11`: 저장 프레임을 PB1/S8050/IR LED의 38kHz 반송파로 재송신한다.
+- `0x12`: EEPROM 저장 프레임을 삭제한다. 기존 `0x01` 활동 초기화와 `0x02` 시험 송신도 호환용으로 유지한다.
+- EEPROM은 CRC와 마지막 매직 바이트 기록으로 불완전 저장을 거부하며 전원을 껐다 켜도 프레임을 복원한다.
+- 메인 화면은 `Record Remote`, `Replay Saved`, `Erase Saved`, 저장 펄스 수와 오류 상태를 표시한다.
 - PB3에서 KY-022 입력, PB4에서 선택 상태 LED를 처리한다.
 
 ### Crypto 모듈
@@ -118,6 +121,7 @@
 | IR LED와 KY-022 기초 회로 | TESTED | 일반 LED/IR LED 교체 시험과 KY-022 내장 LED 반응 확인 |
 | IR 모듈 I²C | TESTED | 2026-09-14 재시험에서 초기 `NOT FOUND` 배선 수정 후 `CONNECTED version=1 IR=IDLE events=0 TX=READY`가 장시간 반복되어 포고 3.3V/GND/GPIO1 SDA/GPIO2 SCL 통신을 확인 |
 | IR 시험 송신 | TESTED | 같은 재시험에서 `t` 명령을 반복 전송해 `IR test command sent`와 `TX=TESTED` 지속 출력을 확인하고 사용자가 완전 성공으로 판정 |
+| IR 학습·EEPROM 저장·재송신 v2 | SOFTWARE PASS | ATtiny85 Flash 2834/8192, RAM 298/512. 메인 UI와 호스트 테스트 통과. 실물 리모컨 녹화·전원 재인가·재송신 시험 필요 |
 | IR+LCD 단계 통합 | TESTED | `ESP32_IR_LCD_Test`에서 모듈 미연결 화면 고정, 연결 상태 표시, OK/시리얼 `t` 송신을 사용자 확인 |
 | 메인 펌웨어 IR 자동 인식 | TESTED | v4.7.0 LogicCube UI에 같은 포고 설정과 상태 변화 기반 렌더링을 적용했으며 USB·배터리 전원에서 사용자 성공 확인 |
 | Crypto v2 소스 빌드 | SOFTWARE PASS | Flash 1348/8192, RAM 110/512. 로터리 ADC·I²C 패킷 컴파일 성공 |
@@ -152,7 +156,8 @@ Arduino 빌드 기록과 남은 검증:
 - ESP32 메인 v4.6.3: 사용자가 업로드해 LCD 재초기화 로그를 확인했다. 화면 복구는 실행됐지만 I²C 복구가 반복됐다.
 - ESP32 메인 v4.6.4: 복구 후 탐색 대기와 화면 복구 제한을 적용했지만 사용자가 핫플러그 화면 정지를 다시 확인했다.
 - ESP32 메인 v4.7.0: IR+LCD 단계 시험에서 확인한 상태 변화 기반 렌더링과 포고 설정을 메인 UI에 이식하고 사용자가 성공을 확인했다.
-- ESP32 메인 v4.8.1: Arduino CLI와 ESP32 코어 3.3.8 전체 클린 빌드 통과. Flash `1,238,691 / 1,310,720` bytes(94%), RAM `82,616 / 327,680` bytes(25%).
+- ESP32 메인 v4.9.0: Arduino CLI 전체 빌드 통과. Flash `1,240,483 / 1,310,720` bytes(94%), RAM `82,616 / 327,680` bytes(25%).
+- ATtiny85 IR v2: Flash `2,834 / 8,192` bytes(34%), RAM `298 / 512` bytes(58%). 원시 펄스 100개와 EEPROM 저장 포함.
 - ATtiny85 Crypto v2: Flash `1,348 / 8,192` bytes, RAM `110 / 512` bytes로 중간 컴파일 확인. 최종 리비전 업로드와 실물 로터리 시험은 사용자 수행 예정이다.
 - ATtiny85 Wi-Fi: Flash `1,340 / 8,192` bytes, RAM `91 / 512` bytes, 컴파일 성공.
 - 실제 바이너리와 HEX의 위치·크기·SHA-256은 `project/output/module-integration/verification.json`에 기록한다.
@@ -165,7 +170,7 @@ Arduino 빌드 기록과 남은 검증:
 
 | 경로 | 역할 |
 |---|---|
-| `project/LogicCube_main/` | 최신 ESP32-S3 v4.8.1 메인 펌웨어와 `crypto_engine.h` |
+| `project/LogicCube_main/` | 최신 ESP32-S3 v4.9.0 메인 펌웨어와 `crypto_engine.h` |
 | `project/ATtiny85_IR_Module/` | IR 모듈 펌웨어 |
 | `project/ATtiny85_Crypto_Module/` | Crypto 모듈 펌웨어 |
 | `project/ATtiny85_WiFi_Module/` | Wi-Fi 식별 모듈 펌웨어 |
@@ -185,7 +190,7 @@ Arduino 빌드 기록과 남은 검증:
 
 ## 다음 작업
 
-1. v4.8.1을 업로드하고 모듈 분리 후 0.5~1초 안에 목록에서 사라지는지 확인한다. Board Info 표시 전압과 멀티미터 비교 및 완충부터 방전까지 5% 잔량 변화 시험도 진행한다.
+1. ATtiny85 IR v2와 메인 v4.9.0을 업로드해 일반 리모컨 한 버튼을 녹화하고, 전원을 껐다 켠 뒤 저장 상태와 실제 기기 재송신을 확인한다.
 2. GPIO8 표시 전압을 멀티미터와 비교해 분압 오차를 보정하고, TP4056 CHRG/STDBY 배선을 확정한 뒤 충전 상태 UI를 추가한다.
 3. GPIO43/44에 `TwoWire(1)` 두 번째 I²C 버스를 구현하고 검색·명령 전송이 검출된 포트를 사용하도록 수정한다.
 4. USB CDC/UART0 설정에서 GPIO43/44와 `Serial` 충돌 여부를 실물 확인한다.

@@ -41,7 +41,7 @@
 
 Arduino IDE에서 `project/LogicCube_main/LogicCube_main.ino`를 연다. 같은 폴더의 `.h` 파일도 함께 유지한다. ATtiny85 모듈은 해당 모듈 폴더의 `.ino`를 UNO의 `Arduino as ISP`로 프로그래밍한다. 메인 보드에는 Arduino IDE의 일반 업로드를 사용한다.
 
-IR 모듈은 GPIO1 SDA/GPIO2 SCL, 25kHz, 주소 0x30 구성에서 단독 시험과 LCD 통합 시험을 통과했다. 메인 v4.8.1은 이 설정과 상태 변화 기반 UI 갱신을 유지하며 모듈 분리를 두 번 연속 확인해 약 0.5~1초 안에 목록에 반영한다. 배터리 표시는 보정 ADC·이상값 제거·저역 통과 필터·5% 확정 지연을 사용한다. GPIO1은 포고 SDA이므로 배터리 회로를 연결하지 않는다. ATtiny85 Wi-Fi 식별 모듈은 포고 전원에 직접 연결한 100µF를 제거해야 실물 핫플러그가 안정됐으며, 기본 전원 구성은 ATtiny85 바로 옆 0.1µF다.
+IR 모듈은 GPIO1 SDA/GPIO2 SCL, 25kHz, 주소 0x30 구성에서 단독 시험과 LCD 통합 시험을 통과했다. 프로토콜 v2는 리모컨 한 프레임의 최대 100개 펄스를 10µs 단위로 녹화해 ATtiny85 EEPROM에 저장하고 재송신한다. 메인 v4.9.0은 `Record Remote`, `Replay Saved`, `Erase Saved`를 제공하고 모듈 분리를 약 0.5~1초 안에 반영한다. 배터리 표시는 보정 ADC·이상값 제거·저역 통과 필터·5% 확정 지연을 사용한다. GPIO1은 포고 SDA이므로 배터리 회로를 연결하지 않는다. ATtiny85 Wi-Fi 식별 모듈은 포고 전원에 직접 연결한 100µF를 제거해야 실물 핫플러그가 안정됐으며, 기본 전원 구성은 ATtiny85 바로 옆 0.1µF다.
 
 `LogicCube_main.ino.bin`은 앱 이미지다. 부트로더·파티션을 합친 범용 설치 파일이라고 가정하지 말고 Arduino IDE의 업로드 경로를 사용한다.
 

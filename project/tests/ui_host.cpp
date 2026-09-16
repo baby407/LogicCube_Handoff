@@ -72,6 +72,7 @@ bool badUsbExecuted = false;
 bool keyUp=false, keyDown=false, keyLeft=false, keyRight=false, keyOk=false;
 #include "ui_screens.h"
 int wifiCalls=0, bleCalls=0, hidCalls=0, irTxCalls=0, irClearCalls=0;
+int irRecordCalls=0, irReplayCalls=0, irEraseCalls=0;
 int cryptoCalls=0, cryptoClearCalls=0, wifiBlinkCalls=0;
 void performWiFiScan() { ++wifiCalls; }
 void performBLEScan() { ++bleCalls; }
@@ -89,6 +90,31 @@ bool clearIRModuleActivity() {
   ++irClearCalls;
   moduleActionStatus = MODULE_ACTION_CLEARED;
   moduleView.flags &= ~IR_MODULE_FLAG_ACTIVITY;
+  moduleView.events = 0;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool requestIRRecording() {
+  ++irRecordCalls;
+  moduleActionStatus = MODULE_ACTION_IR_RECORDING;
+  moduleView.flags = IR_MODULE_FLAG_RECORDING;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool requestIRReplay() {
+  ++irReplayCalls;
+  moduleActionStatus = MODULE_ACTION_IR_REPLAY_SENT;
+  moduleView.flags = IR_MODULE_FLAG_STORED | IR_MODULE_FLAG_TX_TESTED;
+  ++moduleView.revision;
+  needRedraw = true;
+  return true;
+}
+bool eraseIRRecording() {
+  ++irEraseCalls;
+  moduleActionStatus = MODULE_ACTION_IR_ERASED;
+  moduleView.flags = 0;
   moduleView.events = 0;
   ++moduleView.revision;
   needRedraw = true;
@@ -217,14 +243,22 @@ int main() {
   fresh(SCREEN_MODULE_SCAN); save("modules-empty");
   press('O'); assert(currentScreen==SCREEN_MODULE_SCAN && irTxCalls==0);
   moduleView.connected=true; moduleView.kind=MODULE_IR; moduleView.address=IR_MODULE_ADDRESS;
-  moduleView.version=1; ++moduleView.revision; needRedraw=true;
+  moduleView.version=2; ++moduleView.revision; needRedraw=true;
   drawCurrentScreen(); save("modules-ir"); parity("IR module connected");
+  press('O'); assert(irRecordCalls==1 && moduleActionStatus==MODULE_ACTION_IR_RECORDING);
+  parity("IR recording status");
+  moduleView.flags=IR_MODULE_FLAG_STORED; moduleView.events=68; ++moduleView.revision; needRedraw=true;
+  drawCurrentScreen(); parity("IR frame stored");
+  press('D'); press('O'); assert(irReplayCalls==1 && (moduleView.flags & IR_MODULE_FLAG_TX_TESTED));
+  parity("IR replay status");
+  press('D'); press('O'); assert(irEraseCalls==1 && moduleView.events==0);
+  parity("IR erase status");
+  moduleView.version=1; moduleView.flags=0; moduleActionIndex=0;
+  moduleActionStatus=MODULE_ACTION_NONE; ++moduleView.revision; needRedraw=true;
+  drawCurrentScreen(); parity("legacy IR module connected");
   press('O'); assert(irTxCalls==1 && moduleActionStatus==MODULE_ACTION_TX_SENT);
-  parity("IR transmit status");
-  moduleView.flags|=IR_MODULE_FLAG_ACTIVITY; moduleView.events=7; ++moduleView.revision; needRedraw=true;
-  drawCurrentScreen(); parity("IR activity update");
-  press('D'); press('O'); assert(irClearCalls==1 && moduleView.events==0);
-  parity("IR clear status");
+  press('D'); press('O'); assert(irClearCalls==1);
+  parity("legacy IR actions");
   moduleView.connected=false; moduleView.kind=MODULE_NONE; moduleView.version=0; moduleView.flags=0;
   ++moduleView.revision; needRedraw=true;
   drawCurrentScreen(); parity("IR module disconnected");

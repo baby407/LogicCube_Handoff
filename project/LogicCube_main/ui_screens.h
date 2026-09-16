@@ -15,6 +15,9 @@ enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI }
 enum ModuleActionStatus {
   MODULE_ACTION_NONE,
   MODULE_ACTION_TX_SENT,
+  MODULE_ACTION_IR_RECORDING,
+  MODULE_ACTION_IR_REPLAY_SENT,
+  MODULE_ACTION_IR_ERASED,
   MODULE_ACTION_CRYPTO_STARTED,
   MODULE_ACTION_WIFI_BLINK_SENT,
   MODULE_ACTION_CLEARED,
@@ -101,6 +104,9 @@ void executeBadUSB();
 uint32_t boardFreeHeap();
 bool requestIRTestTransmission();
 bool clearIRModuleActivity();
+bool requestIRRecording();
+bool requestIRReplay();
+bool eraseIRRecording();
 bool requestCryptoDemo();
 bool clearCryptoModuleState();
 bool requestWiFiModuleBlink();
@@ -305,8 +311,10 @@ void drawHomeDescription() {
   if (menuIndex == 3 && moduleView.connected) {
     if (moduleView.kind == MODULE_IR) {
       uiText(x + 10, y + 80, "IR module connected.", C_ACCENT, C_BG, 1, w - 20);
-      uiText(x + 10, y + 100, "Receive IR activity.", C_MUTED, C_BG, 1, w - 20);
-      uiText(x + 10, y + 120, "Send a 38 kHz test.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 100, moduleView.version >= 2 ?
+             "Learn one remote frame." : "Receive IR activity.", C_MUTED, C_BG, 1, w - 20);
+      uiText(x + 10, y + 120, moduleView.version >= 2 ?
+             "Save and replay from EEPROM." : "Send a 38 kHz test.", C_MUTED, C_BG, 1, w - 20);
     } else if (moduleView.kind == MODULE_CRYPTO) {
       uiText(x + 10, y + 80, "Crypto module connected.", C_ACCENT, C_BG, 1, w - 20);
       uiText(x + 10, y + 100, moduleView.version >= 2 ?
@@ -348,16 +356,16 @@ void drawMainMenu(bool full) {
   renderCache.revision = moduleView.revision;
 }
 
-void drawModuleActionRow(int index, int y, const String &label) {
+void drawModuleActionRow(int index, int y, const String &label, int height = 40) {
   const bool selected = index == moduleActionIndex;
   const uint16_t bg = selected ? C_PANEL_HI : C_PANEL;
-  fillRect(24, y, 432, 40, bg);
-  drawRect(24, y, 432, 40, selected ? C_ACCENT : C_LINE);
+  fillRect(24, y, 432, height, bg);
+  drawRect(24, y, 432, height, selected ? C_ACCENT : C_LINE);
   if (selected) {
-    fillRect(24, y, 4, 40, C_ACCENT);
-    drawText(34, y + 12, ">", C_ACCENT, bg, 2);
+    fillRect(24, y, 4, height, C_ACCENT);
+    drawText(34, y + (height - 16) / 2, ">", C_ACCENT, bg, 2);
   }
-  uiText(58, y + 12, label, selected ? C_ACCENT : C_WHITE, bg, 2, 330);
+  uiText(58, y + (height - 16) / 2, label, selected ? C_ACCENT : C_WHITE, bg, 2, 330);
 }
 
 String moduleScreenTitle() {
@@ -406,9 +414,23 @@ void drawModuleScan(bool full) {
 
     drawRect(24, 120, 432, 46, C_LINE);
     if (moduleView.kind == MODULE_IR) {
-      drawText(38, 134, (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? "IR SEEN" : "IR IDLE",
-               (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? C_ACCENT : C_MUTED, C_BG, 2);
-      textRight(442, 134, String("EVENTS ") + String(moduleView.events), C_WHITE, C_BG, 2, 180);
+      if (moduleView.version >= 2) {
+        const bool recording = moduleView.flags & IR_MODULE_FLAG_RECORDING;
+        const bool stored = moduleView.flags & IR_MODULE_FLAG_STORED;
+        const bool error = moduleView.flags & IR_MODULE_FLAG_ERROR;
+        drawText(38, 128, recording ? "WAIT FOR REMOTE" : error ? "RECORD ERROR" :
+                 stored ? "FRAME SAVED" : "NO RECORDING",
+                 error ? C_DANGER : recording ? C_WARNING : stored ? C_ACCENT : C_MUTED,
+                 C_BG, 1);
+        textRight(442, 128, stored ? String(moduleView.events) + " PULSES" : "EEPROM SLOT 1",
+                  C_WHITE, C_BG, 1, 150);
+        drawText(38, 148, (moduleView.flags & IR_MODULE_FLAG_TX_TESTED) ?
+                 "LAST ACTION: REPLAYED" : "READY TO LEARN", C_MUTED, C_BG, 1);
+      } else {
+        drawText(38, 134, (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? "IR SEEN" : "IR IDLE",
+                 (moduleView.flags & IR_MODULE_FLAG_ACTIVITY) ? C_ACCENT : C_MUTED, C_BG, 2);
+        textRight(442, 134, String("EVENTS ") + String(moduleView.events), C_WHITE, C_BG, 2, 180);
+      }
     } else if (moduleView.kind == MODULE_CRYPTO) {
       if (moduleView.version >= 2) {
         const bool valid = moduleView.flags & CRYPTO_MODULE_V2_FLAG_SELECTION_VALID;
@@ -436,24 +458,31 @@ void drawModuleScan(bool full) {
                 C_WHITE, C_BG, 1, 130);
     }
 
-    drawModuleActionRow(0, 176,
-                        moduleView.kind == MODULE_IR ? "Send IR Test" :
-                        moduleView.kind == MODULE_CRYPTO ?
-                          (moduleView.version >= 2 ? "Open Crypto Lab" : "Run Cipher Demo") :
-                          "Blink Status LED");
-    drawModuleActionRow(1, 224,
-                        moduleView.kind == MODULE_IR ? "Clear Activity" :
-                        moduleView.kind == MODULE_CRYPTO ?
-                          (moduleView.version >= 2 ? "Clear Change Count" : "Clear Results") :
-                          "Open WiFi Scan");
+    if (moduleView.kind == MODULE_IR && moduleView.version >= 2) {
+      drawModuleActionRow(0, 168, "Record Remote", 32);
+      drawModuleActionRow(1, 204, "Replay Saved", 32);
+      drawModuleActionRow(2, 240, "Erase Saved", 32);
+    } else {
+      drawModuleActionRow(0, 176,
+                          moduleView.kind == MODULE_IR ? "Send IR Test" :
+                          moduleView.kind == MODULE_CRYPTO ?
+                            (moduleView.version >= 2 ? "Open Crypto Lab" : "Run Cipher Demo") :
+                            "Blink Status LED");
+      drawModuleActionRow(1, 224,
+                          moduleView.kind == MODULE_IR ? "Clear Activity" :
+                          moduleView.kind == MODULE_CRYPTO ?
+                            (moduleView.version >= 2 ? "Clear Change Count" : "Clear Results") :
+                            "Open WiFi Scan");
+    }
 
     const char *message = moduleActionStatus == MODULE_ACTION_TX_SENT ? "IR test command sent." :
                           moduleActionStatus == MODULE_ACTION_CRYPTO_STARTED ? "Cipher demo command sent." :
                           moduleActionStatus == MODULE_ACTION_WIFI_BLINK_SENT ? "Status LED command sent." :
                           moduleActionStatus == MODULE_ACTION_CLEARED ? "Module results cleared." :
                           moduleActionStatus == MODULE_ACTION_FAILED ? "Command failed; check pogo pins." : "Ready.";
-    drawText(24, 270, message,
-             moduleActionStatus == MODULE_ACTION_FAILED ? C_DANGER : C_MUTED, C_BG, 1);
+    if (!(moduleView.kind == MODULE_IR && moduleView.version >= 2))
+      drawText(24, 270, message,
+               moduleActionStatus == MODULE_ACTION_FAILED ? C_DANGER : C_MUTED, C_BG, 1);
     drawBottomBar("LEFT Back", "UP/DOWN Select", "OK Run");
   }
   renderCache.revision = moduleView.revision;
@@ -804,7 +833,8 @@ void handleCurrentScreen() {
         moduleActionStatus = MODULE_ACTION_NONE;
         goToScreen(SCREEN_MAIN_MENU);
       } else if (moduleView.connected) {
-        const int next = movedIndex(moduleActionIndex, 2);
+        const int actionCount = moduleView.kind == MODULE_IR && moduleView.version >= 2 ? 3 : 2;
+        const int next = movedIndex(moduleActionIndex, actionCount);
         if (next != moduleActionIndex) {
           moduleActionIndex = next;
           moduleActionStatus = MODULE_ACTION_NONE;
@@ -812,7 +842,11 @@ void handleCurrentScreen() {
         }
         if (keyOk) {
           if (moduleView.kind == MODULE_IR) {
-            if (moduleActionIndex == 0) requestIRTestTransmission();
+            if (moduleView.version >= 2) {
+              if (moduleActionIndex == 0) requestIRRecording();
+              else if (moduleActionIndex == 1) requestIRReplay();
+              else eraseIRRecording();
+            } else if (moduleActionIndex == 0) requestIRTestTransmission();
             else clearIRModuleActivity();
           } else if (moduleView.kind == MODULE_CRYPTO) {
             if (moduleActionIndex == 0 && moduleView.version >= 2)

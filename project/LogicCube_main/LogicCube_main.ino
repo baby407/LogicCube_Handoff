@@ -57,7 +57,7 @@
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.8.1 Fast Module Removal"
+#define FIRMWARE_VER "v4.9.0 IR Learn Replay"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -1325,6 +1325,33 @@ bool clearIRModuleActivity() {
   moduleActionStatus = sent ? MODULE_ACTION_CLEARED : MODULE_ACTION_FAILED;
   needRedraw = true;
   serialLog("MODULE", sent ? "IR activity cleared" : "IR clear command failed");
+  return sent;
+}
+
+bool requestIRRecording() {
+  const bool sent = sendModuleCommand(MODULE_IR, IR_MODULE_COMMAND_RECORD);
+  moduleActionStatus = sent ? MODULE_ACTION_IR_RECORDING : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "IR recording armed; press one remote button" :
+                             "IR recording command failed");
+  return sent;
+}
+
+bool requestIRReplay() {
+  const bool sent = sendModuleCommand(MODULE_IR, IR_MODULE_COMMAND_REPLAY);
+  moduleActionStatus = sent ? MODULE_ACTION_IR_REPLAY_SENT : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "IR saved frame replay requested" :
+                             "IR replay command failed");
+  return sent;
+}
+
+bool eraseIRRecording() {
+  const bool sent = sendModuleCommand(MODULE_IR, IR_MODULE_COMMAND_ERASE);
+  moduleActionStatus = sent ? MODULE_ACTION_IR_ERASED : MODULE_ACTION_FAILED;
+  needRedraw = true;
+  serialLog("MODULE", sent ? "IR saved frame erase requested" :
+                             "IR erase command failed");
   return sent;
 }
 
