@@ -1,6 +1,14 @@
 # LogicCube 프로젝트 작업 이력
 
-이 문서는 2026-09-16까지 이 PC에서 확인 가능한 소스, 로그, 사진과 사용자 실물 보고를 바탕으로 작업 흐름을 정리한 기록이다. 테스트 상태의 최종 판단은 `CURRENT_STATE.md`를 따른다.
+이 문서는 2026-09-17까지 이 PC에서 확인 가능한 소스, 로그, 사진과 사용자 실물 보고를 바탕으로 작업 흐름을 정리한 기록이다. 테스트 상태의 최종 판단은 `CURRENT_STATE.md`를 따른다.
+
+## 2026-09-17 IR 재생 표시와 Flipper Zero 방식 조사
+
+- 현재 LogicCube IR 펌웨어는 저장한 원시 프레임을 `300ms` 간격으로 두 번 재송신한다. 일반 LED를 송신부에 연결했을 때 한 번만 깜빡이는 것처럼 보인 결과는 매우 짧은 38kHz 버스트를 눈으로 관찰한 것이므로 프레임 전체의 정확한 재생 여부를 증명하지 않는다.
+- 사람이 확실히 두 번 보게 하는 상태 표시는 IR 파형과 분리해 일반 LED를 약 200ms 켜고 200ms 끄는 동작을 두 번 수행해야 한다. 실제 IR 재생 검증은 KY-022 또는 대상 기기의 두 번 수신 여부로 판단한다.
+- Flipper Zero는 알려진 IR 프로토콜을 프로토콜·주소·명령으로 해석해 저장하고, 해석되지 않는 신호는 반송파 주파수·듀티비·마이크로초 타이밍을 RAW 형식으로 저장한다. 재생 시 parsed 신호는 다시 인코딩하고 RAW 신호는 기록한 반송파와 타이밍으로 출력한다.
+- LogicCube v2는 고정 38kHz, 최대 100개 타이밍, 10µs 단위의 RAW 전용 구조다. 향후 호환성과 긴 신호 지원을 위해 parsed 우선/RAW 대체 방식, 반송파·듀티 저장, RAW 버퍼 확장을 개선 후보로 기록했다.
+- 참고: Flipper Zero 공식 IR 문서 `https://docs.flipper.net/zero/infrared/read`, 공식 파일 형식 `https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/file_formats/InfraredFileFormats.md`.
 
 ## 2026-09-16 메인 v4.9.0과 IR 학습·저장·재송신
 

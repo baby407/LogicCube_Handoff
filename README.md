@@ -41,6 +41,7 @@ ESP32-S3 N16R8과 ILI9488 480×320 LCD를 사용하는 LogicCube 메인 펌웨�
 | `project/output/ui-redesign/` | UI PNG와 최신 빌드 검증 기록 |
 | `references/` | 배선 사진, UI 시안, 로그와 원본 참고 자료 |
 | `PROJECT_HISTORY_KO.md` | 초기 하드웨어 구성부터 v4.9.0 IR Learn Replay까지 작업 이력 |
+| `project/docs/ir-record-replay-notes.md` | IR 재생 육안 시험 기준과 Flipper Zero parsed/RAW 방식 비교 |
 | `build_snapshots/logiccube-ui-host/` | 픽셀 회귀 검사용 기준 프레임 |
 
 ## 브라우저 미리보기 실행
