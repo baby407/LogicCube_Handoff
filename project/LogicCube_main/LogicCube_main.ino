@@ -1,4 +1,6 @@
 #include <Arduino.h>
+#include <math.h>
+#include <string.h>
 #include <esp_system.h>
 #include <SPI.h>
 #include <pgmspace.h>
@@ -46,6 +48,8 @@
 // A = LEFT / BACK
 // D = RIGHT
 // E = OK
+// Right pogo SDA=GPIO42, SCL=GPIO41. For upload and logs through USB-TTL,
+// select USB CDC On Boot = Disabled. Both pogo buses work in either USB mode.
 // =====================================================
 
 
@@ -53,11 +57,12 @@
 #include "ui_theme.h"
 #include "font5x7.h"
 #include "crypto_engine.h"
+#include "wifi_module_protocol.h"
 
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v4.9.0 IR Learn Replay"
+#define FIRMWARE_VER "v5.4.0 C5 Network Services"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -70,6 +75,7 @@
 #define C_SUCCESS UiTheme::accent
 
 USBHIDKeyboard HidKeyboard;
+TwoWire RightWire(1);
 Preferences prefs;
 bool badUsbExecuted = false;
 
@@ -80,8 +86,14 @@ struct ModuleView;
 enum ModuleKind : uint8_t;
 void beginScan(ScanView &view);
 void finishScan(ScanView &view, bool success);
+void serviceC5WiFiScan();
+bool c5ScanStarting(uint8_t port);
+void serviceC5WiFiAP();
 void printDiagnostics();
+void printI2cProbe();
 void scheduleDisplayRecovery(const char *reason);
+void publishModuleState(const ModuleView &next);
+void publishPortModuleState(uint8_t port, const ModuleView &next);
 
 void spiWrite(uint8_t data) {
   SPI.transfer(data);
@@ -176,7 +188,9 @@ void ili9488Init() {
   writeData(0x80);
 
   writeCommand(0x36);
-  writeData(0x28);
+  // ILI9488 MADCTL: the previous 0x28 orientation plus MX and MY flips
+  // both axes, rotating the existing 480x320 UI by 180 degrees.
+  writeData(0xE8);
 
   writeCommand(0x3A);
   writeData(0x66);
@@ -709,6 +723,9 @@ bool updateButtonState(
 }
 
 
+bool consumeC5NetworkSerial(char c);
+bool c5NetworkQuiet(uint8_t port);
+
 void readSerialControl() {
 
   while (
@@ -717,6 +734,8 @@ void readSerialControl() {
 
     char c =
       Serial.read();
+
+    if (consumeC5NetworkSerial(c)) continue;
 
 
     if (
@@ -791,6 +810,10 @@ void readSerialControl() {
 
     if (c == '?') {
       printDiagnostics();
+    }
+
+    if (c == 'i' || c == 'I') {
+      printI2cProbe();
     }
 
 
@@ -911,9 +934,12 @@ void readInputs() {
 
 #include "ui_screens.h"
 
-constexpr unsigned long BATTERY_READ_INTERVAL_MS = 1000;
+constexpr unsigned long BATTERY_READ_INTERVAL_MS = 1500;
+constexpr uint8_t BATTERY_STARTUP_SAMPLE_COUNT = 7;
+constexpr uint8_t BATTERY_PERCENT_CONFIRM_SAMPLES = 6;
 unsigned long lastBatteryReadMs = 0;
 uint16_t filteredBatteryMillivolts = 0;
+uint16_t lastMeasuredBatteryMillivolts = 0;
 uint8_t pendingBatteryPercent = 0;
 uint8_t pendingBatteryPercentSamples = 0;
 uint8_t invalidBatterySamples = 0;
@@ -959,8 +985,8 @@ uint16_t readBatteryMillivolts() {
     delayMicroseconds(100);
   }
 
-  constexpr uint8_t SAMPLE_COUNT = 31;
-  constexpr uint8_t TRIM_COUNT = 5;
+  constexpr uint8_t SAMPLE_COUNT = 41;
+  constexpr uint8_t TRIM_COUNT = 8;
   uint16_t samples[SAMPLE_COUNT];
   for (uint8_t i = 0; i < SAMPLE_COUNT; ++i) {
     samples[i] = (uint16_t)analogReadMilliVolts(BATTERY_ADC_PIN);
@@ -986,12 +1012,51 @@ uint16_t readBatteryMillivolts() {
          (BATTERY_DIVIDER_DENOMINATOR * 1000UL);
 }
 
+void initializeBatteryReading() {
+  uint16_t startupSamples[BATTERY_STARTUP_SAMPLE_COUNT];
+  for (uint8_t i = 0; i < BATTERY_STARTUP_SAMPLE_COUNT; ++i) {
+    startupSamples[i] = readBatteryMillivolts();
+    delay(8);
+  }
+  for (uint8_t i = 1; i < BATTERY_STARTUP_SAMPLE_COUNT; ++i) {
+    const uint16_t value = startupSamples[i];
+    int8_t j = i - 1;
+    while (j >= 0 && startupSamples[j] > value) {
+      startupSamples[j + 1] = startupSamples[j];
+      --j;
+    }
+    startupSamples[j + 1] = value;
+  }
+
+  // Reject the lowest and highest startup conversions, then average the rest.
+  uint32_t sum = 0;
+  for (uint8_t i = 1; i < BATTERY_STARTUP_SAMPLE_COUNT - 1; ++i)
+    sum += startupSamples[i];
+  const uint16_t measured =
+    (sum + (BATTERY_STARTUP_SAMPLE_COUNT - 2) / 2) /
+    (BATTERY_STARTUP_SAMPLE_COUNT - 2);
+
+  lastMeasuredBatteryMillivolts = measured;
+  const bool valid = measured >= 2500 && measured <= 4500;
+  batteryReadingValid = valid;
+  filteredBatteryMillivolts = valid ? measured : 0;
+  batteryMillivolts = valid ?
+    (uint16_t)(((measured + 10) / 20) * 20) : 0;
+  batteryPercent = valid ? batteryPercentFromMillivolts(measured) : 0;
+  pendingBatteryPercent = batteryPercent;
+  pendingBatteryPercentSamples = 0;
+  invalidBatterySamples = 0;
+  lastBatteryReadMs = millis();
+  ++batteryRevision;
+}
+
 bool updateBatteryReading(bool force = false) {
   const unsigned long now = millis();
   if (!force && now - lastBatteryReadMs < BATTERY_READ_INTERVAL_MS) return false;
   lastBatteryReadMs = now;
 
   const uint16_t measured = readBatteryMillivolts();
+  lastMeasuredBatteryMillivolts = measured;
   const bool valid = measured >= 2500 && measured <= 4500;
   const bool wasValid = batteryReadingValid;
 
@@ -1004,12 +1069,14 @@ bool updateBatteryReading(bool force = false) {
   } else if (!wasValid || filteredBatteryMillivolts == 0) {
     filteredBatteryMillivolts = measured;
   } else {
+    // Battery state changes slowly. A 1/16 IIR suppresses display, Wi-Fi and
+    // module-current transients without hiding a real discharge trend.
     filteredBatteryMillivolts =
-      ((uint32_t)filteredBatteryMillivolts * 7 + measured + 4) / 8;
+      ((uint32_t)filteredBatteryMillivolts * 15 + measured + 8) / 16;
   }
 
   const uint16_t displayedMillivolts = valid ?
-    (uint16_t)(((filteredBatteryMillivolts + 5) / 10) * 10) : 0;
+    (uint16_t)(((filteredBatteryMillivolts + 10) / 20) * 20) : 0;
   const uint8_t candidatePercent = valid ?
     batteryPercentFromMillivolts(filteredBatteryMillivolts) : 0;
   uint8_t nextPercent = batteryPercent;
@@ -1026,7 +1093,7 @@ bool updateBatteryReading(bool force = false) {
   } else if (candidatePercent != pendingBatteryPercent) {
     pendingBatteryPercent = candidatePercent;
     pendingBatteryPercentSamples = 1;
-  } else if (++pendingBatteryPercentSamples >= 3) {
+  } else if (++pendingBatteryPercentSamples >= BATTERY_PERCENT_CONFIRM_SAMPLES) {
       nextPercent = candidatePercent;
     pendingBatteryPercentSamples = 0;
   }
@@ -1063,6 +1130,8 @@ unsigned long displayRecoveryAllowedMs = 0;
 bool displayRecoveryArmed = true;
 bool displayRecoveryPending = false;
 uint8_t moduleMisses = 0;
+unsigned long lastRightModulePollMs = 0;
+uint8_t rightModuleMisses = 0;
 
 void configureModuleBus() {
   Wire.begin(MODULE_SDA_PIN, MODULE_SCL_PIN);
@@ -1145,21 +1214,28 @@ void serviceDeferredDisplayRecovery() {
   serialLog("DISPLAY", "ILI9488 reinitialized after power settle");
 }
 
-bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
+bool readModulePacket(TwoWire &bus, uint8_t address, uint8_t expectedType, uint8_t packetSize,
                       ModuleView &detected) {
-  const uint8_t received = Wire.requestFrom(address, packetSize);
+  if (address == WIFI_MODULE_ADDRESS) {
+    // Match the working explicit probe: the native C5 driver prepares its
+    // response after an address-only transaction finishes with STOP.
+    bus.beginTransmission(address);
+    if (bus.endTransmission() != 0) return false;
+    delay(20);
+  }
+  const uint8_t received = bus.requestFrom(address, packetSize);
   if (received != packetSize) {
-    while (Wire.available()) Wire.read();
+    while (bus.available()) bus.read();
     return false;
   }
 
-  const uint8_t magic0 = Wire.read();
-  const uint8_t magic1 = Wire.read();
-  const uint8_t version = Wire.read();
-  const uint8_t flags = Wire.read();
-  const uint8_t events = Wire.read();
+  const uint8_t magic0 = bus.read();
+  const uint8_t magic1 = bus.read();
+  const uint8_t version = bus.read();
+  const uint8_t flags = bus.read();
+  const uint8_t events = bus.read();
   if (magic0 != 0x4C || magic1 != expectedType || version == 0) {
-    while (Wire.available()) Wire.read();
+    while (bus.available()) bus.read();
     return false;
   }
 
@@ -1171,15 +1247,18 @@ bool readModulePacket(uint8_t address, uint8_t expectedType, uint8_t packetSize,
   detected.flags = flags;
   detected.events = events;
   for (uint8_t i = 0; i < 3; ++i)
-    detected.resultTag[i] = Wire.available() ? Wire.read() : 0;
-  while (Wire.available()) Wire.read();
+    detected.resultTag[i] = bus.available() ? bus.read() : 0;
+  while (bus.available()) bus.read();
   return true;
 }
 
-bool detectKnownModule(ModuleView &detected) {
-  if (readModulePacket(IR_MODULE_ADDRESS, 0x49, 5, detected)) return true;
-  if (readModulePacket(CRYPTO_MODULE_ADDRESS, 0x43, 8, detected)) return true;
-  return readModulePacket(WIFI_MODULE_ADDRESS, 0x57, 5, detected);
+bool detectKnownModule(TwoWire &bus, ModuleView &detected) {
+  // Probe C5 before reading unrelated slave addresses. The explicit 0x32
+  // probe works, while the native C5 driver can be disturbed by those reads.
+  // Once WiFi responds, no IR/Crypto reads are sent on this bus this cycle.
+  if (readModulePacket(bus, WIFI_MODULE_ADDRESS, 0x57, 5, detected)) return true;
+  if (readModulePacket(bus, IR_MODULE_ADDRESS, 0x49, 5, detected)) return true;
+  return readModulePacket(bus, CRYPTO_MODULE_ADDRESS, 0x43, 8, detected);
 }
 
 void publishModuleState(const ModuleView &next) {
@@ -1189,6 +1268,7 @@ void publishModuleState(const ModuleView &next) {
   const bool cryptoAdcOnly = moduleView.connected && next.connected &&
                              moduleView.kind == MODULE_CRYPTO &&
                              next.kind == MODULE_CRYPTO &&
+                             moduleView.port == next.port &&
                              moduleView.version >= 2 && next.version >= 2 &&
                              moduleView.address == next.address &&
                              moduleView.version == next.version &&
@@ -1208,6 +1288,7 @@ void publishModuleState(const ModuleView &next) {
   const bool changed = moduleView.connected != next.connected ||
                        (moduleView.connected && next.connected &&
                         (moduleView.kind != next.kind ||
+                         moduleView.port != next.port ||
                          moduleView.address != next.address ||
                          moduleView.version != next.version ||
                          moduleView.flags != next.flags ||
@@ -1218,7 +1299,8 @@ void publishModuleState(const ModuleView &next) {
   if (!changed) return;
 
   const bool identityChanged = moduleView.connected != next.connected ||
-                               moduleView.kind != next.kind;
+                               moduleView.kind != next.kind ||
+                               moduleView.port != next.port;
   const unsigned nextRevision = moduleView.revision + 1;
   moduleView = next;
   moduleView.revision = nextRevision;
@@ -1229,13 +1311,44 @@ void publishModuleState(const ModuleView &next) {
                            moduleView.kind == MODULE_IR ? "IR module connected at 0x30" :
                            moduleView.kind == MODULE_CRYPTO ? "Crypto module connected at 0x31" :
                            "WiFi module connected at 0x32";
-    serialLog("MODULE", message);
+    serialLog("MODULE", String(moduleView.connected ?
+              (moduleView.port == 0 ? "LEFT: " : "RIGHT: ") : "") + message);
     moduleActionIndex = 0;
     moduleActionStatus = MODULE_ACTION_NONE;
   }
 }
 
+void selectModulePort(uint8_t port) {
+  if (port > 1 || !moduleSlots[port].connected) return;
+  selectedModulePort = port;
+  publishModuleState(moduleSlots[port]);
+}
+
+void publishPortModuleState(uint8_t port, const ModuleView &next) {
+  if (port > 1) return;
+  const bool connectionChanged = moduleSlots[port].connected != next.connected ||
+                                 moduleSlots[port].kind != next.kind;
+  moduleSlots[port] = next;
+  moduleSlots[port].port = port;
+  if (selectedModulePort == port) {
+    if (!next.connected && moduleSlots[1 - port].connected) {
+      selectModulePort(1 - port);
+    } else {
+      publishModuleState(moduleSlots[port]);
+    }
+  } else if (!moduleSlots[selectedModulePort].connected && next.connected) {
+    selectModulePort(port);
+  } else if (connectionChanged) {
+    // The active screen's second-port prompt changed.
+    ++moduleView.revision;
+    needRedraw = true;
+    serialLog("MODULE", String(port == 0 ? "LEFT" : "RIGHT") +
+                       (next.connected ? " module connected" : " module disconnected"));
+  }
+}
+
 void pollModuleBus(bool force = false) {
+  if (c5ScanStarting(0)) return;
   const unsigned long now = millis();
   if (!force && now - lastModulePollMs < MODULE_POLL_INTERVAL_MS) return;
   lastModulePollMs = now;
@@ -1243,35 +1356,65 @@ void pollModuleBus(bool force = false) {
       (int32_t)(now - moduleProbeBlockedUntilMs) < 0) return;
 
   ModuleView detected;
-  if (detectKnownModule(detected)) {
+  if (detectKnownModule(Wire, detected)) {
     moduleMisses = 0;
-    publishModuleState(detected);
+    publishPortModuleState(0, detected);
     return;
   }
+  if (!moduleSlots[0].connected) return;
+  if (++moduleMisses < MODULE_MISSES_BEFORE_DISCONNECT) return;
+  moduleMisses = 0;
+  ModuleView disconnected;
+  publishPortModuleState(0, disconnected);
+}
+void pollRightModuleBus() {
+  if (c5ScanStarting(1)) return;
+  const unsigned long now = millis();
+  if (now - lastRightModulePollMs < MODULE_POLL_INTERVAL_MS) return;
+  lastRightModulePollMs = now;
 
-  if (digitalRead(MODULE_SDA_PIN) == LOW || digitalRead(MODULE_SCL_PIN) == LOW) {
-    recoverModuleBus("line held LOW");
+  ModuleView detected;
+  if (detectKnownModule(RightWire, detected)) {
+    rightModuleMisses = 0;
+    publishPortModuleState(1, detected);
     return;
   }
-
-  if (moduleView.connected) {
-    ++moduleMisses;
-  }
-
-  if (moduleView.connected && moduleMisses >= MODULE_MISSES_BEFORE_DISCONNECT) {
-    moduleMisses = 0;
-    ModuleView disconnected;
-    publishModuleState(disconnected);
-  }
+  if (!moduleSlots[1].connected) return;
+  if (++rightModuleMisses < MODULE_MISSES_BEFORE_DISCONNECT) return;
+  rightModuleMisses = 0;
+  ModuleView disconnected;
+  publishPortModuleState(1, disconnected);
 }
 
 bool sendModuleCommand(ModuleKind expectedKind, uint8_t command) {
   if (!moduleView.connected || moduleView.kind != expectedKind) return false;
-  Wire.beginTransmission(moduleView.address);
-  Wire.write(command);
-  const bool sent = Wire.endTransmission() == 0;
-  if (!sent) recoverModuleBus("command timeout");
+  TwoWire *bus = &Wire;
+  if (moduleView.port == 1) bus = &RightWire;
+  bus->beginTransmission(moduleView.address);
+  bus->write(command);
+  const bool sent = bus->endTransmission() == 0;
+  if (!sent && moduleView.port == 0) recoverModuleBus("command timeout");
   return sent;
+}
+
+void printI2cProbe() {
+  // Explicit user diagnostic: distinguish an address ACK from valid identity.
+  // Probe only 0x32, without sending a module action command.
+  auto probe = [](TwoWire &bus, const char *port) {
+    bus.beginTransmission(WIFI_MODULE_ADDRESS);
+    const uint8_t status = bus.endTransmission();
+    Serial.printf("[I2C-PROBE] %s address=0x32 ack_status=%u\n", port, status);
+    if (status != 0) return;
+    // Let the native C5 slave prepare its next response after this STOP.
+    delay(20);
+    const size_t received = bus.requestFrom((uint8_t)WIFI_MODULE_ADDRESS, (uint8_t)5);
+    Serial.printf("[I2C-PROBE] %s received=%u data=", port, (unsigned)received);
+    while (bus.available()) Serial.printf("%02X ", (unsigned)bus.read());
+    Serial.println();
+  };
+
+  probe(Wire, "LEFT GPIO1/2");
+  probe(RightWire, "RIGHT GPIO42/41");
 }
 
 const char *resetReasonName(esp_reset_reason_t reason) {
@@ -1294,7 +1437,8 @@ void printDiagnostics() {
   const esp_reset_reason_t resetReason = esp_reset_reason();
   const char *moduleName = !moduleView.connected ? "none" :
                            moduleView.kind == MODULE_IR ? "IR" :
-                           moduleView.kind == MODULE_CRYPTO ? "crypto" : "WiFi";
+                           moduleView.kind == MODULE_CRYPTO ? "crypto" :
+                           "WiFi";
 
   Serial.printf("[DIAG] uptime_ms=%lu reset=%s(%d)\n",
                 millis(), resetReasonName(resetReason), (int)resetReason);
@@ -1302,11 +1446,16 @@ void printDiagnostics() {
                 (unsigned long)ESP.getFlashChipSize(),
                 (unsigned long)ESP.getPsramSize(),
                 (unsigned long)ESP.getFreeHeap());
-  Serial.printf("[DIAG] battery_valid=%u battery_mv=%u percent=%u\n",
-                batteryReadingValid ? 1 : 0, batteryMillivolts, batteryPercent);
+  Serial.printf("[DIAG] battery_valid=%u measured_mv=%u filtered_mv=%u display_mv=%u percent=%u\n",
+                batteryReadingValid ? 1 : 0, lastMeasuredBatteryMillivolts,
+                filteredBatteryMillivolts, batteryMillivolts, batteryPercent);
   Serial.printf("[DIAG] i2c_sda=%u i2c_scl=%u module=%s address=0x%02X misses=%u\n",
                 digitalRead(MODULE_SDA_PIN), digitalRead(MODULE_SCL_PIN),
                 moduleName, moduleView.address, moduleMisses);
+  Serial.printf("[DIAG] right_sda=%u right_scl=%u connected=%u kind=%u misses=%u selected=%u\n",
+                digitalRead(RIGHT_MODULE_SDA_PIN), digitalRead(RIGHT_MODULE_SCL_PIN),
+                moduleSlots[1].connected ? 1 : 0, (unsigned)moduleSlots[1].kind,
+                rightModuleMisses, selectedModulePort);
   Serial.printf("[DIAG] display_pending=%u recovery_armed=%u screen_drawn=%u\n",
                 displayRecoveryPending ? 1 : 0, displayRecoveryArmed ? 1 : 0,
                 screenDrawn ? 1 : 0);
@@ -1573,8 +1722,320 @@ void finishScan(ScanView &view, bool success) {
   needRedraw = true;
 }
 
+bool c5ScanActive = false;
+bool c5ReadingResults = false;
+bool c5ResultSelected = false;
+bool c5UseBulk = false;
+unsigned long c5TransferStartedMs = 0;
+uint8_t c5PacketWaitMs = 10;
+uint8_t c5ScanPort = 0;
+uint8_t c5ResultCount = 0;
+uint8_t c5ResultIndex = 0;
+uint8_t c5ResultChunk = 0;
+uint8_t c5RecordRetries = 0;
+unsigned long c5ScanStartedMs = 0;
+unsigned long c5LastStatusMs = 0;
+uint8_t c5Record[LogicCubeWiFi::RecordBytes] = {};
+uint8_t c5APPort = 0;
+bool c5APTracking = false;
+bool c5APChanging = false;
+unsigned long c5APCommandMs = 0;
+unsigned long c5APLastPollMs = 0;
+
+constexpr unsigned long C5_SCAN_STARTUP_WAIT_MS = 3000;
+
+bool c5ScanStarting(uint8_t port) {
+  // RF calibration/initialization can temporarily block the C5 loop that
+  // prepares I2C replies. Leave only this port quiet for a bounded interval.
+  return c5NetworkQuiet(port) || (c5ScanActive && c5ScanPort == port &&
+          millis() - c5ScanStartedMs < C5_SCAN_STARTUP_WAIT_MS) ||
+         (c5APChanging && c5APPort == port &&
+          millis() - c5APCommandMs < C5_SCAN_STARTUP_WAIT_MS);
+}
+
+bool readC5TransferOnPort(uint8_t port, uint8_t command, uint8_t *packet, uint8_t size, uint8_t waitMs) {
+  TwoWire &bus = port == 0 ? Wire : RightWire;
+  bus.beginTransmission(WIFI_MODULE_ADDRESS);
+  bus.write(command);
+  if (bus.endTransmission() != 0) return false;
+  delay(waitMs);
+  if (bus.requestFrom((uint8_t)WIFI_MODULE_ADDRESS,
+                      size) != size) {
+    while (bus.available()) bus.read();
+    return false;
+  }
+  for (uint8_t i = 0; i < size; ++i) packet[i] = bus.read();
+  return true;
+}
+
+bool readC5PacketOnPort(uint8_t port, uint8_t command, uint8_t *packet, uint8_t waitMs) {
+  return readC5TransferOnPort(port, command, packet, LogicCubeWiFi::PacketBytes, waitMs);
+}
+
+#include "c5_network_control.h"
+
+bool readC5Packet(uint8_t command, uint8_t *packet) {
+  const bool ok = readC5PacketOnPort(c5ScanPort, command, packet, c5PacketWaitMs);
+  if (!ok) c5PacketWaitMs = 20;
+  return ok;
+}
+
+void openC5WiFiTools() {
+  if (c5APChanging && c5APPort != selectedModulePort) {
+    serialLog("C5 AP", "Wait for the other port's AP command to finish");
+    return;
+  }
+  if (!c5APTracking || c5APPort != selectedModulePort) {
+    c5APPort = selectedModulePort;
+    c5APTracking = true;
+    wifiAPKnown = false;
+    wifiAPState = LogicCubeWiFi::APOff;
+    c5APLastPollMs = 0;
+  }
+  goToScreen(SCREEN_C5_WIFI_TOOLS);
+}
+
+void toggleC5WiFiAP() {
+  const ModuleView &module = moduleSlots[selectedModulePort];
+  if (c5NetworkBusy || c5NetworkQuiet(selectedModulePort) || c5ScanActive || c5APChanging || !wifiAPKnown || !module.connected ||
+      module.kind != MODULE_WIFI || module.version < LogicCubeWiFi::APVersion) return;
+  c5APPort = selectedModulePort;
+  c5APTracking = true;
+  TwoWire &bus = c5APPort == 0 ? Wire : RightWire;
+  const uint8_t command = wifiAPState == LogicCubeWiFi::APRunning ? LogicCubeWiFi::StopAP :
+      wifiAPBand == LogicCubeWiFi::Band5G ? LogicCubeWiFi::StartAP5G : LogicCubeWiFi::StartAP2G;
+  bus.beginTransmission(WIFI_MODULE_ADDRESS);
+  bus.write(command);
+  if (bus.endTransmission() != 0) {
+    serialLog("C5 AP", "Command failed");
+    wifiAPKnown = false;
+    needRedraw = true;
+    return;
+  }
+  wifiAPState = LogicCubeWiFi::APStarting;
+  c5APChanging = true;
+  c5APCommandMs = millis();
+  if (c5APPort == 0) moduleMisses = 0;
+  else rightModuleMisses = 0;
+  serialLog("C5 AP", command == LogicCubeWiFi::StopAP ? "Stop requested" :
+      String("Start requested: ") + LogicCubeWiFi::bandText(wifiAPBand));
+  needRedraw = true;
+}
+
+void serviceC5WiFiAP() {
+  if (!c5APTracking || c5ScanActive || c5ScanStarting(c5APPort)) return;
+  const ModuleView &module = moduleSlots[c5APPort];
+  if (!module.connected || module.kind != MODULE_WIFI || module.version < LogicCubeWiFi::APVersion) {
+    if (wifiAPKnown || c5APChanging) {
+      wifiAPKnown = false;
+      c5APChanging = false;
+      wifiAPState = LogicCubeWiFi::APOff;
+      needRedraw = true;
+    }
+    return;
+  }
+  if (c5APChanging && millis() - c5APCommandMs > 15000) {
+    c5APChanging = false;
+    wifiAPState = LogicCubeWiFi::APFailed;
+    wifiAPKnown = false;
+    serialLog("C5 AP", "Status timed out; checking actual AP state");
+    needRedraw = true;
+  }
+  if (millis() - c5APLastPollMs < 500) return;
+  c5APLastPollMs = millis();
+  uint8_t packet[LogicCubeWiFi::PacketBytes];
+  if (!readC5PacketOnPort(c5APPort, LogicCubeWiFi::ReadAPStatus, packet, 20) ||
+      packet[0] != 0x4C || packet[1] != 0x41 || packet[2] > LogicCubeWiFi::APFailed ||
+      (packet[2] == LogicCubeWiFi::APRunning && packet[4] != 6 && packet[4] != 36)) return;
+  const bool changed = !wifiAPKnown || wifiAPState != packet[2] ||
+      wifiAPClients != packet[3] || wifiAPChannel != packet[4];
+  wifiAPKnown = true;
+  wifiAPState = packet[2];
+  wifiAPClients = packet[3];
+  wifiAPChannel = packet[4];
+  if (wifiAPState != LogicCubeWiFi::APStarting) c5APChanging = false;
+  if (changed) {
+    serialLog("C5 AP", String("State=") + String(wifiAPState) + " channel=" +
+              String(wifiAPChannel) + " clients=" + String(wifiAPClients));
+    if (currentScreen == SCREEN_C5_WIFI_TOOLS) needRedraw = true;
+  }
+}
+
+void failC5Scan(const char *reason) {
+  c5ScanActive = false;
+  wifiScan.count = 0;
+  wifiScan.total = 0;
+  finishScan(wifiScan, false);
+  serialLog("C5 WIFI", reason);
+}
+
+void serviceC5WiFiScan() {
+  if (!c5ScanActive) return;
+  const ModuleView &module = moduleSlots[c5ScanPort];
+  if (!module.connected || module.kind != MODULE_WIFI || module.version < LogicCubeWiFi::ScanVersion) {
+    failC5Scan("Module disconnected or firmware changed");
+    return;
+  }
+  if (millis() - c5ScanStartedMs > 60000) {
+    failC5Scan("Scan/result transfer timed out");
+    return;
+  }
+  if (c5ScanStarting(c5ScanPort)) return;
+  uint8_t packet[LogicCubeWiFi::BulkPacketBytes];
+  if (!c5ReadingResults) {
+    if (millis() - c5LastStatusMs < 200) return;
+    c5LastStatusMs = millis();
+    if (!readC5Packet(LogicCubeWiFi::ReadStatus, packet)) return;
+    if (packet[0] != 0x4C || packet[1] != 0x53) { c5PacketWaitMs = 20; return; }
+    const bool extended = module.version >= LogicCubeWiFi::ExtendedVersion;
+    const uint8_t state = packet[2] >> (extended ? 6 : 4);
+    if (state == LogicCubeWiFi::Failed || state == LogicCubeWiFi::Idle) {
+      failC5Scan("C5 radio scan failed or C5 restarted");
+      return;
+    }
+    if (state != LogicCubeWiFi::Complete) return;
+    c5ResultCount = packet[2] & (extended ? 0x3F : 0x0F);
+    if (c5ResultCount > SCAN_MAX || c5ResultCount > LogicCubeWiFi::MaxResults) {
+      failC5Scan("Invalid result count");
+      return;
+    }
+    wifiScan.total = (uint16_t)packet[3] | ((uint16_t)packet[4] << 8);
+    if (wifiScan.total < c5ResultCount) {
+      failC5Scan("Invalid result total");
+      return;
+    }
+    c5ReadingResults = true;
+    c5TransferStartedMs = millis();
+    c5UseBulk = module.version >= LogicCubeWiFi::Version;
+    serialLog("C5 WIFI", String("Radio ready after ") + String(millis() - c5ScanStartedMs) +
+              " ms; transfer=" + (c5UseBulk ? "bulk" : "legacy"));
+    if (c5ResultCount == 0) {
+      c5ScanActive = false;
+      finishScan(wifiScan, true);
+      serialLog("C5 WIFI", "Scan complete: no networks found");
+    }
+    return;
+  }
+
+  const bool extended = module.version >= LogicCubeWiFi::ExtendedVersion;
+  if (extended && !c5ResultSelected) {
+    if (!readC5Packet(LogicCubeWiFi::SelectRecord + c5ResultIndex, packet) ||
+        packet[0] != 0x4C || packet[1] != 0x52 || packet[2] != c5ResultIndex) {
+      c5PacketWaitMs = 20;
+      return;
+    }
+    c5ResultSelected = true;
+    return;
+  }
+  if (c5UseBulk) {
+    const uint8_t size = LogicCubeWiFi::bulkChunkBytes(c5ResultChunk);
+    if (!readC5TransferOnPort(c5ScanPort, LogicCubeWiFi::FirstBulkChunk + c5ResultChunk,
+                            packet, size, c5PacketWaitMs)) {
+      c5UseBulk = false;
+      c5PacketWaitMs = 20;
+      c5ResultChunk = 0;
+      c5ResultSelected = false;
+      serialLog("C5 WIFI", "Bulk transfer unavailable; using legacy packets");
+      return;
+    }
+    memcpy(c5Record + c5ResultChunk * LogicCubeWiFi::BulkPacketBytes, packet, size);
+    if (++c5ResultChunk < LogicCubeWiFi::BulkChunks) return;
+  } else {
+    const uint8_t command = LogicCubeWiFi::FirstChunk + c5ResultChunk +
+        (extended ? 0 : c5ResultIndex * LogicCubeWiFi::RecordChunks);
+    if (!readC5Packet(command, packet)) return;
+    memcpy(c5Record + c5ResultChunk * LogicCubeWiFi::PacketBytes, packet, LogicCubeWiFi::PacketBytes);
+    if (++c5ResultChunk < LogicCubeWiFi::RecordChunks) return;
+  }
+  const uint16_t expectedCrc = (uint16_t)c5Record[43] | ((uint16_t)c5Record[44] << 8);
+  if (c5Record[42] > 32 || LogicCubeWiFi::crc16(c5Record, 43) != expectedCrc) {
+    if (c5UseBulk) serialLog("C5 WIFI", "Bulk checksum failed; using legacy packets");
+    c5UseBulk = false;
+    c5PacketWaitMs = 20; // Retry this record with the previous conservative timing.
+    c5ResultChunk = 0;
+    c5ResultSelected = false;
+    if (++c5RecordRetries >= 3) failC5Scan("Result checksum failed");
+    return;
+  }
+  ScanEntry &entry = wifiScan.entries[c5ResultIndex];
+  char ssid[33] = {};
+  memcpy(ssid, c5Record, c5Record[42]);
+  entry.name = c5Record[42] ? String(ssid) : String("<hidden>");
+  entry.rssi = (int16_t)((uint16_t)c5Record[38] | ((uint16_t)c5Record[39] << 8));
+  entry.channel = c5Record[40];
+  entry.security = LogicCubeWiFi::securityText(c5Record[41]);
+  char address[18];
+  snprintf(address, sizeof(address), "%02X:%02X:%02X:%02X:%02X:%02X",
+           c5Record[32], c5Record[33], c5Record[34],
+           c5Record[35], c5Record[36], c5Record[37]);
+  entry.address = address;
+  c5ResultChunk = 0;
+  c5ResultSelected = false;
+  c5RecordRetries = 0;
+  if (++c5ResultIndex == c5ResultCount) {
+    wifiScan.count = c5ResultCount;
+    c5ScanActive = false;
+    finishScan(wifiScan, true);
+    serialLog("C5 WIFI", String("Found ") + String(wifiScan.total) +
+              "; stored " + String(wifiScan.count));
+    serialLog("C5 WIFI", String("Time ms: total=") + String(millis() - c5ScanStartedMs) +
+              " transfer=" + String(millis() - c5TransferStartedMs));
+  }
+}
+
 void performWiFiScan() {
+  if (c5NetworkBusy || c5NetworkQuiet(selectedModulePort)) {
+    serialLog("WIFI", "Wait for the network command / transport recovery"); return;
+  }
+  if (c5ScanActive || c5APChanging) return;
+  int port = -1;
+  for (uint8_t i = 0; i < 2; ++i) {
+    const uint8_t candidate = i == 0 ? selectedModulePort : 1 - selectedModulePort;
+    if (moduleSlots[candidate].connected && moduleSlots[candidate].kind == MODULE_WIFI) {
+      port = candidate;
+      break;
+    }
+  }
+  // Protocol v1 is the ATtiny85 identity module: its radio is the main S3.
+  // Keep the chosen port authoritative even when a C5 is on the other side.
+  const bool legacyModule = port >= 0 && moduleSlots[port].version < LogicCubeWiFi::ScanVersion;
+  if (legacyModule) {
+    serialLog("WIFI", "Legacy identity module selected; scanning with main S3 radio");
+    port = -1;
+  }
+  if (wifiScanFromModule != (port >= 0)) screenDrawn = false;
+  wifiScanFromModule = (port >= 0);
+  const uint8_t scanBand = port >= 0 && moduleSlots[port].version >= LogicCubeWiFi::APVersion ?
+      wifiScanBand : LogicCubeWiFi::BothBands;
+  wifiResultsBand = port >= 0 ? scanBand : LogicCubeWiFi::Band2G;
   beginScan(wifiScan);
+  if (port >= 0) {
+    c5ScanPort = (uint8_t)port;
+    TwoWire &bus = c5ScanPort == 0 ? Wire : RightWire;
+    bus.beginTransmission(WIFI_MODULE_ADDRESS);
+    bus.write(scanBand == LogicCubeWiFi::Band2G ? LogicCubeWiFi::StartScan2G :
+              scanBand == LogicCubeWiFi::Band5G ? LogicCubeWiFi::StartScan5G : LogicCubeWiFi::StartScan);
+    if (bus.endTransmission() != 0) {
+      finishScan(wifiScan, false);
+      serialLog("C5 WIFI", "Scan command failed");
+      return;
+    }
+    c5ScanActive = true;
+    c5ReadingResults = false;
+    c5ResultSelected = false;
+    c5PacketWaitMs = moduleSlots[port].version >= LogicCubeWiFi::ExtendedVersion ? 10 : 20;
+    c5ResultIndex = c5ResultChunk = c5RecordRetries = 0;
+    c5ScanStartedMs = millis();
+    c5LastStatusMs = 0;
+    if (c5ScanPort == 0) moduleMisses = 0;
+    else rightModuleMisses = 0;
+    serialLog("C5 WIFI", "Scan requested; main radio is not scanning");
+    if (c5APTracking && c5APPort == c5ScanPort) {
+      wifiAPKnown = false;
+      needRedraw = true;
+    }
+    return;
+  }
   serialLog("WIFI", "Passive scan start");
   WiFi.mode(WIFI_STA);
   WiFi.disconnect();
@@ -1615,7 +2076,7 @@ void performBLEScan() {
   if (!results) { scanner->clearResults(); finishScan(bleScan, false); return; }
   const int n = results->getCount();
   bleScan.total = n;
-  bleScan.count = min(n, SCAN_MAX);
+  bleScan.count = min(n, 6);
   for (int i = 0; i < bleScan.count; ++i) {
     BLEAdvertisedDevice device = results->getDevice(i);
     ScanEntry &entry = bleScan.entries[i];
@@ -1772,16 +2233,23 @@ void setup() {
   pinMode(BATTERY_ADC_PIN, INPUT);
   analogReadResolution(12);
   analogSetPinAttenuation(BATTERY_ADC_PIN, ADC_11db);
-  updateBatteryReading(true);
+  initializeBatteryReading();
 
 
   // ---------------------------------
-  // Four-pin pogo module bus
+  // Four-pin pogo module port
   // ---------------------------------
 
-  configureModuleBus();
+  pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
+  pinMode(MODULE_SCL_PIN, INPUT_PULLUP);
 
-  serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31 WiFi=0x32");
+  serialLog("MODULE", "Auto detection ready: IR/Crypto/WiFi I2C");
+  pinMode(RIGHT_MODULE_SDA_PIN, INPUT_PULLUP);
+  pinMode(RIGHT_MODULE_SCL_PIN, INPUT_PULLUP);
+  RightWire.begin(RIGHT_MODULE_SDA_PIN, RIGHT_MODULE_SCL_PIN);
+  RightWire.setClock(MODULE_I2C_HZ);
+  RightWire.setTimeOut(MODULE_I2C_TIMEOUT_MS);
+  serialLog("MODULE", "RIGHT GPIO42/41 I2C ready");
 
   // ---------------------------------
   // LCD
@@ -1857,17 +2325,17 @@ void setup() {
     false
   );
 
-
   // ---------------------------------
   // Start
   // ---------------------------------
 
   reserveScanStorage();
 
-  pollModuleBus(true);
-
 
   drawBootScreen();
+
+  // Keep the left pogo port configured as I2C throughout operation.
+  configureModuleBus();
 
 
   currentScreen =
@@ -1887,6 +2355,10 @@ void setup() {
 void loop() {
 
   pollModuleBus();
+  pollRightModuleBus();
+  serviceC5WiFiScan();
+  serviceC5WiFiAP();
+  serviceC5Network();
 
   serviceDeferredDisplayRecovery();
 
@@ -1906,8 +2378,7 @@ void loop() {
   }
 
 
-  delay(
-    10
-  );
+  // Result packets already include a response wait; avoid another 10 ms per chunk.
+  delay(c5ScanActive && c5ReadingResults ? 1 : 10);
 }
 

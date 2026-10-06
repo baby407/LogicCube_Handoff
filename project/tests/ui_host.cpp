@@ -29,7 +29,7 @@ public:
 #include "crypto_engine.h"
 #include "ui_theme.h"
 #include "font5x7.h"
-#define FIRMWARE_VER "v4.5 Crypto Selector"
+#define FIRMWARE_VER "v5.1.1 GPS Fix Diagnostics"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -155,6 +155,26 @@ bool requestWiFiModuleBlink() {
   moduleActionStatus = MODULE_ACTION_WIFI_BLINK_SENT;
   needRedraw = true;
   return true;
+}
+bool saveGpsClassroom() {
+  if (!gpsView.fixValid) return false;
+  gpsClassroomSaved = true;
+  gpsClassroomLatitude = gpsView.latitude;
+  gpsClassroomLongitude = gpsView.longitude;
+  gpsDistanceFromClassroom = 0.0;
+  gpsGeofenceOutside = false;
+  gpsGeofenceStateValid = true;
+  ++gpsView.revision;
+  needRedraw = true;
+  return true;
+}
+void adjustGpsFenceRadius(int deltaMeters) {
+  int next = (int)gpsFenceRadiusMeters + deltaMeters;
+  if (next < 10) next = 10;
+  if (next > 500) next = 500;
+  gpsFenceRadiusMeters = (uint16_t)next;
+  ++gpsView.revision;
+  needRedraw = true;
 }
 
 void press(char key) {
@@ -284,6 +304,29 @@ int main() {
   press('O'); assert(wifiBlinkCalls==1 && moduleActionStatus==MODULE_ACTION_WIFI_BLINK_SENT);
   parity("WiFi module blink status");
   press('D'); press('O'); assert(currentScreen==SCREEN_WIFI_SCAN);
+
+  moduleView.connected=true; moduleView.kind=MODULE_GPS; moduleView.address=0;
+  moduleView.version=1; ++moduleView.revision; moduleActionIndex=0;
+  moduleActionStatus=MODULE_ACTION_NONE;
+  gpsView.connected=true; gpsView.nmeaValid=true; gpsView.fixValid=true;
+  gpsView.latitude=37.566535; gpsView.longitude=126.977969;
+  gpsView.satellites=9; gpsView.utc[0]='1'; gpsView.utc[1]='2';
+  gpsView.utc[2]='3'; gpsView.utc[3]='4'; gpsView.utc[4]='5'; gpsView.utc[5]='6';
+  gpsView.utc[6]='\0'; ++gpsView.revision;
+  fresh(SCREEN_MODULE_SCAN); save("modules-gps"); parity("GPS module connected");
+  press('O'); assert(currentScreen==SCREEN_GPS_DASHBOARD); save("gps-dashboard");
+  const uint16_t oldRadius=gpsFenceRadiusMeters;
+  press('U'); assert(gpsFenceRadiusMeters==oldRadius+10); parity("GPS radius change");
+  press('O'); assert(gpsClassroomSaved && gpsGeofenceStateValid && !gpsGeofenceOutside);
+  parity("GPS classroom saved");
+  gpsDistanceFromClassroom=gpsFenceRadiusMeters+25;
+  gpsGeofenceOutside=true; gpsGeofenceStateValid=true; ++gpsView.revision; needRedraw=true;
+  screenDrawn=false;
+  drawCurrentScreen(); parity("GPS geofence outside alert");
+  press('R'); assert(currentScreen==SCREEN_GPS_LESSON); save("gps-lesson");
+  press('O'); assert(currentScreen==SCREEN_GPS_DASHBOARD);
+  press('L'); assert(currentScreen==SCREEN_MODULE_SCAN);
+
   fresh(SCREEN_BOARD_INFO); save("board-info"); clears=fullClears; press('O'); assert(fullClears==clears); parity("board refresh");
   for(int i=0;i<menuCount;++i) { menuIndex=i; fresh(SCREEN_MAIN_MENU); fresh(SCREEN_MENU_INFO); }
   std::cout << "PASS: UI bounds, navigation, state transitions, explicit execution, partial/full framebuffer parity\n";

@@ -22,11 +22,14 @@
 // Fine adjustment after comparing the displayed voltage with a multimeter.
 #define BATTERY_ADC_CALIBRATION_PERMILLE 1014
 
-// Four-contact pogo module bus. Modules use 3.3 V I2C and identify themselves
-// with a fixed packet. IR, Crypto, and Wi-Fi identity modules are supported.
+// Four-contact pogo module port. IR, Crypto, and Wi-Fi modules use 3.3 V I2C.
 #define MODULE_SDA_PIN 1
 #define MODULE_SCL_PIN 2
 #define MODULE_I2C_HZ 25000
+// Right pogo socket: SDA=GPIO42, SCL=GPIO41, each with an external
+// 4.7k pull-up to 3.3 V. GPIO43/44 remain available for UART0/USB-TTL.
+#define RIGHT_MODULE_SDA_PIN 42
+#define RIGHT_MODULE_SCL_PIN 41
 #define IR_MODULE_ADDRESS 0x30
 #define IR_MODULE_COMMAND_CLEAR 0x01
 #define IR_MODULE_COMMAND_TEST_TX 0x02
@@ -54,7 +57,9 @@
 constexpr bool logicCubePinsUnique() {
   constexpr int pins[] = {BTN_UP, BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_OK,
                           TFT_SCK, TFT_MOSI, TFT_RST, TFT_DC,
-                          MODULE_SDA_PIN, MODULE_SCL_PIN, BATTERY_ADC_PIN};
+                          MODULE_SDA_PIN, MODULE_SCL_PIN,
+                          RIGHT_MODULE_SDA_PIN, RIGHT_MODULE_SCL_PIN,
+                          BATTERY_ADC_PIN};
   for (unsigned i = 0; i < sizeof(pins) / sizeof(pins[0]); ++i)
     for (unsigned j = i + 1; j < sizeof(pins) / sizeof(pins[0]); ++j)
       if (pins[i] == pins[j]) return false;

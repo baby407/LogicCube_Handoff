@@ -16,6 +16,7 @@ LogicCube의 실제 제작 회로만 모아 둔 폴더다. 모든 핀 번호는 
 | [06-wifi-identity-module.md](06-wifi-identity-module.md) | ESP32-S3의 Wi-Fi 기능을 활성화하는 ATtiny85 식별 모듈 회로 |
 | [07-radio-module.md](07-radio-module.md) | RDA5807M, ATtiny85, 안테나와 오디오 잭으로 구성한 FM/RDS 수신 모듈 |
 | [08-battery-gauge.md](08-battery-gauge.md) | 배터리 B+를 GPIO8에서 안전하게 측정하는 100kΩ/100kΩ 분압 회로 |
+| [09-gps-uart-module.md](09-gps-uart-module.md) | GY-GPS6MV2를 GPIO1/2 UART 모듈 포트에 연결하는 회로 |
 | [Netlist_Schematic1_Main_Two_Port_Physical_Switch_2026-09-11.tel](Netlist_Schematic1_Main_Two_Port_Physical_Switch_2026-09-11.tel) | 물리 전원 스위치와 독립 4핀 포트 2개가 반영된 최신 메인 넷리스트 |
 | [MainModule.eprj2](../easyeda/MainModule.eprj2) | 2026-09-11 EasyEDA Pro 메인 회로도 원본 |
 
