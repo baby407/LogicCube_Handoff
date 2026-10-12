@@ -33,3 +33,9 @@ project/exports/
 # Machine-specific compilation database
 environment/compile_commands.original.json
 
+
+# Research archive: local raw previews are preserved as documented PNGs
+/*.ppm
+*.kicad_prl
+*.lck
+~*.kicad*

@@ -1,0 +1,14 @@
+flowchart LR
+  BAT[1S battery] --> TP[Protected TP4056]
+  TP --> MT[MT3608 nominal 5V]
+  MT --> SW[Physical switch]
+  SW --> S3[ESP32-S3 main]
+  SW --> LCD[ILI9488 480x320]
+  S3 -->|SPI9/10/11/12| LCD
+  BTN[5 buttons4/5/6/7/15] --> S3
+  ADC[GPIO8 battery divider] --> S3
+  S3 -->|left I2C1/2| L[4-pin port]
+  S3 -->|right I2C42/41| R[4-pin port]
+  L -. replaceable .-> IR[ATtiny85 IR0x30]
+  L -. replaceable .-> CR[ATtiny85 selector0x31]
+  R -. replaceable .-> C5[ESP32-C5 WiFi0x32]

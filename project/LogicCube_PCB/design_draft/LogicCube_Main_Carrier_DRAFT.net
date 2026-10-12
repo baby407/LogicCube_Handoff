@@ -1,0 +1,2560 @@
+(export
+	(version "E")
+	(design
+		(source "C:\\Users\\yjs10\\OneDrive\\문서\\Arduino\\LogicCube_PCB\\design_draft\\LogicCube_Main_Carrier_DRAFT.kicad_sch")
+		(date "2026-10-12T13:08:24")
+		(tool "Eeschema 10.0.6")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "LogicCube Main Carrier - Electrical Draft")
+				(company)
+				(rev "DRAFT")
+				(date)
+				(source "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0848186a-0505-4249-bcb6-2de1242b3df8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "68cbe922-a90b-417a-ab41-a575f72b4914")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "08dc6f8e-e170-46a3-90cc-ce6e64996b64")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "ESP32-S3-N16R8")
+			(footprint "LogicCube:ESP32_S3_42P_DRAFT")
+			(fields
+				(field
+					(name "Footprint") "LogicCube:ESP32_S3_42P_DRAFT")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "ESP_Interface")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e1bf5421-ce93-4645-b5f3-b6c580ef02b9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "42")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "ILI9488-480x320")
+			(footprint "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "LCD_ILI9488")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0f58b21f-6618-4661-86cf-b6f07d528e87")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "BATTERY-1S")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0a9e4d8b-3988-49c4-bbf0-4f65ccf3eaae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "TP4056-PROTECTED")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "TP4056_MODULE")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "02c1cc7f-0b4d-4881-b726-17052774ef63")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "MT3608-SET-5V")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "MT3608_MODULE")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c7852dae-19e8-493f-974e-0503471b0461")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "LEFT-SECURITY")
+			(footprint "LogicCube:MG0425AF_4P_DRAFT")
+			(fields
+				(field
+					(name "Footprint") "LogicCube:MG0425AF_4P_DRAFT")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "POGO_PORT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "85865bb3-f29e-43d6-a833-7d5d4e37c68a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "RIGHT-AUX")
+			(footprint "LogicCube:MG0425AF_4P_DRAFT")
+			(fields
+				(field
+					(name "Footprint") "LogicCube:MG0425AF_4P_DRAFT")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "POGO_PORT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8a0e8fd6-d4ec-4da7-8ed0-08cf85bd28a3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "84f9f858-d7b4-43f7-8e82-ce9aabf69e44")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0861c56-1488-472a-831f-6a00617b8331")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f52a190d-71df-434d-8fa5-4f80bbeeaa27")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "af163ac3-4386-43cb-83b0-85b0c62dd44c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8d512d99-60ff-4383-a790-717b03888bd1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "766b56f0-e499-4a58-9067-88e1b52d3945")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "POWER-SPST")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9e8cf129-197f-49b8-a388-3688f9cc9087")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW2")
+			(value "UP")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4e001db0-b4b9-4d22-ad6a-15b647e7c08f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW3")
+			(value "DOWN")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ceccd4f3-83ae-4433-be3c-bf8b7d45f777")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW4")
+			(value "LEFT-BACK")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0f5868e9-b966-4d43-8a1e-57a303467fc7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW5")
+			(value "RIGHT")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "344c33ef-1a74-4924-8ad7-d39711934e4d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW6")
+			(value "OK")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LogicCube")
+				(part "PAIR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "LogicCube_Main_Carrier_DRAFT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LogicCube_Main_Carrier_DRAFT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4c13aa12-d6ec-46cd-9240-ddc43f455154")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "LogicCube")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "ESP_Interface")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "ESP_Interface")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "RST")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GPIO4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GPIO5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "GPIO6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GPIO7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GPIO15")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "GPIO16")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "GPIO17")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "GPIO18")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "GPIO8")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "GPIO3")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "GPIO46")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "GPIO9")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "GPIO10")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "GPIO11")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "GPIO12")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "GPIO13")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "GPIO14")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "GPIO1")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "GPIO2")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "GPIO42")
+					(type "passive")
+				)
+				(pin
+					(num "26")
+					(name "GPIO41")
+					(type "passive")
+				)
+				(pin
+					(num "27")
+					(name "GPIO40")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "GPIO39")
+					(type "passive")
+				)
+				(pin
+					(num "29")
+					(name "GPIO38")
+					(type "passive")
+				)
+				(pin
+					(num "30")
+					(name "GPIO37")
+					(type "passive")
+				)
+				(pin
+					(num "31")
+					(name "GPIO36")
+					(type "passive")
+				)
+				(pin
+					(num "32")
+					(name "GPIO35")
+					(type "passive")
+				)
+				(pin
+					(num "33")
+					(name "GPIO0")
+					(type "passive")
+				)
+				(pin
+					(num "34")
+					(name "GPIO45")
+					(type "passive")
+				)
+				(pin
+					(num "35")
+					(name "GPIO48")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "GPIO47")
+					(type "passive")
+				)
+				(pin
+					(num "37")
+					(name "UNVERIFIED37")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "UNVERIFIED38")
+					(type "passive")
+				)
+				(pin
+					(num "39")
+					(name "UNVERIFIED39")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "UNVERIFIED40")
+					(type "passive")
+				)
+				(pin
+					(num "41")
+					(name "UNVERIFIED41")
+					(type "passive")
+				)
+				(pin
+					(num "42")
+					(name "5V")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "LCD_ILI9488")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "LCD_ILI9488")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "CS")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "RST")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "DC")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "MOSI")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SCK")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "LED")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "MT3608_MODULE")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "MT3608_MODULE")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "OUT+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "OUT-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "PAIR")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "PAIR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "POGO_PORT")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "POGO_PORT")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SDA")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SCL")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "LogicCube")
+			(part "TP4056_MODULE")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "TP4056_MODULE")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "OUT+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "OUT-")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "LogicCube")
+			(uri "${KIPRJMOD}/LogicCube.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/3V3")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "3V3_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "21")
+				(pinfunction "3V3_21")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "LED_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "3V3_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "3V3_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/BAT_ADC")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "GPIO8_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/BAT_B+")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "B+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/BAT_B-")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "B-_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/BOOST_5V")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "OUT+_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/BOOST_IN+")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "OUT+_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "IN+_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/BTN_DOWN")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "GPIO5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/BTN_LEFT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "GPIO6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/BTN_OK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "GPIO15_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/BTN_RIGHT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "GPIO7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/BTN_UP")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "GPIO4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "22")
+				(pinfunction "GND_22")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "CS_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "OUT-_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "IN-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "OUT-_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/L_SCL")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "24")
+				(pinfunction "GPIO2_24")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/L_SDA")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "23")
+				(pinfunction "GPIO1_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "SDA_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/R_SCL")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "26")
+				(pinfunction "GPIO41_26")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/R_SDA")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "25")
+				(pinfunction "GPIO42_25")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "3")
+				(pinfunction "SDA_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/SYS_5V")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "42")
+				(pinfunction "5V_42")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/TFT_DC")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "18")
+				(pinfunction "GPIO12_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "DC_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/TFT_MOSI")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "16")
+				(pinfunction "GPIO10_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "MOSI_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/TFT_RST")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "17")
+				(pinfunction "GPIO11_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "RST_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/TFT_SCK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "15")
+				(pinfunction "GPIO9_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "SCK_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "unconnected-(J1-GPIO0-Pad33)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "33")
+				(pinfunction "GPIO0_33")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "23")
+			(name "unconnected-(J1-GPIO3-Pad13)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "13")
+				(pinfunction "GPIO3_13")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "24")
+			(name "unconnected-(J1-GPIO13-Pad19)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "19")
+				(pinfunction "GPIO13_19")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "25")
+			(name "unconnected-(J1-GPIO14-Pad20)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "20")
+				(pinfunction "GPIO14_20")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "26")
+			(name "unconnected-(J1-GPIO16-Pad9)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "9")
+				(pinfunction "GPIO16_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(J1-GPIO17-Pad10)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "GPIO17_10")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "28")
+			(name "unconnected-(J1-GPIO18-Pad11)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "11")
+				(pinfunction "GPIO18_11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "29")
+			(name "unconnected-(J1-GPIO35-Pad32)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "32")
+				(pinfunction "GPIO35_32")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "30")
+			(name "unconnected-(J1-GPIO36-Pad31)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "31")
+				(pinfunction "GPIO36_31")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "31")
+			(name "unconnected-(J1-GPIO37-Pad30)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "30")
+				(pinfunction "GPIO37_30")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "32")
+			(name "unconnected-(J1-GPIO38-Pad29)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "29")
+				(pinfunction "GPIO38_29")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "33")
+			(name "unconnected-(J1-GPIO39-Pad28)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "28")
+				(pinfunction "GPIO39_28")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "34")
+			(name "unconnected-(J1-GPIO40-Pad27)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "27")
+				(pinfunction "GPIO40_27")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "35")
+			(name "unconnected-(J1-GPIO45-Pad34)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "34")
+				(pinfunction "GPIO45_34")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "36")
+			(name "unconnected-(J1-GPIO46-Pad14)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "14")
+				(pinfunction "GPIO46_14")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(J1-GPIO47-Pad36)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "36")
+				(pinfunction "GPIO47_36")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(J1-GPIO48-Pad35)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "35")
+				(pinfunction "GPIO48_35")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(J1-RST-Pad3)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "RST_3")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(J1-UNVERIFIED37-Pad37)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "37")
+				(pinfunction "UNVERIFIED37_37")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "41")
+			(name "unconnected-(J1-UNVERIFIED38-Pad38)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "38")
+				(pinfunction "UNVERIFIED38_38")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "42")
+			(name "unconnected-(J1-UNVERIFIED39-Pad39)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "39")
+				(pinfunction "UNVERIFIED39_39")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "43")
+			(name "unconnected-(J1-UNVERIFIED40-Pad40)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "40")
+				(pinfunction "UNVERIFIED40_40")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "44")
+			(name "unconnected-(J1-UNVERIFIED41-Pad41)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "41")
+				(pinfunction "UNVERIFIED41_41")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

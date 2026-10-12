@@ -37,6 +37,19 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def normalized_text_hash(path: Path) -> dict[str, str]:
+    """Preserve portable text integrity across Windows and Unix checkouts."""
+    data = path.read_bytes()
+    if b"\x00" in data:
+        return {}
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return {}
+    normalized = text.replace("\r\n", "\n").encode("utf-8")
+    return {"normalized_sha256": hashlib.sha256(normalized).hexdigest()}
+
+
 def main() -> None:
     files = []
     for relative_path in repository_files():
@@ -48,15 +61,17 @@ def main() -> None:
                 "path": relative_path.as_posix(),
                 "size": absolute_path.stat().st_size,
                 "sha256": sha256(absolute_path),
+                **normalized_text_hash(absolute_path),
             }
         )
 
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": datetime.now().astimezone().date().isoformat(),
         "scope": (
             "All tracked and pending non-ignored repository files except "
-            "CURRENT_MANIFEST.json and .git metadata"
+            "CURRENT_MANIFEST.json and .git metadata. sha256 hashes raw working-tree "
+            "bytes; normalized_sha256 additionally hashes UTF-8 text with LF line endings."
         ),
         "file_count": len(files),
         "files": files,

@@ -1,0 +1,152 @@
+"<USER_HOME>\AppData\Local\Arduino15\packages\arduino\tools\avrdude\8.0.0-arduino1/bin/avrdude" "-C<USER_HOME>\AppData\Local\Arduino15\packages\arduino\tools\avrdude\8.0.0-arduino1/etc/avrdude.conf" -v -v -v -v -pattiny85 -cstk500v1 -PCOM5 -b19200 -e -Uefuse:w:0xff:m -Uhfuse:w:0xdf:m -Ulfuse:w:0xfe:m
+$ '<USER_HOME>\AppData\Local\Arduino15\packages\arduino\tools\avrdude\8.0.0-arduino1/bin/avrdude' '-C<USER_HOME>\AppData\Local\Arduino15\packages\arduino\tools\avrdude\8.0.0-arduino1/etc/avrdude.conf' -v -v -v -v -pattiny85 -cstk500v1 -PCOM5 -b19200 -e -Uefuse:w:0xff:m -Uhfuse:w:0xdf:m -Ulfuse:w:0xfe:m
+Avrdude version 8.0-arduino.1
+Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
+
+System wide configuration file is <USER_HOME>\AppData\Local\Arduino15\packages\arduino\tools\avrdude\8.0.0-arduino1\etc\avrdude.conf
+
+Using port            : COM5
+Using programmer      : stk500v1
+Setting baud rate     : 19200
+Ser_send: 0 [30]   [20]
+Ser_send: 0 [30]   [20]
+Ser_send: 0 [30]   [20]
+Ser_recv: . [14]
+Ser_recv: . [10]
+AVR part              : ATtiny85
+Programming modes     : SPM, ISP, HVSP, debugWIRE
+
+Memory          Size  Pg size
+-----------------------------
+eeprom           512        4
+flash           8192       64
+lfuse              1        1
+hfuse              1        1
+efuse              1        1
+lock               1        1
+prodsig/sigrow    24        1
+sernum            10        1
+io                64        1
+sram             512        1
+signature          3        1
+calibration        2        1
+
+Variants         Package  F max   T range        V range       
+---------------------------------------------------------------
+ATtiny85         N/A      20 MHz  [N/A,   85 C]  [N/A,     N/A]
+ATtiny85-20MU    MLF20    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85-20MUR   MLF20    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85-20PU    PDIP8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85-20SF    SOIC8    20 MHz  [-40 C, 85 C]  [1.8 V, 5.5 V]
+ATtiny85-20SFR   SOIC8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85-20SU    SOIC8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85-20SUR   SOIC8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85V-10MU   MLF20    10 MHz  [-40 C, 85 C]  [1.8 V, 5.5 V]
+ATtiny85V-10MUR  MLF20    10 MHz  [N/A,    N/A]  [1.8 V, 5.5 V]
+ATtiny85V-10PU   PDIP8    10 MHz  [-40 C, 85 C]  [1.8 V, 5.5 V]
+ATtiny85V-10SH   SOIC8    10 MHz  [-40 C, 85 C]  [1.8 V, 5.5 V]
+ATtiny85V-10SU   SOIC8    10 MHz  [-40 C, 85 C]  [1.8 V, 5.5 V]
+ATtiny85V-10SUR  SOIC8    10 MHz  [-40 C, 85 C]  [1.8 V, 5.5 V]
+ATtiny85V-20MU   MLF20    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85V-20PU   PDIP8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85V-20SH   SOIC8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+ATtiny85V-20SU   SOIC8    20 MHz  [-40 C, 85 C]  [2.7 V, 5.5 V]
+
+Programmer type       : STK500
+Description           : Atmel STK500 v1
+Ser_send: A [41] . [80]   [20]
+Ser_recv: . [14]
+Ser_recv: . [02]
+Ser_recv: . [10]
+Ser_send: A [41] . [81]   [20]
+Ser_recv: . [14]
+Ser_recv: . [01]
+Ser_recv: . [10]
+Ser_send: A [41] . [82]   [20]
+Ser_recv: . [14]
+Ser_recv: . [12]
+Ser_recv: . [10]
+Ser_send: A [41] . [98]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+HW Version            : 2
+FW Version            : 1.18
+Topcard               : Unknown
+Ser_send: A [41] . [84]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+Vtarget               : 0.0 V
+Ser_send: A [41] . [85]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+Varef                 : 0.0 V
+Ser_send: A [41] . [86]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+Ser_send: A [41] . [87]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+Oscillator            : Off
+Ser_send: A [41] . [89]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+SCK period            : 0.0 us
+XTAL frequency        : 7.372800 MHz
+Ser_send: A [41] . [81]   [20]
+Ser_recv: . [14]
+Ser_recv: . [01]
+Ser_recv: . [10]
+Ser_send: A [41] . [82]   [20]
+Ser_recv: . [14]
+Ser_recv: . [12]
+Ser_recv: . [10]
+Ser_send: B [42] . [14] . [00] . [00] . [01] . [01] . [01] . [01] . [03] . [00] . [00] . [ff] . [ff] . [00] @ [40] . [02] . [00] . [00] . [00]   [20] . [00]   [20]
+Ser_recv: . [14]
+Ser_recv: . [10]
+PAGEL and BS2 signals not defined in the configuration file for part ATtiny85, using dummy values
+Ser_send: E [45] . [05] . [04] . [d7] . [a0] . [01]   [20]
+Ser_recv: . [14]
+Ser_recv: . [10]
+Ser_send: P [50]   [20]
+Ser_recv: . [14]
+Ser_recv: . [10]
+
+AVR device initialized and ready to accept instructions
+Avr_signature(stk500v1, t85)
+Reading | 
+Avr_read_mem(stk500v1, t85, signature, NULL)
+Avr_read_byte_default(stk500v1, t85, signature, 0)
+Avr_sigrow_offset(t85, signature, 0) returns 0x0000
+Ser_send: V [56] 0 [30] . [00] . [00] . [00]   [20]
+Ser_recv: . [14]
+Ser_recv: ? [3f]
+Ser_recv: . [10]
+Avr_read_byte_default(stk500v1, t85, signature, 1)
+Avr_sigrow_offset(t85, signature, 1) returns 0x0000
+Ser_send: V [56] 0 [30] . [00] . [01] . [00]   [20]
+Ser_recv: . [14]
+Ser_recv: . [ff]
+Ser_recv: . [10]
+################
+Avr_read_byte_default(stk500v1, t85, signature, 2)
+Avr_sigrow_offset(t85, signature, 2) returns 0x0000
+Ser_send: V [56] 0 [30] . [00] . [02] . [00]   [20]
+Ser_recv: . [14]
+Ser_recv: . [00]
+Ser_recv: . [10]
+################################## | 100% 0.02s
+Device signature = 3F FF 00
+Error main() main.c 1725: expected signature for ATtiny85 is 1E 93 0B
+  - double check chip or use -F to carry on regardless
+Ser_send: Q [51]   [20]
+Ser_recv: . [14]
+Ser_recv: . [10]
+
+Avrdude done.  Thank you.
+Failed chip erase: uploading error: exit status 1

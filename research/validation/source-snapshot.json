@@ -1,0 +1,92 @@
+{
+  "archive_date": "2026-10-12",
+  "main_version": "v5.4.0 C5 Network Services",
+  "scope": "source files only; no claim of compiling/uploading this revision",
+  "files": {
+    "project/LogicCube_main/c5_network_control.h": {
+      "sha256": "15534240246bdea1c106041d2383b6716d6eb6158c1f1a8f325707894fa6b129",
+      "normalized_sha256": "bdeca84680b484ca25b59c2ca224ac33ec19ac6a2f7e4a7c3b814680c4ac1f03",
+      "bytes": 13754
+    },
+    "project/LogicCube_main/crypto_engine.h": {
+      "sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+      "normalized_sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+      "bytes": 8062
+    },
+    "project/LogicCube_main/font5x7.h": {
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+      "normalized_sha256": "10ea8398a88f31b02517eda30461668d263a86ef6a3422130d98e46147cc84b0",
+      "bytes": 2809
+    },
+    "project/LogicCube_main/hardware_config.h": {
+      "sha256": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec",
+      "normalized_sha256": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec",
+      "bytes": 2614
+    },
+    "project/LogicCube_main/LogicCube_main.ino": {
+      "sha256": "a6554c309240df12382eba0f1daebb933f4b4a89acf1d7b654d6ea4d8a132683",
+      "normalized_sha256": "fba8d25d224cfd48ed42dd3f10c1381e7f389bed17afc29b84c4fe0386b68834",
+      "bytes": 60113
+    },
+    "project/LogicCube_main/ui_screens.h": {
+      "sha256": "7c134a6b04d104540f711dab01a976bc35b2b492dd0c03a9d1b4dc850250ab71",
+      "normalized_sha256": "35b7fbc68d023322f9a662fcc6c96aef716824905b2c390c8ec3fe6c2371da50",
+      "bytes": 54193
+    },
+    "project/LogicCube_main/ui_theme.h": {
+      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+      "normalized_sha256": "6dd157dcf8345d740b016379b6720bf68df940d745c1c04e05357467f7832882",
+      "bytes": 1162
+    },
+    "project/LogicCube_main/wifi_module_protocol.h": {
+      "sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+      "normalized_sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+      "bytes": 3853
+    },
+    "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino": {
+      "sha256": "cdb0851d7ee2c4f4b2d969b6bf452870aa91faa31d2715de2a6626bee4b8a2f1",
+      "normalized_sha256": "cdb0851d7ee2c4f4b2d969b6bf452870aa91faa31d2715de2a6626bee4b8a2f1",
+      "bytes": 9148
+    },
+    "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino": {
+      "sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2",
+      "normalized_sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2",
+      "bytes": 3524
+    },
+    "project/ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino": {
+      "sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c",
+      "normalized_sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c",
+      "bytes": 2051
+    },
+    "project/ESP32_C5_WiFi_Module/c5_network.h": {
+      "sha256": "90ae7b7ec0b067c361a91d231392e6bcbd393ba3546dd91108ca7e08a6dc3f4e",
+      "normalized_sha256": "7994ef0e139fa038192b85cd705998d2bf3f70135390b691ccd194f6590675d3",
+      "bytes": 19432
+    },
+    "project/ESP32_C5_WiFi_Module/ESP32_C5_WiFi_Module.ino": {
+      "sha256": "dc773acbe7b0680d1892c90b7f58c97ce90b824904fcdcc4dee59bfc7a86ea7e",
+      "normalized_sha256": "ac644c0d6e3d8dca08d8c52333bc831e97e9992391f305451470be3327735412",
+      "bytes": 17685
+    },
+    "project/ESP32_C5_WiFi_Module/wifi_module_protocol.h": {
+      "sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+      "normalized_sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+      "bytes": 3853
+    },
+    "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino": {
+      "sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f",
+      "normalized_sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f",
+      "bytes": 3563
+    },
+    "project/ESP32_IR_LCD_Test/ESP32_IR_LCD_Test.ino": {
+      "sha256": "cfaa4434de949fd9f155f8db069ee7979cf045a8fb600e9080a08e976796fcac",
+      "normalized_sha256": "cfaa4434de949fd9f155f8db069ee7979cf045a8fb600e9080a08e976796fcac",
+      "bytes": 8789
+    },
+    "project/ESP32_IR_LCD_Test/font5x7.h": {
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+      "normalized_sha256": "10ea8398a88f31b02517eda30461668d263a86ef6a3422130d98e46147cc84b0",
+      "bytes": 2809
+    }
+  }
+}

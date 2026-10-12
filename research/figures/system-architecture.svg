@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" fill="#f7fafc"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#46647d"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:25px;font-weight:bold}.box{fill:white;stroke:#46647d;stroke-width:2}.label{font-size:18px}.small{font-size:14px}.edge{stroke:#46647d;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+<text x="32" y="40" class="title">LogicCube implementation architecture</text>
+<text x="32" y="65" class="small">Source-based diagram, 2026-10-12. Firmware implementation does not imply end-to-end device validation.</text>
+<rect class="box" x="35" y="105" width="200" height="95" rx="8"/>
+<text class="label" x="50" y="135">1S battery</text>
+<text class="label" x="50" y="161">TP4056 protection</text>
+<rect class="box" x="295" y="105" width="190" height="95" rx="8"/>
+<text class="label" x="310" y="135">MT3608</text>
+<text class="label" x="310" y="161">5V + physical switch</text>
+<rect class="box" x="310" y="280" width="300" height="130" rx="8"/>
+<text class="label" x="325" y="310">ESP32-S3 main</text>
+<text class="label" x="325" y="336">UI / cryptography / control</text>
+<text class="label" x="325" y="362">GPIO8 voltage indicator</text>
+<text class="label" x="325" y="388">3.3V module interfaces</text>
+<rect class="box" x="750" y="105" width="330" height="95" rx="8"/>
+<text class="label" x="765" y="135">ILI9488 480 x 320 LCD</text>
+<text class="label" x="765" y="161">SPI9/10/11/12; CS grounded</text>
+<rect class="box" x="35" y="300" width="200" height="95" rx="8"/>
+<text class="label" x="50" y="330">Five buttons</text>
+<text class="label" x="50" y="356">4 / 5 / 6 / 7 / 15</text>
+<rect class="box" x="85" y="490" width="260" height="90" rx="8"/>
+<text class="label" x="100" y="520">Left I2C: GPIO1/2</text>
+<text class="label" x="100" y="546">4 pins; nominal25kHz</text>
+<rect class="box" x="655" y="280" width="350" height="130" rx="8"/>
+<text class="label" x="670" y="310">Right I2C: GPIO42/41</text>
+<text class="label" x="670" y="336">4 pins; nominal25kHz</text>
+<text class="label" x="670" y="362">UART0 GPIO43/44 separate</text>
+<rect class="box" x="30" y="620" width="280" height="65" rx="8"/>
+<text class="label" x="45" y="650">ATtiny85 IR: address0x30</text>
+<rect class="box" x="355" y="620" width="300" height="65" rx="8"/>
+<text class="label" x="370" y="650">ATtiny85 selector:0x31</text>
+<rect class="box" x="780" y="490" width="350" height="110" rx="8"/>
+<text class="label" x="795" y="520">ESP32-C5 WiFi:0x32</text>
+<text class="label" x="795" y="546">SDA0 / SCL1; protocol6</text>
+<text class="label" x="795" y="572">Scan / AP / network services</text>
+<path class="edge" d="M235 150 H295"/>
+<text class="small" x="249" y="138">OUT</text>
+<path class="edge" d="M390 200 V280"/>
+<text class="small" x="400" y="245">system5V</text>
+<path class="edge" d="M485 150 H750"/>
+<text class="small" x="550" y="138">system5V</text>
+<path class="edge" d="M585 280 V240 H915 V200"/>
+<text class="small" x="730" y="229">SPI</text>
+<path class="edge" d="M235 347 H310"/>
+<text class="small" x="245" y="335">activeLOW</text>
+<path class="edge" d="M390 410 V455 H215 V490"/>
+<text class="small" x="265" y="446">left bus</text>
+<path class="edge" d="M610 347 H655"/>
+<text class="small" x="613" y="335">right bus</text>
+<path class="edge" d="M215 580 V620"/>
+<text class="small" x="55" y="609">alternative attachment</text>
+<path class="edge" d="M345 535 H505 V620"/>
+<text class="small" x="371" y="566">alternative attachment</text>
+<path class="edge" d="M930 410 V490"/>
+<text class="small" x="940" y="453">module</text>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-12",
+  "objective": "Archive all locally available LogicCube materials relevant to writing a paper in the designated private repository",
+  "coverage": [
+    {"topic":"Current main/IR/Crypto/WiFi/C5 implementation","evidence":"source-snapshot.json; ../../project/","state":"archived"},
+    {"topic":"Hardware and power wiring, both pogo ports","evidence":"../02-system-architecture-ko.md; ../../project/circuit-diagrams/10-current-main-and-c5.md","state":"archived; power-path design limitations documented"},
+    {"topic":"Protocols, algorithms and resource bounds","evidence":"../03-module-implementation-ko.md; ../tables/feature-matrix.csv","state":"archived"},
+    {"topic":"UI and education scope","evidence":"../09-education-and-scope-ko.md; ../figures/historical-host-previews/; ../../project/preview-editor/","state":"archived; simulated figures labelled"},
+    {"topic":"Battery/IR/GPS/ISP/USB/LCD/soldering failures and success","evidence":"../04-development-history-ko.md; ../evidence/conversation-observations-ko.md; ../evidence/logs/","state":"archived with evidence level and failure outcomes"},
+    {"topic":"Original supplied logs/photos/product drawings","evidence":"../evidence/attachment-index.json; ../evidence/images/; ../../references/","state":"10 text attachments, 11 additional images, existing references retained; 2 unavailable temporary images listed"},
+    {"topic":"KiCad/EasyEDA native design and checks","evidence":"../../project/LogicCube_PCB/design_draft/; ../../project/easyeda/; cad-check-results.json","state":"archived as draft/historical; no fabrication claim"},
+    {"topic":"Testing and reproducibility","evidence":"check-results.json; source-snapshot.json; ../06-reproduction-ko.md; ../tools/verify_archive.py","state":"recorded and scoped"},
+    {"topic":"Paper structure, claims and citations","evidence":"../01-paper-outline-ko.md; ../tables/claim-ledger.csv; ../10-references-ko.md","state":"archived; academic related-work review remains paper-writing work"},
+    {"topic":"Missing experiments and data collection","evidence":"../07-evaluation-plan-ko.md; ../tables/experiment-template.csv","state":"planned, no fabricated data"},
+    {"topic":"Current handoff navigation and history","evidence":"../../README.md; ../../START_HERE.md; ../../CURRENT_STATE.md; ../../PROJECT_HISTORY_KO.md","state":"latest dated notices added; prior content preserved"}
+  ],
+  "explicit_exclusions": ["SDK and rebuildable caches", "unrelated account or model/system data", "unmeasured or invented experiment results"],
+  "git_upload_evidence": "Commit and origin/main equality are verified after publishing; no pre-push claim here"
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "path": "research/figures/historical-host-previews/activity-info.png",
+    "source": "activity-info.ppm",
+    "source_sha256": "034bf2e909b066e219577dc746f7aabe9c04cd67e5283b74e611863065d11c95",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/ble-detail-long.png",
+    "source": "ble-detail-long.ppm",
+    "source_sha256": "08110b9d1ba9046a768c25460dbd6358613a1ed165d92a6a56ae798656db0fee",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/ble.png",
+    "source": "ble.ppm",
+    "source_sha256": "f8712e8e4f64f97169022a7504c06713b0841614370308e34d0e8b9d4ad19d7a",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/board-info.png",
+    "source": "board-info.ppm",
+    "source_sha256": "4ed108ce4b1ed91a509bc7b11d91af57e370e8ea1a56fbb8a691b8bfb9037dae",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/crypto-input.png",
+    "source": "crypto-input.ppm",
+    "source_sha256": "d922e036c3240290358cb45e2a249c952988b0d8683931ede0cb53f1a2158157",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/crypto-key.png",
+    "source": "crypto-key.ppm",
+    "source_sha256": "fe46f7c7adeea86643f6abc4e7799c2cff206eeddf46eac3dc49f55e9e233501",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/crypto-result.png",
+    "source": "crypto-result.ppm",
+    "source_sha256": "31845cf179aae91cea05f71261dd9dd029ac5a4656d830625f4345c499c83695",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/gps-dashboard.png",
+    "source": "gps-dashboard.ppm",
+    "source_sha256": "02c51401e998c7b434b0f0d07836fe60eb363b0a8f220d4c8c360748743ec2ab",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/gps-lesson.png",
+    "source": "gps-lesson.ppm",
+    "source_sha256": "605a0d34052141ba0f88f9bf3a5eaa9536fa432f5585e367d090d4a4d939e182",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/home-wifi.png",
+    "source": "home-wifi.ppm",
+    "source_sha256": "a64587a8bb4918c09156e2a84527761508a79b2349927094084e1b24e14b64f7",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/home.png",
+    "source": "home.ppm",
+    "source_sha256": "e8a255ba52bbce5badf39117cd5b192bca3264eacec6854ca1bb8823b753ea23",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/modules-crypto.png",
+    "source": "modules-crypto.ppm",
+    "source_sha256": "ce294227844b348ec9271791640e2517219cc403691100936b00cdcf429489d1",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/modules-empty.png",
+    "source": "modules-empty.ppm",
+    "source_sha256": "b5f73a60db9fcf969c22c70c03b240b7580c9f91ed208ef4aa0949f1f07ed73a",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/modules-gps.png",
+    "source": "modules-gps.ppm",
+    "source_sha256": "4510b019be096c7c393b5dd05712eaf71857a4a8e455ca0f543f793be95493ad",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/modules-ir.png",
+    "source": "modules-ir.ppm",
+    "source_sha256": "6c2befdd092edba791bb71009567886adfea3bb2d20366d1fabbe78a000e64aa",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/modules-wifi.png",
+    "source": "modules-wifi.ppm",
+    "source_sha256": "eb905d96720b40b048e3bad346a99697c32cb26adaa3d0699cfe03266dc442ac",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/usb.png",
+    "source": "usb.ppm",
+    "source_sha256": "f4d98c4587babb4b394f8f686848df5c60c322b13be0bfa803b033f31c8e8621",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi-busy.png",
+    "source": "wifi-busy.ppm",
+    "source_sha256": "f96055672c852a4e320d833819e6ecb3d0353b97925566db6f5bbeee8f5cdff3",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi-detail.png",
+    "source": "wifi-detail.ppm",
+    "source_sha256": "006e9e2039be697f07a8e3957c474f8c4d763182c25cbe0598679530efa931a0",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi-empty.png",
+    "source": "wifi-empty.ppm",
+    "source_sha256": "cf930457fb16063655bdaf7cfe15a59f98a2e2177a19585a371ef1330c316a00",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi-error.png",
+    "source": "wifi-error.ppm",
+    "source_sha256": "3c4a3f0f957a9e2b6b909909930ed08bc4ba92e98bf51734e68624d1142452d6",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi-idle.png",
+    "source": "wifi-idle.ppm",
+    "source_sha256": "8e9e885ba0318d9571833347be9d41fac1bdaac43311c537e4dabcdd431af383",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi-page2.png",
+    "source": "wifi-page2.ppm",
+    "source_sha256": "acfea27245741610b046cffce22176b773beb403233473af1ecc97d85ae731c8",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  },
+  {
+    "path": "research/figures/historical-host-previews/wifi.png",
+    "source": "wifi.ppm",
+    "source_sha256": "554867c031e67e14e8302bb4f94fbcb24b3ca314057e65caac15dd60369251f7",
+    "pixels": [
+      480,
+      320
+    ],
+    "meaning": "Historical host framebuffer fixture. Not a device photograph; not a v5.4 complete UI validation.",
+    "source_version": "not established for these root PPM files"
+  }
+]

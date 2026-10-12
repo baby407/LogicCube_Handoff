@@ -1,0 +1,378 @@
+[
+  {
+    "path": "research/history/repository-before-2026-10-12/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+    "source": "LogicCube_Handoff/project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+    "kind": "historical-source",
+    "sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b",
+    "bytes": 2538,
+    "normalized_sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
+  },
+  {
+    "path": "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+    "source": "ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+    "kind": "current-diagnostic-source",
+    "sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f",
+    "bytes": 3563,
+    "normalized_sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f"
+  },
+  {
+    "path": "research/history/repository-before-2026-10-12/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
+    "source": "LogicCube_Handoff/project/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
+    "kind": "historical-source",
+    "sha256": "55732b9bfa3d0420414fc8ef0c02c0860f8c27d8c216a96393b9f39f1b1a2e1f",
+    "bytes": 1024,
+    "normalized_sha256": "55732b9bfa3d0420414fc8ef0c02c0860f8c27d8c216a96393b9f39f1b1a2e1f"
+  },
+  {
+    "path": "project/Arduino_UNO_IR_Burst_Diagnostic/Arduino_UNO_IR_Burst_Diagnostic.ino",
+    "source": "Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
+    "kind": "supplementary-burst-diagnostic",
+    "sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497",
+    "bytes": 883,
+    "normalized_sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497"
+  },
+  {
+    "path": "project/Arduino_UNO_RGB_Test/Arduino_UNO_RGB_Test.ino",
+    "source": "Arduino_UNO_RGB_Test/Arduino_UNO_RGB_Test.ino",
+    "kind": "supplementary-source",
+    "sha256": "15d462bab2895aa0c8dabe6a5d4dbe1ae79a5ba4f21f9f5ee5fbfaa0272bc98d",
+    "bytes": 1750,
+    "normalized_sha256": "15d462bab2895aa0c8dabe6a5d4dbe1ae79a5ba4f21f9f5ee5fbfaa0272bc98d"
+  },
+  {
+    "path": "project/ESP32_C5_WiFi_Module/idf_slave_reference.txt",
+    "source": "ESP32_C5_WiFi_Module/idf_slave_reference.txt",
+    "kind": "supplementary-source",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/browser-preview-editor-spec.md",
+    "source": "docs/browser-preview-editor-spec.md",
+    "kind": "legacy-not-current",
+    "sha256": "d95008f2ebefbf399e67b9c64458644f8c560d5838ba5561dd1d46ba7d2e5861",
+    "bytes": 15142,
+    "normalized_sha256": "d95008f2ebefbf399e67b9c64458644f8c560d5838ba5561dd1d46ba7d2e5861"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/crypto-module-programming.md",
+    "source": "docs/crypto-module-programming.md",
+    "kind": "legacy-not-current",
+    "sha256": "f34fcc34ad5b0098b7d308d893957464ea072b10cd32beb2ae0cc1bf137e22bd",
+    "bytes": 2236,
+    "normalized_sha256": "f34fcc34ad5b0098b7d308d893957464ea072b10cd32beb2ae0cc1bf137e22bd"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/ir-module-programming.md",
+    "source": "docs/ir-module-programming.md",
+    "kind": "legacy-not-current",
+    "sha256": "aacf52fbc90fffaec9dfb4e27b7048b5ef84c592d858054fef0adf502f5c9d79",
+    "bytes": 2988,
+    "normalized_sha256": "aacf52fbc90fffaec9dfb4e27b7048b5ef84c592d858054fef0adf502f5c9d79"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/ui-redesign.md",
+    "source": "docs/ui-redesign.md",
+    "kind": "legacy-not-current",
+    "sha256": "a7232a7ed2428cc9e94193d5edb0f628ed451512baf5a1f822f2aae677f39537",
+    "bytes": 5448,
+    "normalized_sha256": "a7232a7ed2428cc9e94193d5edb0f628ed451512baf5a1f822f2aae677f39537"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/handoff/AI_FIRST_MESSAGE_KO.md",
+    "source": "docs/handoff/AI_FIRST_MESSAGE_KO.md",
+    "kind": "legacy-not-current",
+    "sha256": "8482a61c5e2c277dcd0aa4d9f82e96ea5608e87e68dc8746548afd29724ac352",
+    "bytes": 1534,
+    "normalized_sha256": "8482a61c5e2c277dcd0aa4d9f82e96ea5608e87e68dc8746548afd29724ac352"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
+    "source": "docs/handoff/AI_SYSTEM_PROMPT_KO.md",
+    "kind": "legacy-not-current",
+    "sha256": "75f5479220427978e3a4af911ee04d194ee303d90b4914acd4efe3f704e69e6d",
+    "bytes": 14673,
+    "normalized_sha256": "75f5479220427978e3a4af911ee04d194ee303d90b4914acd4efe3f704e69e6d"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/handoff/BUILD_ENVIRONMENT.md",
+    "source": "docs/handoff/BUILD_ENVIRONMENT.md",
+    "kind": "legacy-not-current",
+    "sha256": "55d9cba68be7d28058f5f6bd8275b7e6b70b8203bb00b459d22bf8aed136f670",
+    "bytes": 2821,
+    "normalized_sha256": "55d9cba68be7d28058f5f6bd8275b7e6b70b8203bb00b459d22bf8aed136f670"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/handoff/CURRENT_STATE.md",
+    "source": "docs/handoff/CURRENT_STATE.md",
+    "kind": "legacy-not-current",
+    "sha256": "e073c4c672e4aec3197a13623924e5487b37cca6446928b630a8d55e325e94f8",
+    "bytes": 6251,
+    "normalized_sha256": "e073c4c672e4aec3197a13623924e5487b37cca6446928b630a8d55e325e94f8"
+  },
+  {
+    "path": "research/history/workspace-legacy/docs/handoff/START_HERE.md",
+    "source": "docs/handoff/START_HERE.md",
+    "kind": "legacy-not-current",
+    "sha256": "c9d8dc3ccd6ac172f8f48d82687db2362e334796e8995c8820dfcf5ad996a14b",
+    "bytes": 3930,
+    "normalized_sha256": "c9d8dc3ccd6ac172f8f48d82687db2362e334796e8995c8820dfcf5ad996a14b"
+  },
+  {
+    "path": "research/history/workspace-legacy/tests/ui_host.cpp",
+    "source": "tests/ui_host.cpp",
+    "kind": "legacy-not-current",
+    "sha256": "1996c6e765bfc9d83a8bf64d1c3d65cfc51cce15bc5f194754f6be83c9f48bdd",
+    "bytes": 10383,
+    "normalized_sha256": "1996c6e765bfc9d83a8bf64d1c3d65cfc51cce15bc5f194754f6be83c9f48bdd"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/board-preview.pdf",
+    "source": "LogicCube_PCB/design_draft/board-preview.pdf",
+    "kind": "pcb-draft",
+    "sha256": "f5cc3d6c5c359810d9c673a9946948734b024fd40f5644957f69037c01365cf5",
+    "bytes": 46887,
+    "normalized_sha256": "f5cc3d6c5c359810d9c673a9946948734b024fd40f5644957f69037c01365cf5"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/board-preview.png",
+    "source": "LogicCube_PCB/design_draft/board-preview.png",
+    "kind": "pcb-draft",
+    "sha256": "dd7c6bb5463cde5dac52f4739ecc87a5e324dcc88347ce4fe80c5a3ed40f9df7",
+    "bytes": 24205,
+    "normalized_sha256": "dd7c6bb5463cde5dac52f4739ecc87a5e324dcc88347ce4fe80c5a3ed40f9df7"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/drc-report.txt",
+    "source": "LogicCube_PCB/design_draft/drc-report.txt",
+    "kind": "pcb-draft",
+    "sha256": "d50db1199a874360872c0de59b141aaecbcd2a4588164a27f2de3bd3f80c721c",
+    "bytes": 13150,
+    "normalized_sha256": "a7822b16fe1e9059740796f7925f30747ea7c87b5ce1142e1c51a78dfedc7202"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/erc-report.txt",
+    "source": "LogicCube_PCB/design_draft/erc-report.txt",
+    "kind": "pcb-draft",
+    "sha256": "017337dd3b053172989a7825696991b6f4eb3f1aff51fa89c07cc145f80bbec7",
+    "bytes": 357,
+    "normalized_sha256": "f79a516f05006fa40e186cf82285c5b3fa62819c5e52a957ffe776a0c1c944ba"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/fp-lib-table",
+    "source": "LogicCube_PCB/design_draft/fp-lib-table",
+    "kind": "pcb-draft",
+    "sha256": "83f9ffa2eac32a0015729e2c516a8f8aeb1ed4ee54af68d655b93d275d2cef5f",
+    "bytes": 117,
+    "normalized_sha256": "1620df899eea4171573c93a9ec29af7a63502bf817848f411f16aba433b9a6dd"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/generate_board.py",
+    "source": "LogicCube_PCB/design_draft/generate_board.py",
+    "kind": "pcb-draft",
+    "sha256": "a49dc1b68c26f3036ae4894c878d59b638fb423353196721d4e918ce802ec669",
+    "bytes": 3139,
+    "normalized_sha256": "a49dc1b68c26f3036ae4894c878d59b638fb423353196721d4e918ce802ec669"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/generate_draft.py",
+    "source": "LogicCube_PCB/design_draft/generate_draft.py",
+    "kind": "pcb-draft",
+    "sha256": "4a1fb83c9f5485a2c8ba14c4f74a4dac76c081d086750df435e9cdc618d3ceae",
+    "bytes": 12321,
+    "normalized_sha256": "4a1fb83c9f5485a2c8ba14c4f74a4dac76c081d086750df435e9cdc618d3ceae"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube.kicad_sym",
+    "source": "LogicCube_PCB/design_draft/LogicCube.kicad_sym",
+    "kind": "pcb-draft",
+    "sha256": "a915e2f0f7ffe2e49adcb88972b25fd23cc3eef401bae249a6ab04c128f57bec",
+    "bytes": 13526,
+    "normalized_sha256": "e2f56712e8db5042098b349e1e03b1647b9758e8ef45c98c1a35c06102de01a8"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_pcb",
+    "source": "LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_pcb",
+    "kind": "pcb-draft",
+    "sha256": "795fb5cb55d62cd9fe890d664191a1d0c13aefa1fb95f92daad02423951268f1",
+    "bytes": 105325,
+    "normalized_sha256": "5cc9258dd3387f95af9ba52ac400d8565b7c96997e85a35aac1c72cefaf7b7cf"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_pro",
+    "source": "LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_pro",
+    "kind": "pcb-draft",
+    "sha256": "0674835348fb59316a8e801f61a8ce92379ced81dc194e210e1a0339a486b8a9",
+    "bytes": 16654,
+    "normalized_sha256": "0674835348fb59316a8e801f61a8ce92379ced81dc194e210e1a0339a486b8a9"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_sch",
+    "source": "LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_sch",
+    "kind": "pcb-draft",
+    "sha256": "8bcdbd2fd6791751d9ffa0383445e8f9f1bd446216798b80bc6cb6c8d58a0021",
+    "bytes": 44059,
+    "normalized_sha256": "d4d1baef6038397e6933bc15b2caf8800b9eb6d3b06bbab69789adbe1473484c"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.net",
+    "source": "LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.net",
+    "kind": "pcb-draft",
+    "sha256": "e94666bb530954ea1d057ee57d59382afccf9b5f689264b942f6590b5fe7a985",
+    "bytes": 42978,
+    "normalized_sha256": "c85dd2da64ee75162e42842d98005aeed4b7807ac700f07ad4107db5e6b2974d"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.pdf",
+    "source": "LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.pdf",
+    "kind": "pcb-draft",
+    "sha256": "1a4960e8284e691be6d925463a820cf244da6b683a8222871da462c33b17da8d",
+    "bytes": 95926,
+    "normalized_sha256": "1a4960e8284e691be6d925463a820cf244da6b683a8222871da462c33b17da8d"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/README.md",
+    "source": "LogicCube_PCB/design_draft/README.md",
+    "kind": "pcb-draft",
+    "sha256": "9b07392882ba5dc993329b75176861fe193df5eea8da468e2eed536106be4027",
+    "bytes": 3247,
+    "normalized_sha256": "9b07392882ba5dc993329b75176861fe193df5eea8da468e2eed536106be4027"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/schematic-preview.png",
+    "source": "LogicCube_PCB/design_draft/schematic-preview.png",
+    "kind": "pcb-draft",
+    "sha256": "a49d9637313dff3943c3be3d8b191ae54bd55f38d548731e6f95588491739c50",
+    "bytes": 76323,
+    "normalized_sha256": "a49d9637313dff3943c3be3d8b191ae54bd55f38d548731e6f95588491739c50"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/sym-lib-table",
+    "source": "LogicCube_PCB/design_draft/sym-lib-table",
+    "kind": "pcb-draft",
+    "sha256": "180a22c0133e800e8ab4b28968da2959cee9181c1502cfbd7dfdcf8a2ba19313",
+    "bytes": 121,
+    "normalized_sha256": "7201d9d519afca97fbafe1e2f5b61694c18d154514f769c3a304e91a44fdbbc8"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube.pretty/ESP32_S3_42P_DRAFT.kicad_mod",
+    "source": "LogicCube_PCB/design_draft/LogicCube.pretty/ESP32_S3_42P_DRAFT.kicad_mod",
+    "kind": "pcb-draft",
+    "sha256": "4f922d9f5b617fbc585ff2a68d2107f10b2e7de49e9b4b3b5946a82ae8438ba5",
+    "bytes": 4817,
+    "normalized_sha256": "6ff65a987bdf4ba6113f830a4a20ed94e57b312ac5e259005f9cd428f66dc21c"
+  },
+  {
+    "path": "project/LogicCube_PCB/design_draft/LogicCube.pretty/MG0425AF_4P_DRAFT.kicad_mod",
+    "source": "LogicCube_PCB/design_draft/LogicCube.pretty/MG0425AF_4P_DRAFT.kicad_mod",
+    "kind": "pcb-draft",
+    "sha256": "ededecdc468e4b6da2902a53ffc4c41787a57d9df0b8a1fb1ad8ab54afb49ba3",
+    "bytes": 1075,
+    "normalized_sha256": "4cd5961b463f3e3a0bda07069da38f5ef34319f367ad86ed7396021b6fec1529"
+  },
+  {
+    "path": "research/figures/c5-hotplug-power-existing.png",
+    "source": "output/C5_hotplug_power.png",
+    "kind": "existing-hardware-diagram",
+    "sha256": "5bb93d28e2f0e1a2c91faa32941f332f54ff04a8f0449c405841faa249c27c57",
+    "bytes": 71051,
+    "normalized_sha256": "5bb93d28e2f0e1a2c91faa32941f332f54ff04a8f0449c405841faa249c27c57"
+  },
+  {
+    "path": "research/figures/draw-c5-power.ps1",
+    "source": "output/draw-c5-power.ps1",
+    "kind": "diagram-source",
+    "sha256": "0698f0d274c3d04bde9c26c2748216fc4fb2bea853cab7a9fda8b83632f04298",
+    "bytes": 4854,
+    "normalized_sha256": "0698f0d274c3d04bde9c26c2748216fc4fb2bea853cab7a9fda8b83632f04298"
+  },
+  {
+    "path": "research/evidence/images/kicad-install-screen.png",
+    "source": "codex-clipboard-cb14277f-1360-46ad-8edc-dd770cecc411.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "b55fe24d4dac405224944aa267ad9f093294f83c69cd66c3e6e7a2f4c3191756",
+    "bytes": 56423,
+    "normalized_sha256": "b55fe24d4dac405224944aa267ad9f093294f83c69cd66c3e6e7a2f4c3191756"
+  },
+  {
+    "path": "research/evidence/images/kicad-initial-empty-board.png",
+    "source": "codex-clipboard-e4c0a53e-0bde-4d0a-a679-19216a7fc315.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "ca27ef5314ad6573abcda457cddbea9ae87e4d6a6fb51c7eed43ac4efb9e2d6f",
+    "bytes": 130637,
+    "normalized_sha256": "ca27ef5314ad6573abcda457cddbea9ae87e4d6a6fb51c7eed43ac4efb9e2d6f"
+  },
+  {
+    "path": "research/evidence/images/lcd-ili9488-product-dimensions.png",
+    "source": "codex-clipboard-43c0ef24-0c38-419f-870b-b7b3490b298c.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "f3f4091bc637c1be955eaa25ba2339615f2647f8925470075d07e17f817417f9",
+    "bytes": 63463,
+    "normalized_sha256": "f3f4091bc637c1be955eaa25ba2339615f2647f8925470075d07e17f817417f9"
+  },
+  {
+    "path": "research/evidence/images/esp32-s3-product-pinout.png",
+    "source": "codex-clipboard-b1ef36fc-6810-4e23-9a81-cb36b23ad6e5.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "11e1205d537c21f4cd4278cf47db3fba1057c5ce69bb0f6b4dfa3e7912a41827",
+    "bytes": 733561,
+    "normalized_sha256": "11e1205d537c21f4cd4278cf47db3fba1057c5ce69bb0f6b4dfa3e7912a41827"
+  },
+  {
+    "path": "research/evidence/images/esp32-s3-product-dimensions.png",
+    "source": "codex-clipboard-7c7b7504-fb2a-452c-a5f4-bcea3a777478.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "11b9f738d94c70c2f8271b4eb3940129684a6435d4f361383fc371e6d72ac041",
+    "bytes": 1044348,
+    "normalized_sha256": "11b9f738d94c70c2f8271b4eb3940129684a6435d4f361383fc371e6d72ac041"
+  },
+  {
+    "path": "research/evidence/images/tp4056-product-pad-labels.png",
+    "source": "codex-clipboard-db8ee18e-d843-4ada-880c-e7bf27150575.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "6dbea003244cb3d4e4e4609bfb72eb13f97cd4d4f1c6c180fba07de1b58ea6db",
+    "bytes": 517128,
+    "normalized_sha256": "6dbea003244cb3d4e4e4609bfb72eb13f97cd4d4f1c6c180fba07de1b58ea6db"
+  },
+  {
+    "path": "research/evidence/images/tp4056-product-board.png",
+    "source": "codex-clipboard-4d2f42d3-bb73-4a5d-acd0-24da576e0ef8.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "a2a944cd8d20b6710d45d7872e7de4b04fea01467d01f9530626a45563e2b0a4",
+    "bytes": 512422,
+    "normalized_sha256": "a2a944cd8d20b6710d45d7872e7de4b04fea01467d01f9530626a45563e2b0a4"
+  },
+  {
+    "path": "research/evidence/images/mt3608-product-board.png",
+    "source": "codex-clipboard-07ec006b-c8f2-4333-813a-b049b45ad723.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "8240920254ff0ef915f0dce083dfe47690c037060735f99f1de58ffb1e7da8d9",
+    "bytes": 506062,
+    "normalized_sha256": "8240920254ff0ef915f0dce083dfe47690c037060735f99f1de58ffb1e7da8d9"
+  },
+  {
+    "path": "research/evidence/images/rocker-switch-product-dimensions.png",
+    "source": "codex-clipboard-3f0e0650-4fbe-4832-8dbb-a05a177b3ef5.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "49d8ab6848334719e5a7b46af7da7c3e280b290844b6c1684a1c8e5f739c60b2",
+    "bytes": 125706,
+    "normalized_sha256": "49d8ab6848334719e5a7b46af7da7c3e280b290844b6c1684a1c8e5f739c60b2"
+  },
+  {
+    "path": "research/evidence/images/pogo-female-product-drawing.png",
+    "source": "codex-clipboard-dfbc37e7-6742-47e7-ada6-0f8e1c5fcf53.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "ac8191b2fd9f0cc7474b3c64b357d978c18a43d4e90bfede2be1d7e0578db7ff",
+    "bytes": 116086,
+    "normalized_sha256": "ac8191b2fd9f0cc7474b3c64b357d978c18a43d4e90bfede2be1d7e0578db7ff"
+  },
+  {
+    "path": "research/evidence/images/pogo-male-product-drawing.png",
+    "source": "codex-clipboard-12ee25c2-aa30-4ea0-a8b6-005c430c5eb7.png",
+    "kind": "user-supplied-product-or-prototype-image",
+    "sha256": "d1f6b0088d94e5a80cc29ef1add6eaf4e673b047bc378d991cf22b7d21c3a118",
+    "bytes": 112674,
+    "normalized_sha256": "d1f6b0088d94e5a80cc29ef1add6eaf4e673b047bc378d991cf22b7d21c3a118"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-12",
+  "checks": [
+    {
+      "kind": "schematic-ERC",
+      "chunk_id": "31f6b8",
+      "wall_time_seconds": 0.0000212,
+      "exit_code": 0,
+      "original_token_count": 23,
+      "output": "0 개의 위반 발견\r\nERC 보고서를 research/validation/kicad-erc.txt에 저장함.\r\n",
+      "scope": "Enabled project rules only; four rule categories are ignored in report"
+    },
+    {
+      "kind": "PCB-DRC",
+      "chunk_id": "19fb79",
+      "wall_time_seconds": 0.0000183,
+      "exit_code": 0,
+      "original_token_count": 31,
+      "output": "0 개의 위반 발견\r\n64개의 미연결 항목 발견\r\nDRC 보고서를 research/validation/kicad-drc.txt에 저장함\r\n",
+      "scope": "0 physical violations and 64 unconnected items; not fabrication-ready"
+    }
+  ],
+  "pcb_routed": false,
+  "pcb_fabricated": false
+}

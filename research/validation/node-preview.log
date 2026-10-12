@@ -1,0 +1,36 @@
+✔ form fields keep every key in their native control (9.3742ms)
+✔ Enter activates focused web controls instead of becoming device OK (1.5848ms)
+✔ device shortcuts still work while a button holds focus (1.2096ms)
+✔ exports every firmware screen and both keyboard mappings (12.1636ms)
+✔ home selection wraps at both boundaries and LEFT is inert (2.3711ms)
+✔ fixture catalog covers 0/1/3/6/8-found, errors, long names and non-ASCII (2.8445ms)
+✔ scan selection wraps, crosses the three-row page boundary, and keeps source immutable (3.2086ms)
+✔ RIGHT detail and LEFT/OK return preserve list selection and page (2.0168ms)
+✔ RIGHT cannot open an empty result and scan completion caps eight found at six stored (2.298ms)
+✔ all five inputs are locked while a synchronous scan is running (1.7998ms)
+✔ USB mock runs only after explicit OK and exposes a simulated effect/log (1.8492ms)
+✔ modules ignore OK and board info refreshes only on OK (0.6909ms)
+✔ invalid external selectors fail explicitly (2.3677ms)
+✔ text sanitizing matches the firmware contract (0.7946ms)
+✔ all first-stage screens render within the fixed framebuffer (51.7211ms)
+✔ a valid edited boundary theme applies to every screen without leaving the framebuffer (31.6794ms)
+✔ browser renderer matches the approved firmware framebuffer snapshots (279.6783ms)
+✔ the current design satisfies the browser contract without mutation (4.2075ms)
+✔ every object requires exactly the Python generator keys (3.7638ms)
+✔ schema and fixed target match the Python validator (18.9029ms)
+✔ all colors use a literal six-digit hexadecimal value (1.9177ms)
+✔ every bounded layout value must be an integer inside its exact range (5.207ms)
+✔ font scales preserve the fixed meta scale and supported bitmap sizes (2.0411ms)
+✔ individually valid values are rejected when home or scan rows overlap (1.5834ms)
+✔ all legal USB and description-width boundaries pass their composite checks (0.7458ms)
+✔ UI-safe validation returns a Korean error without replacing valid state (1.0423ms)
+✔ contrast warnings are advisory and use RGB565 display colors (2.1289ms)
+✔ contrast warning collection never competes with blocking color validation (0.7872ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 829.068

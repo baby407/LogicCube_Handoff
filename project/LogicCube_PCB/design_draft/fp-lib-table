@@ -1,0 +1,1 @@
+(fp_lib_table (lib (name "LogicCube") (type "KiCad") (uri "${KIPRJMOD}/LogicCube.pretty") (options "") (descr "")))

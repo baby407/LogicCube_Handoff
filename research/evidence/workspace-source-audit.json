@@ -1,0 +1,320 @@
+[
+  {
+    "path": "LogicCube_main/c5_network_control.h",
+    "bytes": 13754,
+    "sha256": "15534240246bdea1c106041d2383b6716d6eb6158c1f1a8f325707894fa6b129",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/crypto_engine.h",
+    "bytes": 8062,
+    "sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/font5x7.h",
+    "bytes": 2809,
+    "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/hardware_config.h",
+    "bytes": 2614,
+    "sha256": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/LogicCube_main.ino",
+    "bytes": 60113,
+    "sha256": "a6554c309240df12382eba0f1daebb933f4b4a89acf1d7b654d6ea4d8a132683",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/ui_screens.h",
+    "bytes": 54193,
+    "sha256": "7c134a6b04d104540f711dab01a976bc35b2b492dd0c03a9d1b4dc850250ab71",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/ui_theme.h",
+    "bytes": 1162,
+    "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+    "repository": "same"
+  },
+  {
+    "path": "LogicCube_main/wifi_module_protocol.h",
+    "bytes": 3853,
+    "sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+    "repository": "same"
+  },
+  {
+    "path": "ATtiny85_IR_Module/ATtiny85_IR_Module.ino",
+    "bytes": 9148,
+    "sha256": "cdb0851d7ee2c4f4b2d969b6bf452870aa91faa31d2715de2a6626bee4b8a2f1",
+    "repository": "same"
+  },
+  {
+    "path": "ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino",
+    "bytes": 3524,
+    "sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2",
+    "repository": "same"
+  },
+  {
+    "path": "ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino",
+    "bytes": 2051,
+    "sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_C5_WiFi_Module/c5_network.h",
+    "bytes": 19432,
+    "sha256": "90ae7b7ec0b067c361a91d231392e6bcbd393ba3546dd91108ca7e08a6dc3f4e",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_C5_WiFi_Module/ESP32_C5_WiFi_Module.ino",
+    "bytes": 17685,
+    "sha256": "dc773acbe7b0680d1892c90b7f58c97ce90b824904fcdcc4dee59bfc7a86ea7e",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_C5_WiFi_Module/idf_slave_reference.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repository": "missing"
+  },
+  {
+    "path": "ESP32_C5_WiFi_Module/NETWORK_FEATURES.md",
+    "bytes": 9929,
+    "sha256": "ad73563758f89d173e2ea91397fe76cc64bde9bfb701e149c870f86cdacd3c91",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_C5_WiFi_Module/SCAN_AP_USAGE.md",
+    "bytes": 5844,
+    "sha256": "aee6748339f65e886e62e171fe107e8aa7607aed0f31e80e7daaa6b5745ae6a0",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_C5_WiFi_Module/wifi_module_protocol.h",
+    "bytes": 3853,
+    "sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+    "bytes": 3563,
+    "sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f",
+    "repository": "different"
+  },
+  {
+    "path": "ESP32_IR_LCD_Test/ESP32_IR_LCD_Test.ino",
+    "bytes": 8789,
+    "sha256": "cfaa4434de949fd9f155f8db069ee7979cf045a8fb600e9080a08e976796fcac",
+    "repository": "same"
+  },
+  {
+    "path": "ESP32_IR_LCD_Test/font5x7.h",
+    "bytes": 2809,
+    "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+    "repository": "same"
+  },
+  {
+    "path": "ATtiny85_Upload_Test/ATtiny85_Upload_Test.ino",
+    "bytes": 370,
+    "sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7",
+    "repository": "same"
+  },
+  {
+    "path": "ATtiny85_IR_Receiver_Test/ATtiny85_IR_Receiver_Test.ino",
+    "bytes": 928,
+    "sha256": "54f40512bf58863507ee3a497f68a1a0a6a8cbcd571048e726dd7cacffd0fed5",
+    "repository": "same"
+  },
+  {
+    "path": "Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
+    "bytes": 883,
+    "sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497",
+    "repository": "different"
+  },
+  {
+    "path": "Arduino_UNO_RGB_Test/Arduino_UNO_RGB_Test.ino",
+    "bytes": 1750,
+    "sha256": "15d462bab2895aa0c8dabe6a5d4dbe1ae79a5ba4f21f9f5ee5fbfaa0272bc98d",
+    "repository": "missing"
+  },
+  {
+    "path": "design/logiccube-ui.json",
+    "bytes": 672,
+    "sha256": "418efddb6989573fdb915b97ec4919b4227444838699bdbb1234b6e18a549772",
+    "repository": "same"
+  },
+  {
+    "path": "docs/browser-preview-editor-spec.md",
+    "bytes": 15142,
+    "sha256": "d95008f2ebefbf399e67b9c64458644f8c560d5838ba5561dd1d46ba7d2e5861",
+    "repository": "different"
+  },
+  {
+    "path": "docs/crypto-module-programming.md",
+    "bytes": 2236,
+    "sha256": "f34fcc34ad5b0098b7d308d893957464ea072b10cd32beb2ae0cc1bf137e22bd",
+    "repository": "different"
+  },
+  {
+    "path": "docs/ir-module-pogo-wiring.md",
+    "bytes": 2514,
+    "sha256": "ce70659a1fb40b9bddfbd4ddcfb7f4c68d8dc3c969c2ded3326433cf97b33b5f",
+    "repository": "same"
+  },
+  {
+    "path": "docs/ir-module-programming.md",
+    "bytes": 2988,
+    "sha256": "aacf52fbc90fffaec9dfb4e27b7048b5ef84c592d858054fef0adf502f5c9d79",
+    "repository": "different"
+  },
+  {
+    "path": "docs/ir-submodule-breadboard.md",
+    "bytes": 2577,
+    "sha256": "ea4af8f568354b93009beee8056eaf604643516c1fcd92d532a6ac291f70c769",
+    "repository": "same"
+  },
+  {
+    "path": "docs/ui-redesign.md",
+    "bytes": 5448,
+    "sha256": "a7232a7ed2428cc9e94193d5edb0f628ed451512baf5a1f822f2aae677f39537",
+    "repository": "different"
+  },
+  {
+    "path": "docs/handoff/AI_FIRST_MESSAGE_KO.md",
+    "bytes": 1534,
+    "sha256": "8482a61c5e2c277dcd0aa4d9f82e96ea5608e87e68dc8746548afd29724ac352",
+    "repository": "different"
+  },
+  {
+    "path": "docs/handoff/AI_SYSTEM_PROMPT_KO.md",
+    "bytes": 14673,
+    "sha256": "75f5479220427978e3a4af911ee04d194ee303d90b4914acd4efe3f704e69e6d",
+    "repository": "different"
+  },
+  {
+    "path": "docs/handoff/BUILD_ENVIRONMENT.md",
+    "bytes": 2821,
+    "sha256": "55d9cba68be7d28058f5f6bd8275b7e6b70b8203bb00b459d22bf8aed136f670",
+    "repository": "different"
+  },
+  {
+    "path": "docs/handoff/CURRENT_STATE.md",
+    "bytes": 6251,
+    "sha256": "e073c4c672e4aec3197a13623924e5487b37cca6446928b630a8d55e325e94f8",
+    "repository": "different"
+  },
+  {
+    "path": "docs/handoff/START_HERE.md",
+    "bytes": 3930,
+    "sha256": "c9d8dc3ccd6ac172f8f48d82687db2362e334796e8995c8820dfcf5ad996a14b",
+    "repository": "different"
+  },
+  {
+    "path": "tools/build_ui_cached.py",
+    "bytes": 5057,
+    "sha256": "d134489bd4032f5cbc924f6cc947aeb0721704f31b8aefc35edcfa560320c52b",
+    "repository": "same"
+  },
+  {
+    "path": "tools/generate_ui_theme.py",
+    "bytes": 4639,
+    "sha256": "92d682c9a281552923f9bf25218791b7bf51554e7ba1dcaf6ec9f5daf1afe375",
+    "repository": "same"
+  },
+  {
+    "path": "tools/package_handoff.py",
+    "bytes": 6542,
+    "sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0",
+    "repository": "same"
+  },
+  {
+    "path": "tools/test_ui.py",
+    "bytes": 2213,
+    "sha256": "40697bf26dfe4db2d6228cedea454c60e96b4c27d6db003b5d5eb2326a67d370",
+    "repository": "same"
+  },
+  {
+    "path": "tests/test_ui_theme.py",
+    "bytes": 2434,
+    "sha256": "44accfe3dcbc80c40cc8760d5d6bbd771b22269717133d60ed2a487b08ac345b",
+    "repository": "same"
+  },
+  {
+    "path": "tests/ui_host.cpp",
+    "bytes": 10383,
+    "sha256": "1996c6e765bfc9d83a8bf64d1c3d65cfc51cce15bc5f194754f6be83c9f48bdd",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/keywords.txt",
+    "bytes": 804,
+    "sha256": "e826d2660a551cd58d57b33fed6b3f433dd263197aef09370380bcd3c136d402",
+    "repository": "same"
+  },
+  {
+    "path": "libraries/TinyWireS/library.json",
+    "bytes": 420,
+    "sha256": "c0a5ca230e62ebb25a32e77f945b85d7f3ea42e233fbd7090976ace396fcaa03",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/library.properties",
+    "bytes": 245,
+    "sha256": "9aef0a5507fbc305adcdd9e0d0a8886eea8b04565e404ca9dafa1265208ef38e",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/README.md",
+    "bytes": 3624,
+    "sha256": "64f84c6080f5d687576fc02829827cb0b6e0333acd6ab1785f49d6326a441ead",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/TinyWireS.cpp",
+    "bytes": 3497,
+    "sha256": "db7c744f59f84d97ca4e809758fdb93c5025b7e9c5cdfec1c5bf5c5b7df2bc05",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/TinyWireS.h",
+    "bytes": 2908,
+    "sha256": "46d1bce55734e648c43258b468d39bc37d1d88b08ad17cb34a7273d1f5dfb4a3",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/extras/License.txt",
+    "bytes": 1312,
+    "sha256": "7ced65086266098578c5a4eb7fe2d4f1ced757557b40efbd8b7a37618c362ff0",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/utility/USI_TWI_Slave.c",
+    "bytes": 10881,
+    "sha256": "86320d17941600a3e069abdfae12542937456a98b625d0efd5ed6bec4a7f3b0f",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/utility/USI_TWI_Slave.h",
+    "bytes": 2629,
+    "sha256": "6c35c9aabc3ac8cbc8a6c3fb41c0174a6a7febd9f94961d09ee5501116c102ac",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/examples/TinyWireS_example/Arduino_Uno_Master/Arduino_Uno_Master.ino",
+    "bytes": 4190,
+    "sha256": "3a0618dd75419ba19c7451843718ff8b7d48c32a41b392c56fac2fde2e1b39b2",
+    "repository": "different"
+  },
+  {
+    "path": "libraries/TinyWireS/examples/TinyWireS_example/ATtiny84A_Slave/ATtiny84A_Slave.ino",
+    "bytes": 3220,
+    "sha256": "65d140c7453d01bc675bde420c2efaf0c47f1a61aaa25bdf15fdfe977bf25ea9",
+    "repository": "different"
+  }
+]

@@ -1,0 +1,13 @@
+﻿area,feature,status,version,limitations
+Main,ILI9488/button/UI/180degree rotation,current source;historical user report,v5.4.0,Latest complete hardware regression missing
+Module,Left/right independent I2C discovery,current source,v5.4.0,No repeated reliability distribution
+IR,Record/save/replay/erase one frame,current source;user partial observation,ATtiny v2,Appliance replay failed
+Crypto,Six-position selector + main calculation,current source;historical host tests,ATtiny v2,Rotary latest hardware unverified
+WiFi identity,ATtiny type + LED; main S3 radio,legacy-compatible current source,ATtiny v1,Not independent RF module
+C5,Dual-band scan/AP/bulk transfer,current source,v14/protocol6,Latest final revision device unverified
+C5,STA/web/TCP/UDP/HTTP/NVS/features,current source,v14/protocol6,Compile/upload/hardware unverified
+Battery,Voltage approximate percent/filter,current source;historical diagnostic log,v5.4.0,No SoC accuracy/runtime/chargingstatus proof
+GPS,NMEA/fix/geofence UI,historical experiment,v5.1.1,NO_FIX; removed from current firmware
+Radio,FM/RDS,planned historical circuit,no current firmware,Not implemented device result
+PCB,Carrier schematic/placement,draft,2026-10-12,No routing/manufacturing
+Education,Learning effectiveness,planned,none,No study data

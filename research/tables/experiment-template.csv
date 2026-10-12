@@ -1,0 +1,1 @@
+﻿experiment_id,trial,date_time,git_commit,main_version,module_version,circuit_revision,power,battery_mv,port,connect_mode,condition,success,latency_ms,reset_count,failure_reason,raw_log_path,equipment,notes

@@ -1,0 +1,16 @@
+﻿id,claim,evidence_level,source_paths,permitted_statement,limits
+LC01,Module identity and dynamic UI,SOURCE;DEVICE_LOG;USER_REPORT,project/LogicCube_main/LogicCube_main.ino;research/evidence/logs/,Implemented; historical IR communication observed,No current repeated success rate
+LC02,Two independent ports GPIO1/2 and42/41,SOURCE,project/LogicCube_main/hardware_config.h,Current wiring contract,All modules/dual simultaneous hotplug not quantitatively evaluated
+LC03,Nominal disconnect0.5-1s,SOURCE,project/LogicCube_main/LogicCube_main.ino,Design estimate at idle,Not empirical percentile; C5 quiet periods excluded
+LC04,IR record EEPROM and replay,SOURCE;USER_REPORT,project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino;research/evidence/conversation-observations-ko.md,Implemented bounded envelope recorder,Air purifier replay failed; compatibility unproven
+LC05,Crypto six algorithm education,SOURCE;HISTORICAL_HOST_TEST,project/LogicCube_main/crypto_engine.h;project/output/module-integration/crypto-v45-verification.json,Algorithm round-trip education implementation,Not secure key storage or standard-vector conformance
+LC06,Battery operation,USER_REPORT,research/evidence/conversation-observations-ko.md,Prototype battery-powered operation was reported,No runtime/current profile or universal hotplug reliability
+LC07,Battery80% at4043mV,DEVICE_LOG,research/evidence/conversation-observations-ko.md,Voltage-derived indicator working in supplied log,No true SoC accuracy; no charging-status input
+LC08,GPS coordinates/geofence,DEVICE_LOG;HISTORICAL_SOURCE,project/circuit-diagrams/09-gps-uart-module.md;research/evidence/conversation-observations-ko.md,NMEA received; no fix observed,Absent from latest v5.4 firmware
+LC09,C5 dual-band and network services,SOURCE,project/ESP32_C5_WiFi_Module/NETWORK_FEATURES.md,Current source implementation v14/protocol6,Latest full compile/upload/device tests not run
+LC10,Education effectiveness,PLANNED,research/07-evaluation-plan-ko.md,Educational content design,No participants/control group/pre-post results
+LC11,PCB,DRAFT;CAD_CHECK,project/LogicCube_PCB/design_draft/,Schematic and provisional placement,64 unrouted; no fabricated board
+LC12,Python5 and Node28 checks,HOST_TEST,research/validation/check-results.json,Archive date rerun passed,Legacy preview/test scope; not complete current firmware E2E
+LC13,100uF removal fixes hotplug case,USER_REPORT,research/evidence/conversation-observations-ko.md,One reported configuration improved,Inrush causal waveform unmeasured
+LC14,USB HID education demo,SOURCE;HISTORICAL_HOST_TEST,project/LogicCube_main/LogicCube_main.ino;project/preview-editor/tests/,Explicit input gated demo,Host mock not real targetPC execution
+LC15,FM/RDS module,PLANNED;HISTORICAL_SCHEMATIC,project/circuit-diagrams/07-radio-module.md,Receiver circuit concept,No current firmware/UI/RDS result

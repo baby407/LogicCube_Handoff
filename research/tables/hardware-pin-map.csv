@@ -1,0 +1,20 @@
+﻿component,signal,pin_or_net,interface,evidence
+LCD,SCK,GPIO9,SPI,code
+LCD,MOSI,GPIO10,SPI,code
+LCD,RESET,GPIO11,GPIO,code
+LCD,DC,GPIO12,GPIO,code
+LCD,CS,GND,always selected,code
+LCD,VCC,SYS5V,power,prototype contract
+LCD,LED,3V3,power,prototype contract
+BUTTON,UP,GPIO4,active LOW,code
+BUTTON,DOWN,GPIO5,active LOW,code
+BUTTON,LEFT/BACK,GPIO6,active LOW,code
+BUTTON,RIGHT,GPIO7,active LOW,code
+BUTTON,OK,GPIO15,active LOW,code
+LEFT_POGO,SDA,GPIO1,I2C 25kHz,code
+LEFT_POGO,SCL,GPIO2,I2C 25kHz,code
+RIGHT_POGO,SDA,GPIO42,I2C 25kHz,code
+RIGHT_POGO,SCL,GPIO41,I2C 25kHz,code
+BATTERY,ADC,GPIO8,100k/100k +100nF,code; protection-ground review pending
+C5_MODULE,SDA,GPIO0,slave 0x32,code
+C5_MODULE,SCL,GPIO1,slave 0x32,code

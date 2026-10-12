@@ -1,58 +1,74 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-09-14",
-  "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata",
-  "file_count": 175,
+  "schema_version": 2,
+  "generated_at": "2026-10-12",
+  "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata. sha256 hashes raw working-tree bytes; normalized_sha256 additionally hashes UTF-8 text with LF line endings.",
+  "file_count": 310,
   "files": [
     {
+      "path": ".gitattributes",
+      "size": 154,
+      "sha256": "4eb829e617df9f5747737abebda5a48f7c9ad8b67a0077c7a2c2634cb54ac5d2",
+      "normalized_sha256": "4eb829e617df9f5747737abebda5a48f7c9ad8b67a0077c7a2c2634cb54ac5d2"
+    },
+    {
       "path": ".gitignore",
-      "size": 626,
-      "sha256": "d2c3b5d1e23a26fe5eef691bbad278e50b15490cbe145ba8b72aaf4adca9369d"
+      "size": 745,
+      "sha256": "0c295d6cba68b9cb5e38d84a55d4d2423991514710da9530d56f07e2a651b2b3",
+      "normalized_sha256": "95a089a6be37b44439a2342288f189894b0731db5c2813823b17d2265f17d810"
     },
     {
       "path": "AI_FIRST_MESSAGE_KO.md",
-      "size": 2117,
-      "sha256": "4eb818f442bea9d6ee3872965cffa867317115820554a66baf5876a151003a2c"
+      "size": 2050,
+      "sha256": "9b8f2591e9d0e775f239dda46e7d863ea2028d989d1b6a7dab855f1444c7942f",
+      "normalized_sha256": "798447a85d071f751c9725354077dc7f1c60102356f0f299857e89b45b4808e0"
     },
     {
       "path": "AI_SYSTEM_PROMPT_KO.md",
-      "size": 17298,
-      "sha256": "544e96d8bec04d4b11fa71b9653904b47b8ae0f3fc1cbd108a78e135b355b49c"
+      "size": 18566,
+      "sha256": "fb479addc8823d9787bb2ee6f3411ec4eb3efeb25b015cc7eeb5cbdb48caafd2",
+      "normalized_sha256": "f42b16bce6a4ac45c30c1379c6f6528ebc3800a9c5c29425a0af664cc0a45962"
     },
     {
       "path": "BUILD_ENVIRONMENT.md",
       "size": 3262,
-      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
+      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10",
+      "normalized_sha256": "016caf359d8ee4dcd5a8fecbed398acf448afb198f8e80f54faa4f85fbf17b2d"
     },
     {
       "path": "CURRENT_STATE.md",
-      "size": 15729,
-      "sha256": "872ed2ee26577401225674fe3ec618945c8d06342a118e83d472669c483fafda"
+      "size": 19467,
+      "sha256": "7b3125789da0b7f0c02e2ff2f281d814a993bf8490310ea335e11b819eb193cf",
+      "normalized_sha256": "0abe4eb3ac5199d92ed2174bb2e4266cd12e09adbde48ac666588a040dc49aea"
     },
     {
       "path": "GITHUB_SYNC_KO.md",
       "size": 1800,
-      "sha256": "09b7f99dcf12bb5c7b2ebb12d3769993f5e185527dc0de3bcbf029318337eb9c"
+      "sha256": "09b7f99dcf12bb5c7b2ebb12d3769993f5e185527dc0de3bcbf029318337eb9c",
+      "normalized_sha256": "4fabb25bc6dff835252a126bd7759813e2250adb7e3b07f64df6d26d2969bcb6"
     },
     {
       "path": "MANIFEST.json",
       "size": 463664,
-      "sha256": "e3436c7dd7d1a49f9f6ea232880e44ab1924819e77b2eac4e4f7e647b62f43cc"
+      "sha256": "e3436c7dd7d1a49f9f6ea232880e44ab1924819e77b2eac4e4f7e647b62f43cc",
+      "normalized_sha256": "afd64ffc5d9396cbc3ac005dddffdbcf01ffec8d16b4667ead4be571a4e435c0"
     },
     {
       "path": "PROJECT_HISTORY_KO.md",
-      "size": 18068,
-      "sha256": "587c70f6ca010e062a644ae3aced73a073ca39fc157d1e0204d7d9f49e7d4889"
+      "size": 25812,
+      "sha256": "d2e6e26ff5661df6d86ecf3e05dbfa933d66617bfd5b13a89b4869d8401a59db",
+      "normalized_sha256": "007f8d677b9a409ba420d739b680528a6598a3bfa65d440ebe49f3f67914a25f"
     },
     {
       "path": "README.md",
-      "size": 4928,
-      "sha256": "939a25bc3af6ba876a3f51135391f6fd25cbcf34151b3f7711a51e4c2b81c528"
+      "size": 6121,
+      "sha256": "8fc476aa7a712f9f88926773b9ba1a621b3c427a1b6640c2e246f133aa8615b7",
+      "normalized_sha256": "c8136826e88215d06a825388efaa491b8dc398d1c7c0b52108c1abc988b39e5c"
     },
     {
       "path": "START_HERE.md",
-      "size": 5262,
-      "sha256": "4591e949a32d6c2f7c73923ce76ff2ab017da17cd6139b42559d81f371a11f15"
+      "size": 6620,
+      "sha256": "1f21815c2e0fec0dc331ac7375ad6b1a0d32fa33d5d3b39f2511a4c3ace8f703",
+      "normalized_sha256": "64fbafb51598f6759a2c6caf4f6ee966b26ce7f1c40d271e11945f550824de34"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/activity-info.ppm",
@@ -77,12 +93,14 @@
     {
       "path": "build_snapshots/logiccube-ui-host/font5x7.h",
       "size": 2809,
-      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626"
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+      "normalized_sha256": "10ea8398a88f31b02517eda30461668d263a86ef6a3422130d98e46147cc84b0"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/hardware_config.h",
       "size": 1068,
-      "sha256": "f2d887a0a91de19d9299b368249603313c6ba4aabb04721d8a7cb525ef0d2ce0"
+      "sha256": "f2d887a0a91de19d9299b368249603313c6ba4aabb04721d8a7cb525ef0d2ce0",
+      "normalized_sha256": "fc99dc2fdf9cab7d8426b1d88948065729951db9166e067bae75c583b68b9d2b"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/home.ppm",
@@ -97,22 +115,26 @@
     {
       "path": "build_snapshots/logiccube-ui-host/text_primitives.h",
       "size": 756,
-      "sha256": "33b544a8bdb16be538d917bcae3fc6857bd7786c6ccc883c6b5e191d4c710dde"
+      "sha256": "33b544a8bdb16be538d917bcae3fc6857bd7786c6ccc883c6b5e191d4c710dde",
+      "normalized_sha256": "66dbc6411d231fd120c1516943d29733e9c6db5903a3fe7ea72a1385100a7baf"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/ui_host.cpp",
       "size": 7829,
-      "sha256": "ce69ef3fa9d27b091d1ef6aa393b6a1bb882584cc0b751d33af4e88204839624"
+      "sha256": "ce69ef3fa9d27b091d1ef6aa393b6a1bb882584cc0b751d33af4e88204839624",
+      "normalized_sha256": "21d51e5375c99b4f2057ea4dc60dd72a538bde7be56f0d9ceffd7290628ff90d"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/ui_screens.h",
       "size": 20672,
-      "sha256": "21aa9626c05f100792d49ebdb0a7d3c4b0d3f57560fb818135f1c1524180b41a"
+      "sha256": "21aa9626c05f100792d49ebdb0a7d3c4b0d3f57560fb818135f1c1524180b41a",
+      "normalized_sha256": "65d5356e3cb254e953bc3fe5b9ff202d366ca74f4eac1d95a667e3115e832714"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/ui_theme.h",
       "size": 1162,
-      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9"
+      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+      "normalized_sha256": "6dd157dcf8345d740b016379b6720bf68df940d745c1c04e05357467f7832882"
     },
     {
       "path": "build_snapshots/logiccube-ui-host/usb.ppm",
@@ -157,127 +179,346 @@
     {
       "path": "project/ATtiny85_Crypto_Module/ATtiny85_Crypto_Module.ino",
       "size": 3524,
-      "sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2"
+      "sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2",
+      "normalized_sha256": "4922d68ea782a657dd3d88e2fc04840645a6123ff81bbcb22d1be3b2ddb071f2"
     },
     {
       "path": "project/ATtiny85_IR_Module/ATtiny85_IR_Module.ino",
-      "size": 3024,
-      "sha256": "fab0f39e3ff7cdbf86787b63ed42607493dcf974642fa951a741338c4a54cd21"
+      "size": 9148,
+      "sha256": "cdb0851d7ee2c4f4b2d969b6bf452870aa91faa31d2715de2a6626bee4b8a2f1",
+      "normalized_sha256": "cdb0851d7ee2c4f4b2d969b6bf452870aa91faa31d2715de2a6626bee4b8a2f1"
     },
     {
       "path": "project/ATtiny85_IR_Receiver_Test/ATtiny85_IR_Receiver_Test.ino",
       "size": 928,
-      "sha256": "54f40512bf58863507ee3a497f68a1a0a6a8cbcd571048e726dd7cacffd0fed5"
+      "sha256": "54f40512bf58863507ee3a497f68a1a0a6a8cbcd571048e726dd7cacffd0fed5",
+      "normalized_sha256": "54f40512bf58863507ee3a497f68a1a0a6a8cbcd571048e726dd7cacffd0fed5"
     },
     {
       "path": "project/ATtiny85_Upload_Test/ATtiny85_Upload_Test.ino",
       "size": 370,
-      "sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7"
+      "sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7",
+      "normalized_sha256": "814e24ebf1e47383d0594c0852622f03c7bcba18187bb70cec3adeb92760d5c7"
     },
     {
       "path": "project/ATtiny85_WiFi_Module/ATtiny85_WiFi_Module.ino",
       "size": 2051,
-      "sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c"
+      "sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c",
+      "normalized_sha256": "fe66342292101d0566f1d79cc28bac6eb77b9382b52dd964e2aa70d5ddc3737c"
+    },
+    {
+      "path": "project/Arduino_UNO_IR_Burst_Diagnostic/Arduino_UNO_IR_Burst_Diagnostic.ino",
+      "size": 883,
+      "sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497",
+      "normalized_sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497"
     },
     {
       "path": "project/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
-      "size": 883,
-      "sha256": "cfe02201cb729c2a747c77713c5b96f8588140d435e4ad48e541302b90b0d497"
+      "size": 1024,
+      "sha256": "55732b9bfa3d0420414fc8ef0c02c0860f8c27d8c216a96393b9f39f1b1a2e1f",
+      "normalized_sha256": "55732b9bfa3d0420414fc8ef0c02c0860f8c27d8c216a96393b9f39f1b1a2e1f"
+    },
+    {
+      "path": "project/Arduino_UNO_RGB_Test/Arduino_UNO_RGB_Test.ino",
+      "size": 1750,
+      "sha256": "15d462bab2895aa0c8dabe6a5d4dbe1ae79a5ba4f21f9f5ee5fbfaa0272bc98d",
+      "normalized_sha256": "15d462bab2895aa0c8dabe6a5d4dbe1ae79a5ba4f21f9f5ee5fbfaa0272bc98d"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/ESP32_C5_WiFi_Module.ino",
+      "size": 17685,
+      "sha256": "dc773acbe7b0680d1892c90b7f58c97ce90b824904fcdcc4dee59bfc7a86ea7e",
+      "normalized_sha256": "ac644c0d6e3d8dca08d8c52333bc831e97e9992391f305451470be3327735412"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/NETWORK_FEATURES.md",
+      "size": 9929,
+      "sha256": "ad73563758f89d173e2ea91397fe76cc64bde9bfb701e149c870f86cdacd3c91",
+      "normalized_sha256": "e8b3b61a6a5726da65f792375487c65e570e9eec2841b99e09d517172370951d"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/SCAN_AP_USAGE.md",
+      "size": 5844,
+      "sha256": "aee6748339f65e886e62e171fe107e8aa7607aed0f31e80e7daaa6b5745ae6a0",
+      "normalized_sha256": "7c5f10622b00b5126f7a34714ac8939aff67418b6767be83d86fde5457805d8a"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/c5_i2c_slave_compat.c.disabled",
+      "size": 29952,
+      "sha256": "50cdea2207be7b41e61a0498a26d170f59893cb3b679690f7a8d81056e1d3130",
+      "normalized_sha256": "50cdea2207be7b41e61a0498a26d170f59893cb3b679690f7a8d81056e1d3130"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/c5_network.h",
+      "size": 19432,
+      "sha256": "90ae7b7ec0b067c361a91d231392e6bcbd393ba3546dd91108ca7e08a6dc3f4e",
+      "normalized_sha256": "7994ef0e139fa038192b85cd705998d2bf3f70135390b691ccd194f6590675d3"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/idf_slave_reference.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "project/ESP32_C5_WiFi_Module/wifi_module_protocol.h",
+      "size": 3853,
+      "sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+      "normalized_sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
+    },
+    {
+      "path": "project/ESP32_IR_LCD_Test/ESP32_IR_LCD_Test.ino",
+      "size": 8789,
+      "sha256": "cfaa4434de949fd9f155f8db069ee7979cf045a8fb600e9080a08e976796fcac",
+      "normalized_sha256": "cfaa4434de949fd9f155f8db069ee7979cf045a8fb600e9080a08e976796fcac"
+    },
+    {
+      "path": "project/ESP32_IR_LCD_Test/font5x7.h",
+      "size": 2809,
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+      "normalized_sha256": "10ea8398a88f31b02517eda30461668d263a86ef6a3422130d98e46147cc84b0"
     },
     {
       "path": "project/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
-      "size": 2538,
-      "sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
+      "size": 3563,
+      "sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f",
+      "normalized_sha256": "deff8557c8389df81847be0c86a0138dccfa99444c57e9050c7ad59c88218f0f"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube.kicad_sym",
+      "size": 13526,
+      "sha256": "a915e2f0f7ffe2e49adcb88972b25fd23cc3eef401bae249a6ab04c128f57bec",
+      "normalized_sha256": "e2f56712e8db5042098b349e1e03b1647b9758e8ef45c98c1a35c06102de01a8"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube.pretty/ESP32_S3_42P_DRAFT.kicad_mod",
+      "size": 4817,
+      "sha256": "4f922d9f5b617fbc585ff2a68d2107f10b2e7de49e9b4b3b5946a82ae8438ba5",
+      "normalized_sha256": "6ff65a987bdf4ba6113f830a4a20ed94e57b312ac5e259005f9cd428f66dc21c"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube.pretty/MG0425AF_4P_DRAFT.kicad_mod",
+      "size": 1075,
+      "sha256": "ededecdc468e4b6da2902a53ffc4c41787a57d9df0b8a1fb1ad8ab54afb49ba3",
+      "normalized_sha256": "4cd5961b463f3e3a0bda07069da38f5ef34319f367ad86ed7396021b6fec1529"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_pcb",
+      "size": 105325,
+      "sha256": "795fb5cb55d62cd9fe890d664191a1d0c13aefa1fb95f92daad02423951268f1",
+      "normalized_sha256": "5cc9258dd3387f95af9ba52ac400d8565b7c96997e85a35aac1c72cefaf7b7cf"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_pro",
+      "size": 16654,
+      "sha256": "0674835348fb59316a8e801f61a8ce92379ced81dc194e210e1a0339a486b8a9",
+      "normalized_sha256": "0674835348fb59316a8e801f61a8ce92379ced81dc194e210e1a0339a486b8a9"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.kicad_sch",
+      "size": 44059,
+      "sha256": "8bcdbd2fd6791751d9ffa0383445e8f9f1bd446216798b80bc6cb6c8d58a0021",
+      "normalized_sha256": "d4d1baef6038397e6933bc15b2caf8800b9eb6d3b06bbab69789adbe1473484c"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.net",
+      "size": 42978,
+      "sha256": "e94666bb530954ea1d057ee57d59382afccf9b5f689264b942f6590b5fe7a985",
+      "normalized_sha256": "c85dd2da64ee75162e42842d98005aeed4b7807ac700f07ad4107db5e6b2974d"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/LogicCube_Main_Carrier_DRAFT.pdf",
+      "size": 95926,
+      "sha256": "1a4960e8284e691be6d925463a820cf244da6b683a8222871da462c33b17da8d"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/README.md",
+      "size": 3247,
+      "sha256": "9b07392882ba5dc993329b75176861fe193df5eea8da468e2eed536106be4027",
+      "normalized_sha256": "9b07392882ba5dc993329b75176861fe193df5eea8da468e2eed536106be4027"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/board-preview.pdf",
+      "size": 46887,
+      "sha256": "f5cc3d6c5c359810d9c673a9946948734b024fd40f5644957f69037c01365cf5"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/board-preview.png",
+      "size": 24205,
+      "sha256": "dd7c6bb5463cde5dac52f4739ecc87a5e324dcc88347ce4fe80c5a3ed40f9df7"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/drc-report.txt",
+      "size": 13150,
+      "sha256": "d50db1199a874360872c0de59b141aaecbcd2a4588164a27f2de3bd3f80c721c",
+      "normalized_sha256": "a7822b16fe1e9059740796f7925f30747ea7c87b5ce1142e1c51a78dfedc7202"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/erc-report.txt",
+      "size": 357,
+      "sha256": "017337dd3b053172989a7825696991b6f4eb3f1aff51fa89c07cc145f80bbec7",
+      "normalized_sha256": "f79a516f05006fa40e186cf82285c5b3fa62819c5e52a957ffe776a0c1c944ba"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/fp-lib-table",
+      "size": 117,
+      "sha256": "83f9ffa2eac32a0015729e2c516a8f8aeb1ed4ee54af68d655b93d275d2cef5f",
+      "normalized_sha256": "1620df899eea4171573c93a9ec29af7a63502bf817848f411f16aba433b9a6dd"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/generate_board.py",
+      "size": 3139,
+      "sha256": "a49dc1b68c26f3036ae4894c878d59b638fb423353196721d4e918ce802ec669",
+      "normalized_sha256": "a49dc1b68c26f3036ae4894c878d59b638fb423353196721d4e918ce802ec669"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/generate_draft.py",
+      "size": 12321,
+      "sha256": "4a1fb83c9f5485a2c8ba14c4f74a4dac76c081d086750df435e9cdc618d3ceae",
+      "normalized_sha256": "4a1fb83c9f5485a2c8ba14c4f74a4dac76c081d086750df435e9cdc618d3ceae"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/schematic-preview.png",
+      "size": 76323,
+      "sha256": "a49d9637313dff3943c3be3d8b191ae54bd55f38d548731e6f95588491739c50"
+    },
+    {
+      "path": "project/LogicCube_PCB/design_draft/sym-lib-table",
+      "size": 121,
+      "sha256": "180a22c0133e800e8ab4b28968da2959cee9181c1502cfbd7dfdcf8a2ba19313",
+      "normalized_sha256": "7201d9d519afca97fbafe1e2f5b61694c18d154514f769c3a304e91a44fdbbc8"
     },
     {
       "path": "project/LogicCube_main/LogicCube_main.ino",
-      "size": 34534,
-      "sha256": "673203e2c27fccd0ba04448f47074c71518ae45985f8e8f910fe07f4c6f40829"
+      "size": 60113,
+      "sha256": "a6554c309240df12382eba0f1daebb933f4b4a89acf1d7b654d6ea4d8a132683",
+      "normalized_sha256": "fba8d25d224cfd48ed42dd3f10c1381e7f389bed17afc29b84c4fe0386b68834"
+    },
+    {
+      "path": "project/LogicCube_main/c5_network_control.h",
+      "size": 13754,
+      "sha256": "15534240246bdea1c106041d2383b6716d6eb6158c1f1a8f325707894fa6b129",
+      "normalized_sha256": "bdeca84680b484ca25b59c2ca224ac33ec19ac6a2f7e4a7c3b814680c4ac1f03"
     },
     {
       "path": "project/LogicCube_main/crypto_engine.h",
       "size": 8062,
-      "sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
+      "sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+      "normalized_sha256": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824"
     },
     {
       "path": "project/LogicCube_main/font5x7.h",
       "size": 2809,
-      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626"
+      "sha256": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+      "normalized_sha256": "10ea8398a88f31b02517eda30461668d263a86ef6a3422130d98e46147cc84b0"
     },
     {
       "path": "project/LogicCube_main/hardware_config.h",
-      "size": 2134,
-      "sha256": "2cd5062be931ce322bb397e1ec6b86de763f440aaf38a6f23d07d5ad9ca81967"
+      "size": 2614,
+      "sha256": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec",
+      "normalized_sha256": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec"
     },
     {
       "path": "project/LogicCube_main/ui_screens.h",
-      "size": 38669,
-      "sha256": "e5fa5b6b6d0667acfadab231aaec20c69575b984054d71d5bf7ac4921faad5f3"
+      "size": 54193,
+      "sha256": "7c134a6b04d104540f711dab01a976bc35b2b492dd0c03a9d1b4dc850250ab71",
+      "normalized_sha256": "35b7fbc68d023322f9a662fcc6c96aef716824905b2c390c8ec3fe6c2371da50"
     },
     {
       "path": "project/LogicCube_main/ui_theme.h",
       "size": 1162,
-      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9"
+      "sha256": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+      "normalized_sha256": "6dd157dcf8345d740b016379b6720bf68df940d745c1c04e05357467f7832882"
+    },
+    {
+      "path": "project/LogicCube_main/wifi_module_protocol.h",
+      "size": 3853,
+      "sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47",
+      "normalized_sha256": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
     },
     {
       "path": "project/circuit-diagrams/00-common-pogo-bus.md",
-      "size": 2969,
-      "sha256": "632e8f9ea83eed443984df7a608e367566ab3c55ad12ddd9b7938598db5dd211"
+      "size": 3688,
+      "sha256": "87f3a64ef38fb77e1f73955f56ecc7f48758315cd78fbca6c9abe305897d5c92",
+      "normalized_sha256": "d40ca87842856f4c0bfd76ebd00edd08e24b4032a40fc80431adadf3cb6eb258"
     },
     {
       "path": "project/circuit-diagrams/01-ir-module.md",
-      "size": 4674,
-      "sha256": "09f4d6dba2f4773fae0f8f89020be962a6325ac4feaaca91d676e7f59222c2ba"
+      "size": 4793,
+      "sha256": "0f5379164cc3a0988884c8bded673c4823eccdf69eb0f7fb4ffb3bdef02a4334",
+      "normalized_sha256": "c82895f8be38de615f72a770ad9c37d5965b2ec40c644e2d7c72ccedafc576e3"
     },
     {
       "path": "project/circuit-diagrams/02-crypto-module.md",
       "size": 5635,
-      "sha256": "077230c993a3de1c271a14caaa77bcab428c25082a862843c678fcd8694188a1"
+      "sha256": "077230c993a3de1c271a14caaa77bcab428c25082a862843c678fcd8694188a1",
+      "normalized_sha256": "3bce28161ebf80260ab2b0f3f458c120c87d210c209cb4cb4db6d2bee0206fbd"
     },
     {
       "path": "project/circuit-diagrams/03-attiny85-programming.md",
       "size": 2636,
-      "sha256": "4ddffc92a7895b601a978d50008987752d0825d69c562d542fe36de682bf9339"
+      "sha256": "4ddffc92a7895b601a978d50008987752d0825d69c562d542fe36de682bf9339",
+      "normalized_sha256": "4ddffc92a7895b601a978d50008987752d0825d69c562d542fe36de682bf9339"
     },
     {
       "path": "project/circuit-diagrams/04-main-module-physical-switch.md",
       "size": 3813,
-      "sha256": "8b4f306fb09554cf8becbe0abf9a3ff50969ffc7e3945724b7cfc6c555393c7a"
+      "sha256": "8b4f306fb09554cf8becbe0abf9a3ff50969ffc7e3945724b7cfc6c555393c7a",
+      "normalized_sha256": "0f581b7346512eb6fcff9f2e721127e5f7f566b93104d97ce353e0bb27be3bf1"
     },
     {
       "path": "project/circuit-diagrams/05-main-module-wiring-guide-ko.md",
       "size": 5350,
-      "sha256": "ee98db9bd5773776f625d7f54d1714f54c2ebc60b210ccb423ddebc1e294f829"
+      "sha256": "ee98db9bd5773776f625d7f54d1714f54c2ebc60b210ccb423ddebc1e294f829",
+      "normalized_sha256": "41d2b858ecea46ee3f912e2c0fce8fe8dca547ea987a9f89c16f1837430e53a3"
     },
     {
       "path": "project/circuit-diagrams/06-wifi-identity-module.md",
-      "size": 2280,
-      "sha256": "1df9f37662c475d66f5bc82f5e7c69a23eb146c9616f6b24377649d32c2afab4"
+      "size": 2744,
+      "sha256": "d883b9cf17ad32634460df66180782b9aabb81f26aafbca72e76d46abc8c02ac",
+      "normalized_sha256": "d883b9cf17ad32634460df66180782b9aabb81f26aafbca72e76d46abc8c02ac"
     },
     {
       "path": "project/circuit-diagrams/07-radio-module.md",
       "size": 5154,
-      "sha256": "1c1e15fbcd49266bffbd94785cd715307cacb3c29b2211c34bd6e095e57a8e77"
+      "sha256": "1c1e15fbcd49266bffbd94785cd715307cacb3c29b2211c34bd6e095e57a8e77",
+      "normalized_sha256": "ca98c2272d3efcd007b43e7978077c69671e2a76f30df7ae667d74c26f3d8c91"
     },
     {
       "path": "project/circuit-diagrams/08-battery-gauge.md",
-      "size": 1382,
-      "sha256": "91b6951c4b77ab13c5ba3ec71c263ffe8e1694aa349a4df2f2cdbc5303a926f3"
+      "size": 2150,
+      "sha256": "090c47b719c242c27ef41e25276e408b93391248b46d62ee741bd8b608d6fc33",
+      "normalized_sha256": "35a6521199e1513a9488cd1e6b70259ebc551e76f595183ef5c824cf91be73fa"
+    },
+    {
+      "path": "project/circuit-diagrams/09-gps-uart-module.md",
+      "size": 5871,
+      "sha256": "c9195f762480c3d3fba0e780e82e24c8c23bfdae992df3230d827256dd8d757a",
+      "normalized_sha256": "50f5048f40cf10b950217a2821c03a119069faa3d8d1730ac8a5602c0a528d99"
+    },
+    {
+      "path": "project/circuit-diagrams/10-current-main-and-c5.md",
+      "size": 2231,
+      "sha256": "328d79962dddc806b53fb57a4866c002f6a2406d0366ff90432a611b5be9b1da",
+      "normalized_sha256": "328d79962dddc806b53fb57a4866c002f6a2406d0366ff90432a611b5be9b1da"
     },
     {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
       "size": 1385,
-      "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b"
+      "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b",
+      "normalized_sha256": "408b8d01874c1883480fb7ddb53fbdf47028b671dd91ecdad185f5aa8b7897c6"
     },
     {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Two_Port_Physical_Switch_2026-09-11.tel",
       "size": 1561,
-      "sha256": "a9221232397f6434d7b014dfdf408fad129d39bc8c13dfb763fca93d6f00fd31"
+      "sha256": "a9221232397f6434d7b014dfdf408fad129d39bc8c13dfb763fca93d6f00fd31",
+      "normalized_sha256": "ffa13710e9cf4821de848f24aea85ff3182df04d11a339f010bf35fad81c389c"
     },
     {
       "path": "project/circuit-diagrams/README.md",
-      "size": 3235,
-      "sha256": "916410be40eba4cc8145eacd66c07381edb319f25cc97efccaae9f4ba6fe16b1"
+      "size": 3791,
+      "sha256": "7f23600226fd20ac6568a8e3e1d4f674efb148e434efe46c419acde5359934c0",
+      "normalized_sha256": "7f74f3fc9370240343a7b57684d94755860c7e02389394519bb6a5e07f1d4747"
     },
     {
       "path": "project/design/ir-module-pogo-schematic.png",
@@ -287,12 +528,14 @@
     {
       "path": "project/design/ir-module-pogo-schematic.svg",
       "size": 10009,
-      "sha256": "b8d3a7464f69288793a290e7b611998467625749595281910b2e9f4141423cbc"
+      "sha256": "b8d3a7464f69288793a290e7b611998467625749595281910b2e9f4141423cbc",
+      "normalized_sha256": "b8d3a7464f69288793a290e7b611998467625749595281910b2e9f4141423cbc"
     },
     {
       "path": "project/design/logiccube-ui.json",
       "size": 672,
-      "sha256": "418efddb6989573fdb915b97ec4919b4227444838699bdbb1234b6e18a549772"
+      "sha256": "418efddb6989573fdb915b97ec4919b4227444838699bdbb1234b6e18a549772",
+      "normalized_sha256": "418efddb6989573fdb915b97ec4919b4227444838699bdbb1234b6e18a549772"
     },
     {
       "path": "project/design/main-module-physical-switch-wiring-ko.png",
@@ -302,67 +545,86 @@
     {
       "path": "project/design/main-module-physical-switch-wiring-ko.svg",
       "size": 10123,
-      "sha256": "f4fdac8a266e9886bbbcc7a74a583618b9de7f47fce31d8ab1e45d3c465fc639"
+      "sha256": "f4fdac8a266e9886bbbcc7a74a583618b9de7f47fce31d8ab1e45d3c465fc639",
+      "normalized_sha256": "d016fc7f60f75747d5be126189d5c92e3a18281ee06568014699c515f9c0cdc4"
     },
     {
       "path": "project/docs/browser-preview-editor-spec.md",
       "size": 16109,
-      "sha256": "e46de35c6b8bed921e6ad1761b2afe1ca4cc657158b497ad16214719b2f18dea"
+      "sha256": "e46de35c6b8bed921e6ad1761b2afe1ca4cc657158b497ad16214719b2f18dea",
+      "normalized_sha256": "82eb37ff63c2e0aa945aed30cf7300eb5f77a659c589e57402593fffd9dd86c9"
     },
     {
       "path": "project/docs/crypto-module-programming.md",
       "size": 4621,
-      "sha256": "4ac66de0b07555fddac64c91f48f0a465c4cd98b8094e2a6e10cb8afaee350dd"
+      "sha256": "4ac66de0b07555fddac64c91f48f0a465c4cd98b8094e2a6e10cb8afaee350dd",
+      "normalized_sha256": "8b74c0275ee54f9420580595e34245d966483deffb0dcc3e7f017e5039e8b195"
     },
     {
       "path": "project/docs/handoff/AI_FIRST_MESSAGE_KO.md",
-      "size": 2117,
-      "sha256": "4eb818f442bea9d6ee3872965cffa867317115820554a66baf5876a151003a2c"
+      "size": 2050,
+      "sha256": "9b8f2591e9d0e775f239dda46e7d863ea2028d989d1b6a7dab855f1444c7942f",
+      "normalized_sha256": "798447a85d071f751c9725354077dc7f1c60102356f0f299857e89b45b4808e0"
     },
     {
       "path": "project/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
-      "size": 17298,
-      "sha256": "544e96d8bec04d4b11fa71b9653904b47b8ae0f3fc1cbd108a78e135b355b49c"
+      "size": 18575,
+      "sha256": "04eb862fca038261822f638aee2694f5073169c01025f71a1b4ec6064ceeb4bc",
+      "normalized_sha256": "04acf06b9970ca376a0289d457fcdc80833ca9d54cc96050a9d93fb49398778f"
     },
     {
       "path": "project/docs/handoff/BUILD_ENVIRONMENT.md",
       "size": 3262,
-      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10"
+      "sha256": "318b32160477236af4731bc567a008b8fb6c543c78a2d3d3ba773098dbdb4f10",
+      "normalized_sha256": "016caf359d8ee4dcd5a8fecbed398acf448afb198f8e80f54faa4f85fbf17b2d"
     },
     {
       "path": "project/docs/handoff/CURRENT_STATE.md",
-      "size": 15729,
-      "sha256": "872ed2ee26577401225674fe3ec618945c8d06342a118e83d472669c483fafda"
+      "size": 19476,
+      "sha256": "2e367e2147b00ccae1562cb695144f59532e962ed0ed1f1aa7658b17ae23e104",
+      "normalized_sha256": "2ae83f0dad0747d002b969967c74a8527b463196576ee0e2c650e0c241839c78"
     },
     {
       "path": "project/docs/handoff/START_HERE.md",
-      "size": 5262,
-      "sha256": "4591e949a32d6c2f7c73923ce76ff2ab017da17cd6139b42559d81f371a11f15"
+      "size": 6248,
+      "sha256": "e3a14c01ae71cc7a7cb8ab4de4f93d92f7432cc8c74af55eaa22509df2afe020",
+      "normalized_sha256": "36428dc76f881726c58f9e4df44cf1de35aef8887c79f8630c769a329463b889"
     },
     {
       "path": "project/docs/ir-module-pogo-wiring.md",
       "size": 2514,
-      "sha256": "ce70659a1fb40b9bddfbd4ddcfb7f4c68d8dc3c969c2ded3326433cf97b33b5f"
+      "sha256": "ce70659a1fb40b9bddfbd4ddcfb7f4c68d8dc3c969c2ded3326433cf97b33b5f",
+      "normalized_sha256": "ce70659a1fb40b9bddfbd4ddcfb7f4c68d8dc3c969c2ded3326433cf97b33b5f"
     },
     {
       "path": "project/docs/ir-module-programming.md",
-      "size": 3423,
-      "sha256": "1a7067c4b12ae06d0d28058a8ef71eb719c68510ee6685ead38aa41f6bad861d"
+      "size": 4418,
+      "sha256": "60ae235754e1930f4d4ff0d6250321bdb8f6293cc8175583170f5f24d87eebc3",
+      "normalized_sha256": "a3360fb9c568eb4115dcd6d823f3ceb7df96835807a419de377aed71446deec3"
+    },
+    {
+      "path": "project/docs/ir-record-replay-notes.md",
+      "size": 2018,
+      "sha256": "635c4134cb5be5594046c0249efe43c8f6c6d4fee1604fbb8edaf9f79b70b57b",
+      "normalized_sha256": "635c4134cb5be5594046c0249efe43c8f6c6d4fee1604fbb8edaf9f79b70b57b"
     },
     {
       "path": "project/docs/ir-submodule-breadboard.md",
       "size": 2577,
-      "sha256": "ea4af8f568354b93009beee8056eaf604643516c1fcd92d532a6ac291f70c769"
+      "sha256": "ea4af8f568354b93009beee8056eaf604643516c1fcd92d532a6ac291f70c769",
+      "normalized_sha256": "ea4af8f568354b93009beee8056eaf604643516c1fcd92d532a6ac291f70c769"
     },
     {
       "path": "project/docs/module-bus-protocol.md",
       "size": 3125,
-      "sha256": "8f8988433e2cdde1ac8edc15e0b3d8bb6c366fb0683f82db61018676cd52b7dd"
+      "sha256": "8f8988433e2cdde1ac8edc15e0b3d8bb6c366fb0683f82db61018676cd52b7dd",
+      "normalized_sha256": "ba0e1102c75cef73bf9512206e3f1822b4d114d0f2b36f61273d63057d5a3463"
     },
     {
       "path": "project/docs/ui-redesign.md",
       "size": 6467,
-      "sha256": "f6f0288964a0c4449bbec033a426e1b20e34f137b73566b38bb1a879376b189b"
+      "sha256": "f6f0288964a0c4449bbec033a426e1b20e34f137b73566b38bb1a879376b189b",
+      "normalized_sha256": "e44d709b201e756a4d4b5740527b942790fef3c7af97f31f2a6c9e5c30207ce6"
     },
     {
       "path": "project/easyeda/MainModule.eprj2",
@@ -371,83 +633,99 @@
     },
     {
       "path": "project/easyeda/README.md",
-      "size": 696,
-      "sha256": "db12ff2588deb9f9d7466b30b7441800ce363848b63b7b519e63d40f228f4c8d"
+      "size": 1062,
+      "sha256": "eaaa6e7c8c9f1107436687d57af5b4858232f9b3fed5594edc8eff7882905235",
+      "normalized_sha256": "9dd679f824925d0160d07e3efa4e6d567890eb254e7ec4485e0d028d12da95b0"
     },
     {
       "path": "project/libraries/TinyWireS/.gitattributes",
       "size": 32,
-      "sha256": "99ecbf67ae7c6b0796d14372d73c6b1b660b9c677dd68a3121fa5fbe23c84610"
+      "sha256": "99ecbf67ae7c6b0796d14372d73c6b1b660b9c677dd68a3121fa5fbe23c84610",
+      "normalized_sha256": "99ecbf67ae7c6b0796d14372d73c6b1b660b9c677dd68a3121fa5fbe23c84610"
     },
     {
       "path": "project/libraries/TinyWireS/.gitignore",
       "size": 549,
-      "sha256": "bcca0a31614220fe039508ce962267bd92f9796c19c7bdb56c6379a736fb29e0"
+      "sha256": "bcca0a31614220fe039508ce962267bd92f9796c19c7bdb56c6379a736fb29e0",
+      "normalized_sha256": "bcca0a31614220fe039508ce962267bd92f9796c19c7bdb56c6379a736fb29e0"
     },
     {
       "path": "project/libraries/TinyWireS/README.md",
       "size": 3609,
-      "sha256": "375e74fdcb31426dbf640f32cf525b63ea9c6ca5f9b5d70f53f549bd409a6e52"
+      "sha256": "375e74fdcb31426dbf640f32cf525b63ea9c6ca5f9b5d70f53f549bd409a6e52",
+      "normalized_sha256": "375e74fdcb31426dbf640f32cf525b63ea9c6ca5f9b5d70f53f549bd409a6e52"
     },
     {
       "path": "project/libraries/TinyWireS/TinyWireS.cpp",
       "size": 3405,
-      "sha256": "2fe449e1817cd09ea3aad34b85ad155c66b143079c47b2f51a45deaf6bb13301"
+      "sha256": "2fe449e1817cd09ea3aad34b85ad155c66b143079c47b2f51a45deaf6bb13301",
+      "normalized_sha256": "2fe449e1817cd09ea3aad34b85ad155c66b143079c47b2f51a45deaf6bb13301"
     },
     {
       "path": "project/libraries/TinyWireS/TinyWireS.h",
       "size": 2831,
-      "sha256": "ca3e52ac4ac19f75606acc6fbae212d69f061ef03bebbc0a159eca4db3bf2f62"
+      "sha256": "ca3e52ac4ac19f75606acc6fbae212d69f061ef03bebbc0a159eca4db3bf2f62",
+      "normalized_sha256": "ca3e52ac4ac19f75606acc6fbae212d69f061ef03bebbc0a159eca4db3bf2f62"
     },
     {
       "path": "project/libraries/TinyWireS/examples/TinyWireS_example/ATtiny84A_Slave/ATtiny84A_Slave.ino",
       "size": 3221,
-      "sha256": "5e15e5167b7e0f114a4a9d273d507a9daa85948b9492d26f2999b8a0b5d2ce6e"
+      "sha256": "5e15e5167b7e0f114a4a9d273d507a9daa85948b9492d26f2999b8a0b5d2ce6e",
+      "normalized_sha256": "5e15e5167b7e0f114a4a9d273d507a9daa85948b9492d26f2999b8a0b5d2ce6e"
     },
     {
       "path": "project/libraries/TinyWireS/examples/TinyWireS_example/Arduino_Uno_Master/Arduino_Uno_Master.ino",
       "size": 4184,
-      "sha256": "5f7a9b980a05f211a318baadfc01bb8fb0303f1dc70141944d8cb7f3090d63ac"
+      "sha256": "5f7a9b980a05f211a318baadfc01bb8fb0303f1dc70141944d8cb7f3090d63ac",
+      "normalized_sha256": "5f7a9b980a05f211a318baadfc01bb8fb0303f1dc70141944d8cb7f3090d63ac"
     },
     {
       "path": "project/libraries/TinyWireS/extras/License.txt",
       "size": 1313,
-      "sha256": "679c83035b90ccb00d18bd7929c715bf848519b76abd9c71afdb7ebed137e815"
+      "sha256": "679c83035b90ccb00d18bd7929c715bf848519b76abd9c71afdb7ebed137e815",
+      "normalized_sha256": "679c83035b90ccb00d18bd7929c715bf848519b76abd9c71afdb7ebed137e815"
     },
     {
       "path": "project/libraries/TinyWireS/keywords.txt",
       "size": 804,
-      "sha256": "e826d2660a551cd58d57b33fed6b3f433dd263197aef09370380bcd3c136d402"
+      "sha256": "e826d2660a551cd58d57b33fed6b3f433dd263197aef09370380bcd3c136d402",
+      "normalized_sha256": "e826d2660a551cd58d57b33fed6b3f433dd263197aef09370380bcd3c136d402"
     },
     {
       "path": "project/libraries/TinyWireS/library.json",
       "size": 421,
-      "sha256": "c312a7849d40e534c0d0bff03f33d0b92790763147464c1432c4641fab3ee4a9"
+      "sha256": "c312a7849d40e534c0d0bff03f33d0b92790763147464c1432c4641fab3ee4a9",
+      "normalized_sha256": "c312a7849d40e534c0d0bff03f33d0b92790763147464c1432c4641fab3ee4a9"
     },
     {
       "path": "project/libraries/TinyWireS/library.properties",
       "size": 246,
-      "sha256": "d2d69eb4f5403cf0aeb56d381b368a5ed4e070f47eca063d3b4c6a2ecee40870"
+      "sha256": "d2d69eb4f5403cf0aeb56d381b368a5ed4e070f47eca063d3b4c6a2ecee40870",
+      "normalized_sha256": "d2d69eb4f5403cf0aeb56d381b368a5ed4e070f47eca063d3b4c6a2ecee40870"
     },
     {
       "path": "project/libraries/TinyWireS/utility/USI_TWI_Slave.c",
       "size": 10876,
-      "sha256": "c3dfc781a65db3d753774ac2b2e485fc8233f61aefeb524e892b950ddb1c8b4f"
+      "sha256": "c3dfc781a65db3d753774ac2b2e485fc8233f61aefeb524e892b950ddb1c8b4f",
+      "normalized_sha256": "c3dfc781a65db3d753774ac2b2e485fc8233f61aefeb524e892b950ddb1c8b4f"
     },
     {
       "path": "project/libraries/TinyWireS/utility/USI_TWI_Slave.h",
       "size": 2626,
-      "sha256": "416e77fe64d38ae1c7b12b27e19f67ddaef3095f0a9f2293d9c746feb87d71d0"
+      "sha256": "416e77fe64d38ae1c7b12b27e19f67ddaef3095f0a9f2293d9c746feb87d71d0",
+      "normalized_sha256": "416e77fe64d38ae1c7b12b27e19f67ddaef3095f0a9f2293d9c746feb87d71d0"
     },
     {
       "path": "project/output/diagnostics/inspect_video.cjs",
       "size": 1957,
-      "sha256": "c64abfed42f9b9a50940194bde6c06826dc3a8184caa06a4ccb68c4a1b4d99c1"
+      "sha256": "c64abfed42f9b9a50940194bde6c06826dc3a8184caa06a4ccb68c4a1b4d99c1",
+      "normalized_sha256": "6ac8706da84819f8f83ec1421540f1ab456a81f9aebf9ce3fa4652a951086e2f"
     },
     {
       "path": "project/output/diagnostics/verify_link.py",
       "size": 3217,
-      "sha256": "a738db0c1179b6f58c8be69c2e62307c826e7dd3f469560386a9a3e8abccb8a0"
+      "sha256": "a738db0c1179b6f58c8be69c2e62307c826e7dd3f469560386a9a3e8abccb8a0",
+      "normalized_sha256": "14f4adca9a7ccf47428ba3a2dbb2edf63c1825b81a48488bce2ce4b071fce250"
     },
     {
       "path": "project/output/diagnostics/video-contact-sheet.png",
@@ -492,97 +770,117 @@
     {
       "path": "project/output/module-integration/battery-v46-verification.json",
       "size": 1570,
-      "sha256": "bc2cdc484e72b239e8d50926ce24dfc3c6294c58ad7f13affdadc2e1db52c38f"
+      "sha256": "bc2cdc484e72b239e8d50926ce24dfc3c6294c58ad7f13affdadc2e1db52c38f",
+      "normalized_sha256": "ec2e36ad16b3a31d96327a5feabb2ffc2cfec1ddf108157ea453886d2abe1f62"
     },
     {
       "path": "project/output/module-integration/crypto-v45-verification.json",
       "size": 1575,
-      "sha256": "2bf0f9a6709a21cdee4f4bfc8e9694ff44214c510287b0f5e8b3923087d76e00"
+      "sha256": "2bf0f9a6709a21cdee4f4bfc8e9694ff44214c510287b0f5e8b3923087d76e00",
+      "normalized_sha256": "10140056c898da0de9de7667bc64f7a1c79e114e102b6b98228197bba7ff9a41"
     },
     {
       "path": "project/output/module-integration/deferred-display-v465-verification.json",
       "size": 1556,
-      "sha256": "a7231ddabdc9b6c5989342099ca426f8c34282d19a89423e878815ce1eb84552"
+      "sha256": "a7231ddabdc9b6c5989342099ca426f8c34282d19a89423e878815ce1eb84552",
+      "normalized_sha256": "480de8a47f5600b458c62b2a87bd8c94aabd608ca6f3628dad0f407e6c731ef6"
     },
     {
       "path": "project/output/module-integration/display-recovery-v463-verification.json",
       "size": 1739,
-      "sha256": "dfdc98a9358f88688ffe15ad50a16530f9c238624bcfa5857da11446f58a3dac"
+      "sha256": "dfdc98a9358f88688ffe15ad50a16530f9c238624bcfa5857da11446f58a3dac",
+      "normalized_sha256": "daedd3e0a04726d1fbbe71165f5223069f5c74022a31710314b92c153de97c39"
     },
     {
       "path": "project/output/module-integration/hotplug-settle-v464-verification.json",
       "size": 1375,
-      "sha256": "49014746c2e226de1cf47daa975e187dae359860152c42113b4b8ca44de72aa5"
+      "sha256": "49014746c2e226de1cf47daa975e187dae359860152c42113b4b8ca44de72aa5",
+      "normalized_sha256": "31be1bacefdd592431adbf14c798bd4b74daa57075163d0954d18e809921a065"
     },
     {
       "path": "project/output/module-integration/hotplug-v462-verification.json",
       "size": 1350,
-      "sha256": "248538872b8549183bb7ad24bda1d52512e9756b904ee1477714d436f4a8fd9e"
+      "sha256": "248538872b8549183bb7ad24bda1d52512e9756b904ee1477714d436f4a8fd9e",
+      "normalized_sha256": "74afa4ec9c730dc252cc2a2fa7dde8e93e7750bd0d101487cfc0394cc3df3076"
     },
     {
       "path": "project/output/module-integration/module-stability-v461-verification.json",
       "size": 1285,
-      "sha256": "3b693259cbc42892d5266f0b4de7af04a51d30878a7fb0e57521a77249467d7c"
+      "sha256": "3b693259cbc42892d5266f0b4de7af04a51d30878a7fb0e57521a77249467d7c",
+      "normalized_sha256": "f515f6d7f0746814ac905b4d5f365b0ba653bc2e446b4e42d7fe6da5f7c13fa7"
     },
     {
       "path": "project/output/module-integration/verification.json",
       "size": 3036,
-      "sha256": "40d480dde8cbe7a325a241191b85e0267107f241c4901c38bf1fd6d293207f22"
+      "sha256": "40d480dde8cbe7a325a241191b85e0267107f241c4901c38bf1fd6d293207f22",
+      "normalized_sha256": "0615f8bc65ea3f58cb6ce2e51c6392cf1526ba1da38f365ec8d6900fbb06e4d4"
     },
     {
       "path": "project/output/ui-redesign/activity-info.png",
-      "size": 3268,
-      "sha256": "328885b2200c1c24a585b8bc35556051d910d3c2337a7a4b4fb5926ef4a0757b"
+      "size": 3323,
+      "sha256": "90be8e9f0198b57673b82555ab6d5f97f1b3ef37fe77bad2b69fa9866d2b2d3a"
     },
     {
       "path": "project/output/ui-redesign/ble-detail-long.png",
-      "size": 3024,
-      "sha256": "3e0288231ec65c3e480fb3a00eeec3c4f156d00cc7798b17f19904ec259af802"
+      "size": 3109,
+      "sha256": "3d0663dc491ec8db1081e707e15ea2d5bae66eb886da3ec2790b0b8fb20545b3"
     },
     {
       "path": "project/output/ui-redesign/ble.png",
-      "size": 4247,
-      "sha256": "b33f960114b9339ac3dd9e2e83e7c0733e4563ead3c23f1d435c92a4844da09c"
+      "size": 4333,
+      "sha256": "94b49c2bf3d2d8a629d7e8e4f3a4fb3cdf2e005bf936d2d9ee4bea5049be5b78"
     },
     {
       "path": "project/output/ui-redesign/board-info.png",
-      "size": 4019,
-      "sha256": "0a75745dd83a87a33208d3d52325bcfb88a396937496ba55045a3c681f7a5eb3"
+      "size": 4196,
+      "sha256": "01b486e3e9a9da8f4b6b7788540165f7de1f694b90dd8436a2afc0dc66e22947"
     },
     {
       "path": "project/output/ui-redesign/build-verification-v4.1.json",
       "size": 1198,
-      "sha256": "e21f6660c55b2afc695d240008eac11f78876121fcce223a05b322240c519396"
+      "sha256": "e21f6660c55b2afc695d240008eac11f78876121fcce223a05b322240c519396",
+      "normalized_sha256": "6117887b8b283e280607dc17fe0cc7223bc7ceeb63c88c069252258a4f83ecf3"
     },
     {
       "path": "project/output/ui-redesign/build-verification.json",
       "size": 1150,
-      "sha256": "a40ca57a0899806633637394d66fc1dd40b4d8611939a9f90c693a3060d14ef2"
+      "sha256": "a40ca57a0899806633637394d66fc1dd40b4d8611939a9f90c693a3060d14ef2",
+      "normalized_sha256": "630836417d15bc7c2948e7b7cf868f12f995b06f84d47932a6bb9ffa8b535559"
     },
     {
       "path": "project/output/ui-redesign/crypto-input.png",
-      "size": 3518,
-      "sha256": "74f4c62de557e539165a19f72b38328fcbf905738c26f496b42c85eb322b7623"
+      "size": 3599,
+      "sha256": "2a84a10c3aed045b18d470ef7429c2a7559304f445fc5e89685077b6149a0338"
     },
     {
       "path": "project/output/ui-redesign/crypto-key.png",
-      "size": 3044,
-      "sha256": "e391412dbe61370c18dccc6b072e235888ed81b8657ffa5ec0695f4f5851457e"
+      "size": 3125,
+      "sha256": "a0f3300d141be085e5c2915ad242d63fd14d00f31541ce323af81da8b1f3b4aa"
     },
     {
       "path": "project/output/ui-redesign/crypto-result.png",
-      "size": 3587,
-      "sha256": "9991df41ba6585dd41785888e773c1d3c1dc9742e1306f729da8196b9ff805db"
+      "size": 3671,
+      "sha256": "f26c4d53a73adcbf957fb7e0081fb705564902f8168e1c1dfa56781e28a14bb1"
+    },
+    {
+      "path": "project/output/ui-redesign/gps-dashboard.png",
+      "size": 4172,
+      "sha256": "0595f7bb5b4950b6fa8bfd5a620edb81f240a11a7feee036a655c513cde64123"
+    },
+    {
+      "path": "project/output/ui-redesign/gps-lesson.png",
+      "size": 4150,
+      "sha256": "2d4198f9bebcb4487475fb4fae558bd95af10e51fdf5dbcb4d7cdd6bf1b9037e"
     },
     {
       "path": "project/output/ui-redesign/home-wifi.png",
-      "size": 4215,
-      "sha256": "dfed44ef9e72fb22f352e0b15508a34c6becd1894865187dd36fcdd26b08ca35"
+      "size": 4286,
+      "sha256": "1d517e786cdf661221f11ce7b12d48c5add8f9bad41a3f5a0f01e8de4c9282a2"
     },
     {
       "path": "project/output/ui-redesign/home.png",
-      "size": 4308,
-      "sha256": "5043a7b750d33eafa48e6827186a10cdc4d4510e2e13b09f0b573bbe750d5f7d"
+      "size": 4378,
+      "sha256": "254e6f51bf06d3020480a7cb14b9a4ed23d5414771c0771fef942bae853c5682"
     },
     {
       "path": "project/output/ui-redesign/modules-crypto-result.png",
@@ -591,23 +889,28 @@
     },
     {
       "path": "project/output/ui-redesign/modules-crypto.png",
-      "size": 3646,
-      "sha256": "7c89c787ebb9f2ae9d5aabc8491e74eb6b68f53996e5ae716d7525b1cb874c05"
+      "size": 3731,
+      "sha256": "0eca62765609e217e3a7bc64c45e0e8ac89da113fcd39ff4f5efb2701e6bc724"
     },
     {
       "path": "project/output/ui-redesign/modules-empty.png",
-      "size": 3358,
-      "sha256": "e968b1431a66a2400d2245e191d3a26a6c10d707e451e59c3266479e9d44ff7f"
+      "size": 3491,
+      "sha256": "cb3d0c8b77e473119d2a07b3203c6e137c734bdeff3094b9f3595886aee4cbb2"
+    },
+    {
+      "path": "project/output/ui-redesign/modules-gps.png",
+      "size": 3849,
+      "sha256": "d570d4476a4df75aaeb1f560b3d1415b7209308fc2b5c76036746b513d7b4ab2"
     },
     {
       "path": "project/output/ui-redesign/modules-ir.png",
-      "size": 3386,
-      "sha256": "2ee3768710dab4e728faf4f3039c45cce320edd6cd831493623cc72230c347c0"
+      "size": 3745,
+      "sha256": "aa1e9760ecd6c33ee3bcd53b6568c3eb5e8a78887be1427c8a9b4d1a70939a90"
     },
     {
       "path": "project/output/ui-redesign/modules-wifi.png",
-      "size": 3564,
-      "sha256": "53a18d1bd09aa8f73ca867d8c5d716608d3e9a869450fc236c6b3a4ab72e2ce2"
+      "size": 3649,
+      "sha256": "7da32f0535a21c7e86006f77dcffa6a8d565f48128bf9e26997ef7d688205c80"
     },
     {
       "path": "project/output/ui-redesign/modules.png",
@@ -616,173 +919,198 @@
     },
     {
       "path": "project/output/ui-redesign/ui-contact-sheet.png",
-      "size": 20182,
-      "sha256": "85889f445446591f3cd24d8a9b59aa46799658bfd78e48c154bdce7e09469bd4"
+      "size": 20414,
+      "sha256": "dd19f729df75afae642f0534f0bc4601bc09f4924bb6d0dc664ee508ecfa8c8a"
     },
     {
       "path": "project/output/ui-redesign/usb.png",
-      "size": 3338,
-      "sha256": "9a837e7f5c9ea83cb468d50dbca35b961612a9192af0cc49a2ffeea47d44b980"
+      "size": 3419,
+      "sha256": "a412328ce3417a7405a584418032deb58d1446cbb7663df9a5f9225086edb0c8"
     },
     {
       "path": "project/output/ui-redesign/wifi-busy.png",
-      "size": 2565,
-      "sha256": "38b28d4f509a85cb7e5425b1b4b4b73cd9b549b763ed3e4556428ff325b53561"
+      "size": 2649,
+      "sha256": "c534d6943c145cf16658c894071b1fbdc875910702650385b63c967a7d7b0de6"
     },
     {
       "path": "project/output/ui-redesign/wifi-detail.png",
-      "size": 3550,
-      "sha256": "2627f4aefa34b7e3e5e666c3eaf740ebcb36f8131c8884a6a760f80e254fe901"
+      "size": 3638,
+      "sha256": "0bc325451eac37167fbd224d0c6db46c71b33ce5ab3ae238f074224e90ad8e8c"
     },
     {
       "path": "project/output/ui-redesign/wifi-empty.png",
-      "size": 2461,
-      "sha256": "f0118381bac5d08dd97181b3b8c118dba76e293c1907df6f04757fd15a6649d6"
+      "size": 2545,
+      "sha256": "f2051ae2c37dfb19dda6108c88445138ba289c137a3d9246883342365e81f70d"
     },
     {
       "path": "project/output/ui-redesign/wifi-error.png",
-      "size": 2407,
-      "sha256": "8900f2550a475a412a2308559e7ae04b6185f2615197dca1c7670aee0ee7c576"
+      "size": 2490,
+      "sha256": "6511460e6e9e4e6bc79f5ed61effd43f6e85da8096f09f8ddea8fd3136429615"
     },
     {
       "path": "project/output/ui-redesign/wifi-idle.png",
-      "size": 2464,
-      "sha256": "6232744c090b25bc46d981d78562e4aea755b1cf9b260050a68fc2fc7e4ba660"
+      "size": 2547,
+      "sha256": "42b309245fb7c27e02d6a2c865c682d53f044e3c91731066e7fdb92140f65b53"
     },
     {
       "path": "project/output/ui-redesign/wifi-page2.png",
-      "size": 3995,
-      "sha256": "3d68464bd7b56b127955fa349a7d34d8fb496e79022183568e26290667c7b0a5"
+      "size": 4084,
+      "sha256": "66731dfbbc7ccfef0ef19736c3bba104b59038c4790e552d9d1cde5dfdf1bebf"
     },
     {
       "path": "project/output/ui-redesign/wifi.png",
-      "size": 3897,
-      "sha256": "63e2d8484921d9177180f1f35269e270534c553e337ce0373226e57bd83e2e65"
+      "size": 3984,
+      "sha256": "1c6a3a654192f529598a004e584c3576c1b491df547c2c2e855411028e8a1c01"
     },
     {
       "path": "project/preview-editor/README.md",
       "size": 4168,
-      "sha256": "1f36e9a2ce683cb2a6ab34ceedf68475c323714d93928f8db646d97121902217"
+      "sha256": "1f36e9a2ce683cb2a6ab34ceedf68475c323714d93928f8db646d97121902217",
+      "normalized_sha256": "3497db98587cb62e4b9fe9099c465551c2d43b82949cf1f39f746732535725fd"
     },
     {
       "path": "project/preview-editor/generated/font.json",
       "size": 1118,
-      "sha256": "a91a38a0e1b891698442d83d37887a17ccc5b0301766d5612ff8d12fbdbd8871"
+      "sha256": "a91a38a0e1b891698442d83d37887a17ccc5b0301766d5612ff8d12fbdbd8871",
+      "normalized_sha256": "92e4382eab65ac677b873fc8d7eb3d305354ee40a20c9fbb416ccfcec35d5b0a"
     },
     {
       "path": "project/preview-editor/index.html",
       "size": 8084,
-      "sha256": "e0a635702dbe64656386180bcb2cff6ec7283e5ef93c464b76004b4f75b3e51d"
+      "sha256": "e0a635702dbe64656386180bcb2cff6ec7283e5ef93c464b76004b4f75b3e51d",
+      "normalized_sha256": "2677b9d16c6d28e6c962ee5b3f98c97b5990ae4542ec39ea64d9fc7535acc650"
     },
     {
       "path": "project/preview-editor/package.json",
       "size": 196,
-      "sha256": "9dcbf69631d92aaaefc09eae36b36d37d11c8b20e4baba63ab6ba06a26dd9c21"
+      "sha256": "9dcbf69631d92aaaefc09eae36b36d37d11c8b20e4baba63ab6ba06a26dd9c21",
+      "normalized_sha256": "324cb461345bfdee5713b90420ad16fa226b01551661dee405d26e7688399375"
     },
     {
       "path": "project/preview-editor/src/app.js",
       "size": 20466,
-      "sha256": "7b7c6fae43610b0b5a4b290607b1893f73ef8dcaf9e501db98141b54ed0ee670"
+      "sha256": "7b7c6fae43610b0b5a4b290607b1893f73ef8dcaf9e501db98141b54ed0ee670",
+      "normalized_sha256": "e04cf3bf504ea7233e43bc71586a90f808f3ac81543acea2c59842cb993461a8"
     },
     {
       "path": "project/preview-editor/src/fixtures.js",
       "size": 5612,
-      "sha256": "62544a57a3f796a5e55b404ebb93fd703dabc0dc4ab580de8678d74ab1d74f84"
+      "sha256": "62544a57a3f796a5e55b404ebb93fd703dabc0dc4ab580de8678d74ab1d74f84",
+      "normalized_sha256": "577ea723372c8a98c91fef2c4d587188e14d8e0e0f78e474b7f484d94931fac3"
     },
     {
       "path": "project/preview-editor/src/input-policy.js",
       "size": 624,
-      "sha256": "84b65b063c9352c796369c60b4fdfe0e0ae50a409b9a3ed1e6c5123d61eeb529"
+      "sha256": "84b65b063c9352c796369c60b4fdfe0e0ae50a409b9a3ed1e6c5123d61eeb529",
+      "normalized_sha256": "3ddc2960d09fcc396e9b07f93b3c4f03d04ad0414344711485fe6325920e45d2"
     },
     {
       "path": "project/preview-editor/src/navigation.js",
       "size": 12374,
-      "sha256": "3e37768289c4ff15cae291e0629e0fd0f2f82f70ff5dbe6c163320b5050fe819"
+      "sha256": "3e37768289c4ff15cae291e0629e0fd0f2f82f70ff5dbe6c163320b5050fe819",
+      "normalized_sha256": "ada54c59482e1a6c48200af51cfe23047e38ab1aa08daf76e7f1d9ddea325e81"
     },
     {
       "path": "project/preview-editor/src/renderer.js",
       "size": 20451,
-      "sha256": "a846bd47bf09333a0f7f92bdcc16c3c11fc56bb01dcb6ae7b9577fa9723c487b"
+      "sha256": "a846bd47bf09333a0f7f92bdcc16c3c11fc56bb01dcb6ae7b9577fa9723c487b",
+      "normalized_sha256": "f515f9cfd5d04bbfa78f275915ab8d53549876a88a93387c473cc84d6fb0df53"
     },
     {
       "path": "project/preview-editor/src/validation.js",
       "size": 10577,
-      "sha256": "c5e301a992d2266bc3516a8c68ebc7a119deb8d9477f7fe36ff9783dbdaa6693"
+      "sha256": "c5e301a992d2266bc3516a8c68ebc7a119deb8d9477f7fe36ff9783dbdaa6693",
+      "normalized_sha256": "c7a1589669385023d8708958ff7976aad012531cdc72145d39647e19b357dcfd"
     },
     {
       "path": "project/preview-editor/styles.css",
       "size": 15982,
-      "sha256": "bf57124fdefede6f018c01dd71e0bca8d915f4449779bc405f835cc61a8644d5"
+      "sha256": "bf57124fdefede6f018c01dd71e0bca8d915f4449779bc405f835cc61a8644d5",
+      "normalized_sha256": "c8c344291b2d85b3ec998ffd82cebab81fdb09f427606a6743ba6b04f4ce55ab"
     },
     {
       "path": "project/preview-editor/tests/input-policy.test.mjs",
       "size": 1242,
-      "sha256": "12a2712b4c65b7536b41e1b0968426202808012ea334abc01c5c16adfa8b20c1"
+      "sha256": "12a2712b4c65b7536b41e1b0968426202808012ea334abc01c5c16adfa8b20c1",
+      "normalized_sha256": "de4ae933bc7748e36a012c0feb940e0a460d09c5856098d8c281124e2fcaf96a"
     },
     {
       "path": "project/preview-editor/tests/navigation.test.mjs",
       "size": 9493,
-      "sha256": "0ac08baff12b491bbc748603a9dc09f4504502ad88e2899245d42713d479bfb5"
+      "sha256": "0ac08baff12b491bbc748603a9dc09f4504502ad88e2899245d42713d479bfb5",
+      "normalized_sha256": "0b54d10f7258fed5b245d494dcbef03356903ed3effbac236a64566413e3a53e"
     },
     {
       "path": "project/preview-editor/tests/renderer.test.mjs",
       "size": 6185,
-      "sha256": "63b4e9ca13e10bf854fe318ef37373550cbd86585af7d1ec04a7bb39922c72ec"
+      "sha256": "63b4e9ca13e10bf854fe318ef37373550cbd86585af7d1ec04a7bb39922c72ec",
+      "normalized_sha256": "446ad076a697640a2a14c87f844255b65fd17170bb6eb0df74f9cee26182d0be"
     },
     {
       "path": "project/preview-editor/tests/validation.test.mjs",
       "size": 7420,
-      "sha256": "c5e3e6a73c1c26e7a1fd1c2e6b1db4f007db66ab6494b3aa301fb6eb16405061"
+      "sha256": "c5e3e6a73c1c26e7a1fd1c2e6b1db4f007db66ab6494b3aa301fb6eb16405061",
+      "normalized_sha256": "857a9242f523325cdaae6ec4cf34f3ae2edd3f99f563a44840dd2f8925eb7936"
     },
     {
       "path": "project/sketch_may7a/sketch_may7a.ino",
       "size": 863,
-      "sha256": "7013a30478bd5824dbf011c850f2903b3023ba64fcd9c991994f0aa79fc53a81"
+      "sha256": "7013a30478bd5824dbf011c850f2903b3023ba64fcd9c991994f0aa79fc53a81",
+      "normalized_sha256": "2b989e38d76d049753f63b9766372daf4489fe2b8e91ab16e0dab4808c00cd11"
     },
     {
       "path": "project/tests/test_ui_theme.py",
       "size": 2434,
-      "sha256": "44accfe3dcbc80c40cc8760d5d6bbd771b22269717133d60ed2a487b08ac345b"
+      "sha256": "44accfe3dcbc80c40cc8760d5d6bbd771b22269717133d60ed2a487b08ac345b",
+      "normalized_sha256": "44accfe3dcbc80c40cc8760d5d6bbd771b22269717133d60ed2a487b08ac345b"
     },
     {
       "path": "project/tests/ui_host.cpp",
-      "size": 12407,
-      "sha256": "d6ec68829fec653f9a5a9b85b6af20871aaf9f6985d226fb4884d1ed20bea43c"
+      "size": 15548,
+      "sha256": "c0baf91e2ddedd91038b46f2148383c434cd522a1c9d1306a38cbc5179633fd4",
+      "normalized_sha256": "c0baf91e2ddedd91038b46f2148383c434cd522a1c9d1306a38cbc5179633fd4"
     },
     {
       "path": "project/tools/build_ui_cached.py",
       "size": 5057,
-      "sha256": "d134489bd4032f5cbc924f6cc947aeb0721704f31b8aefc35edcfa560320c52b"
+      "sha256": "d134489bd4032f5cbc924f6cc947aeb0721704f31b8aefc35edcfa560320c52b",
+      "normalized_sha256": "d134489bd4032f5cbc924f6cc947aeb0721704f31b8aefc35edcfa560320c52b"
     },
     {
       "path": "project/tools/export_preview_assets.py",
       "size": 1858,
-      "sha256": "168a5a837941e96a2ec36b6b71e4df63f4926d45927753a5828877700b0da0d5"
+      "sha256": "168a5a837941e96a2ec36b6b71e4df63f4926d45927753a5828877700b0da0d5",
+      "normalized_sha256": "687b5de2c242338d967d2aa39288baacbe66abb83f4f25b3b6d4ccf44948e7b2"
     },
     {
       "path": "project/tools/generate_current_manifest.py",
-      "size": 2043,
-      "sha256": "9e3efe3184e09a30f3e0e346f5879443180f0fc4a6e3456884133027f56f1fda"
+      "size": 2672,
+      "sha256": "b2030ec031f137eaac9714bfbbddc532d9fc400181a64ff4a37e30b999d8eb04",
+      "normalized_sha256": "d18d926bf6ecb21adec6d15c19ba03f96bf63dcdd00d36685d7b91d30300b179"
     },
     {
       "path": "project/tools/generate_ui_theme.py",
       "size": 4639,
-      "sha256": "92d682c9a281552923f9bf25218791b7bf51554e7ba1dcaf6ec9f5daf1afe375"
+      "sha256": "92d682c9a281552923f9bf25218791b7bf51554e7ba1dcaf6ec9f5daf1afe375",
+      "normalized_sha256": "92d682c9a281552923f9bf25218791b7bf51554e7ba1dcaf6ec9f5daf1afe375"
     },
     {
       "path": "project/tools/package_handoff.py",
       "size": 6542,
-      "sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0"
+      "sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0",
+      "normalized_sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0"
     },
     {
       "path": "project/tools/test_ui.py",
       "size": 2213,
-      "sha256": "40697bf26dfe4db2d6228cedea454c60e96b4c27d6db003b5d5eb2326a67d370"
+      "sha256": "40697bf26dfe4db2d6228cedea454c60e96b4c27d6db003b5d5eb2326a67d370",
+      "normalized_sha256": "40697bf26dfe4db2d6228cedea454c60e96b4c27d6db003b5d5eb2326a67d370"
     },
     {
       "path": "project/tools/update_preview_detail_snapshots.mjs",
       "size": 2674,
-      "sha256": "f469ab3f16a203dafb6ae69ad9191fca63c1e5e7f35ef25392a8e1a3df415891"
+      "sha256": "f469ab3f16a203dafb6ae69ad9191fca63c1e5e7f35ef25392a8e1a3df415891",
+      "normalized_sha256": "135a7fe5cfe4ec8727eb8941d1e978b956d61fccd49e231b606d147bbfc47732"
     },
     {
       "path": "references/images/01-wiring-breadboard.png",
@@ -857,27 +1185,576 @@
     {
       "path": "references/module-development/README.md",
       "size": 1224,
-      "sha256": "79bd6667803a418e0ae786d2e6f571d5e628148a7fc92339ef4a2214b39682c8"
+      "sha256": "79bd6667803a418e0ae786d2e6f571d5e628148a7fc92339ef4a2214b39682c8",
+      "normalized_sha256": "79bd6667803a418e0ae786d2e6f571d5e628148a7fc92339ef4a2214b39682c8"
     },
     {
       "path": "references/module-development/serial-and-upload-log.md",
       "size": 1898,
-      "sha256": "1ba433c4071e1d44875889b2f98bf213d74eb857bbdaea8cc10483c4877ee65a"
+      "sha256": "1ba433c4071e1d44875889b2f98bf213d74eb857bbdaea8cc10483c4877ee65a",
+      "normalized_sha256": "1ba433c4071e1d44875889b2f98bf213d74eb857bbdaea8cc10483c4877ee65a"
     },
     {
       "path": "references/upload-log.txt",
       "size": 6387,
-      "sha256": "e01f56cceef83637bb86da12b29abbff9fd139810d5f5a76fd0c3d5009b4ccd0"
+      "sha256": "e01f56cceef83637bb86da12b29abbff9fd139810d5f5a76fd0c3d5009b4ccd0",
+      "normalized_sha256": "eee6a6e62d2438cba45599a27296a49670ce1d0cf49a9799f33099d80a397e29"
     },
     {
       "path": "references/user-original-instructions.md",
       "size": 28872,
-      "sha256": "bf5fab07952630aef305ee0ab647be440699b757f2c4de8d9e9c7a833937a73c"
+      "sha256": "bf5fab07952630aef305ee0ab647be440699b757f2c4de8d9e9c7a833937a73c",
+      "normalized_sha256": "c1a0ce1c02c4d3563b353151b7e10cdc8410f32b6996d68278742f4072f1a1a5"
     },
     {
       "path": "references/video/KakaoTalk_20260907_213352572.mp4",
       "size": 2570643,
       "sha256": "abf57e5af3cdd22fe840bcf143cb64ea2957274d76e5900abadb7714abeea253"
+    },
+    {
+      "path": "research/01-paper-outline-ko.md",
+      "size": 3246,
+      "sha256": "6b1bc29dc4a619733d77e20bcfac5756bbb8160a990ee4c3da71be8e704a449c",
+      "normalized_sha256": "6b1bc29dc4a619733d77e20bcfac5756bbb8160a990ee4c3da71be8e704a449c"
+    },
+    {
+      "path": "research/02-system-architecture-ko.md",
+      "size": 3393,
+      "sha256": "72b379706a80db598141e965665a375cf37325b5b6b07a71ed507325a5d7ffc8",
+      "normalized_sha256": "72b379706a80db598141e965665a375cf37325b5b6b07a71ed507325a5d7ffc8"
+    },
+    {
+      "path": "research/03-module-implementation-ko.md",
+      "size": 4519,
+      "sha256": "21a5a5adcaa7e4946919d9788b79dfc2b6b5fe5fafcb6693413be8454c6f1c80",
+      "normalized_sha256": "21a5a5adcaa7e4946919d9788b79dfc2b6b5fe5fafcb6693413be8454c6f1c80"
+    },
+    {
+      "path": "research/04-development-history-ko.md",
+      "size": 3765,
+      "sha256": "1d82b11f317b73822fc8dac5c5e9d24cbd010ae18de8a5b8b4663fa4d6c30dd1",
+      "normalized_sha256": "1d82b11f317b73822fc8dac5c5e9d24cbd010ae18de8a5b8b4663fa4d6c30dd1"
+    },
+    {
+      "path": "research/05-evidence-and-results-ko.md",
+      "size": 3838,
+      "sha256": "0bd822213fd35284f12cd377fa41240db58b5ebfaea98e51f7f579e516ecf587",
+      "normalized_sha256": "0bd822213fd35284f12cd377fa41240db58b5ebfaea98e51f7f579e516ecf587"
+    },
+    {
+      "path": "research/06-reproduction-ko.md",
+      "size": 3343,
+      "sha256": "46ca4308bcdc589a06c9500c0e513a65e75599e9eef54c7f11f10d2f49617474",
+      "normalized_sha256": "46ca4308bcdc589a06c9500c0e513a65e75599e9eef54c7f11f10d2f49617474"
+    },
+    {
+      "path": "research/07-evaluation-plan-ko.md",
+      "size": 3315,
+      "sha256": "e48d38186ea62c4191e068ef3c63026fa733c25512aa3b79ee5522fb3c07f6b3",
+      "normalized_sha256": "e48d38186ea62c4191e068ef3c63026fa733c25512aa3b79ee5522fb3c07f6b3"
+    },
+    {
+      "path": "research/08-pcb-status-ko.md",
+      "size": 2116,
+      "sha256": "2c1ec8fc870f466a1e26360c77cdaa705f15ccda17fc8a9a8a02d43a21bd5b46",
+      "normalized_sha256": "2c1ec8fc870f466a1e26360c77cdaa705f15ccda17fc8a9a8a02d43a21bd5b46"
+    },
+    {
+      "path": "research/09-education-and-scope-ko.md",
+      "size": 2619,
+      "sha256": "b2fb0a588f5072a15a558d818f06d89f8284f4ab2a6625f7127c225f871733e7",
+      "normalized_sha256": "b2fb0a588f5072a15a558d818f06d89f8284f4ab2a6625f7127c225f871733e7"
+    },
+    {
+      "path": "research/10-references-ko.md",
+      "size": 2778,
+      "sha256": "d59d15b0066ef916c6191c8bf7487eabd0a896fe13deec380d8eacb8ac857876",
+      "normalized_sha256": "d59d15b0066ef916c6191c8bf7487eabd0a896fe13deec380d8eacb8ac857876"
+    },
+    {
+      "path": "research/README.md",
+      "size": 4486,
+      "sha256": "d0de7eb82ff27bf00f175cec728a8b990aa916cc9c9cad51d769bebe183208a4",
+      "normalized_sha256": "d0de7eb82ff27bf00f175cec728a8b990aa916cc9c9cad51d769bebe183208a4"
+    },
+    {
+      "path": "research/evidence/attachment-index.json",
+      "size": 5233,
+      "sha256": "c4034a9368e75d860d2fd79695fb885f2c85cc9e2b911a670eda43595757caa4",
+      "normalized_sha256": "6d5347f5db34db2076c063b540755fee11a17fd3db503310ea02a3b61bd8a33c"
+    },
+    {
+      "path": "research/evidence/collection-index.json",
+      "size": 18257,
+      "sha256": "6c3b6ea14ca94b7e7a98ed877c872d8f3dc58b451bc5f1bf4d5b5570f3e5bdc5",
+      "normalized_sha256": "74556bae5ccef8495748b05466a3385248d45d81f080f6bd08db56f4edd4178f"
+    },
+    {
+      "path": "research/evidence/conversation-observations-ko.md",
+      "size": 5019,
+      "sha256": "a08d09fa1a1f07618a648613af3cf9714db9e8cb16cc39336f455095348a1f50",
+      "normalized_sha256": "a08d09fa1a1f07618a648613af3cf9714db9e8cb16cc39336f455095348a1f50"
+    },
+    {
+      "path": "research/evidence/images/esp32-s3-product-dimensions.png",
+      "size": 1044348,
+      "sha256": "11b9f738d94c70c2f8271b4eb3940129684a6435d4f361383fc371e6d72ac041"
+    },
+    {
+      "path": "research/evidence/images/esp32-s3-product-pinout.png",
+      "size": 733561,
+      "sha256": "11e1205d537c21f4cd4278cf47db3fba1057c5ce69bb0f6b4dfa3e7912a41827"
+    },
+    {
+      "path": "research/evidence/images/kicad-initial-empty-board.png",
+      "size": 130637,
+      "sha256": "ca27ef5314ad6573abcda457cddbea9ae87e4d6a6fb51c7eed43ac4efb9e2d6f"
+    },
+    {
+      "path": "research/evidence/images/kicad-install-screen.png",
+      "size": 56423,
+      "sha256": "b55fe24d4dac405224944aa267ad9f093294f83c69cd66c3e6e7a2f4c3191756"
+    },
+    {
+      "path": "research/evidence/images/lcd-ili9488-product-dimensions.png",
+      "size": 63463,
+      "sha256": "f3f4091bc637c1be955eaa25ba2339615f2647f8925470075d07e17f817417f9"
+    },
+    {
+      "path": "research/evidence/images/mt3608-product-board.png",
+      "size": 506062,
+      "sha256": "8240920254ff0ef915f0dce083dfe47690c037060735f99f1de58ffb1e7da8d9"
+    },
+    {
+      "path": "research/evidence/images/pogo-female-product-drawing.png",
+      "size": 116086,
+      "sha256": "ac8191b2fd9f0cc7474b3c64b357d978c18a43d4e90bfede2be1d7e0578db7ff"
+    },
+    {
+      "path": "research/evidence/images/pogo-male-product-drawing.png",
+      "size": 112674,
+      "sha256": "d1f6b0088d94e5a80cc29ef1add6eaf4e673b047bc378d991cf22b7d21c3a118"
+    },
+    {
+      "path": "research/evidence/images/rocker-switch-product-dimensions.png",
+      "size": 125706,
+      "sha256": "49d8ab6848334719e5a7b46af7da7c3e280b290844b6c1684a1c8e5f739c60b2"
+    },
+    {
+      "path": "research/evidence/images/tp4056-product-board.png",
+      "size": 512422,
+      "sha256": "a2a944cd8d20b6710d45d7872e7de4b04fea01467d01f9530626a45563e2b0a4"
+    },
+    {
+      "path": "research/evidence/images/tp4056-product-pad-labels.png",
+      "size": 517128,
+      "sha256": "6dbea003244cb3d4e4e4609bfb72eb13f97cd4d4f1c6c180fba07de1b58ea6db"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-2fffeebe-cfa2-4bcc-82f9-09c88b51664f.txt",
+      "size": 5749,
+      "sha256": "6a2fe7e8deec2a6141834e6931d632a2d0d2a618530c9475c578b2ab52fa5001",
+      "normalized_sha256": "71f8a39e87323d2189edc7ada8eb70fd29d4cebac5c02e4cdcb1c3f2d61c86d7"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-303cf373-ae2a-4678-afba-f47b44c4999d.txt",
+      "size": 8051,
+      "sha256": "ebf48a651dca0e0610f7492032014482e6a66315448a9759cdaf4401422c3c1f",
+      "normalized_sha256": "113566a507d8ee6df247688aa9b67faaddb112829e06706638fc8b912918674b"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-99c6b079-b666-45d7-8b00-f55d47b72ac0.txt",
+      "size": 5749,
+      "sha256": "2c49426d3a120c3e96b3b55db270cb640422bd1ed2dc8889f60c87cbaec5599c",
+      "normalized_sha256": "69a98e0514ebb95e13cc4697fa3e1bd328c32f94e0223e12a1a30b8f13ab977d"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-ac2f8c10-8c4a-44e4-98ea-1003712cbe65.txt",
+      "size": 5749,
+      "sha256": "2c49426d3a120c3e96b3b55db270cb640422bd1ed2dc8889f60c87cbaec5599c",
+      "normalized_sha256": "69a98e0514ebb95e13cc4697fa3e1bd328c32f94e0223e12a1a30b8f13ab977d"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-bb73a64f-735e-4871-b2f2-6b13caa5a751.txt",
+      "size": 55146,
+      "sha256": "09267ce34f427523a88759acc3c67f77085918dabd58f02ddd036a8f74b25386",
+      "normalized_sha256": "0f4f549ef310aa7bb9d13460e75b1c65b48420d64304391e22cd07c4a605bf89"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-d1b20a8e-f90f-490a-93cb-a91a3ae7c40e.txt",
+      "size": 151093,
+      "sha256": "b2892d786cbe5e43d75558cb756bdf6b58a916607e94e3c6aae27c77da8fbba7",
+      "normalized_sha256": "d65cb5187a4462d26ef70dbc846e85305e32aeab4f2c057ddc8c578f67099249"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-d76b8906-e445-4a82-b87e-f42809647739.txt",
+      "size": 5749,
+      "sha256": "ab1848ef701f6b2000bc651f3009e93e06b77c35cc6e19c6add5187040cee013",
+      "normalized_sha256": "13e0e6043117fed9cdad11da913098ec3541e73c165989a45f5f235cabb58eed"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-d82bd49c-d62a-40f5-a747-abdee2c5e014.txt",
+      "size": 7485,
+      "sha256": "377cbf7a66ef041a60268ea12ad951ccdc0b8f11658f8e41e9e2ea07c1cde936",
+      "normalized_sha256": "0ec6ccfa5a2efeb98f0412d9f257a8dbbb5b094e4adf938326a7e4e9106d418e"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-e6567ed7-e133-4677-8e1a-90f392e6e41c.txt",
+      "size": 162077,
+      "sha256": "e789f53fe0a9cc7ac6717b198a30c1aac38b521d493a2dad0e40a39f9a7f7ccd",
+      "normalized_sha256": "e12c52663b08c5799ac44649210347ca3b9a82614f884e59b30c0a30bc4371c2"
+    },
+    {
+      "path": "research/evidence/logs/user-attachment-f9469c68-687a-4d7a-af25-ae39eb5c7885.txt",
+      "size": 5749,
+      "sha256": "50bc7475fbea41211ca04cd1ebb62ad90300861ab3403f7f0d221ab4c9407feb",
+      "normalized_sha256": "7f5afd9b47f83b65d8d012f1b6397d43e9720bd75183a829491c90e63957e726"
+    },
+    {
+      "path": "research/evidence/root-thread-user-text.json",
+      "size": 15372,
+      "sha256": "409b85dea70863537dc9de6b1b79fcca33f5696a9b78b01bdf0d7fdd6c643d62",
+      "normalized_sha256": "c704af28b6f0784d48da9fa71a8e5307c709bc0bdab35d658efa7f26a8e1f03c"
+    },
+    {
+      "path": "research/evidence/unavailable-originals.json",
+      "size": 265,
+      "sha256": "9f987f3c5e133e0b999d92dbefbbe0307d6e69e2671ffa543752d8e8a0576c04",
+      "normalized_sha256": "bef234f2eea024fda1222455333217d8bed13ec2064d50add38d7f3a21d6622a"
+    },
+    {
+      "path": "research/evidence/workspace-source-audit.json",
+      "size": 10358,
+      "sha256": "8b2e1fb9f8acf436cd2b15ac108252efe0171990332444b0e8cbc48cdf4e6870",
+      "normalized_sha256": "bb23f3361daf5b9e3a2a9ade90a044b8d4bb470d90a4c4a49cfdb5d14b8106b3"
+    },
+    {
+      "path": "research/figures/README.md",
+      "size": 1265,
+      "sha256": "37f37e8023bcc912be01a97cc06eaf5cb791e275593d8b98227c0625b47e6e89",
+      "normalized_sha256": "cb9c9ec103069b8d4f809c19f48df8defbd1aa2ce9102f62c6d5a898fc3219ae"
+    },
+    {
+      "path": "research/figures/c5-hotplug-power-existing.png",
+      "size": 71051,
+      "sha256": "5bb93d28e2f0e1a2c91faa32941f332f54ff04a8f0449c405841faa249c27c57"
+    },
+    {
+      "path": "research/figures/draw-c5-power.ps1",
+      "size": 4854,
+      "sha256": "0698f0d274c3d04bde9c26c2748216fc4fb2bea853cab7a9fda8b83632f04298",
+      "normalized_sha256": "0698f0d274c3d04bde9c26c2748216fc4fb2bea853cab7a9fda8b83632f04298"
+    },
+    {
+      "path": "research/figures/historical-host-preview-index.json",
+      "size": 10487,
+      "sha256": "ae58f52d7522e8d82acb4f0adcc5a09d16921a7e8a9ea03cb30df14904806a22",
+      "normalized_sha256": "2b62d6ac91c77a4031fceb5536c7132868270338f631135e59a1fd7b8d32b485"
+    },
+    {
+      "path": "research/figures/historical-host-previews/activity-info.png",
+      "size": 3323,
+      "sha256": "90be8e9f0198b57673b82555ab6d5f97f1b3ef37fe77bad2b69fa9866d2b2d3a"
+    },
+    {
+      "path": "research/figures/historical-host-previews/ble-detail-long.png",
+      "size": 3109,
+      "sha256": "3d0663dc491ec8db1081e707e15ea2d5bae66eb886da3ec2790b0b8fb20545b3"
+    },
+    {
+      "path": "research/figures/historical-host-previews/ble.png",
+      "size": 4333,
+      "sha256": "94b49c2bf3d2d8a629d7e8e4f3a4fb3cdf2e005bf936d2d9ee4bea5049be5b78"
+    },
+    {
+      "path": "research/figures/historical-host-previews/board-info.png",
+      "size": 4244,
+      "sha256": "331f3b2187bd2aa37ac6580c4fa4a255e67c153e75f7a9534eb7fd97a679f1f6"
+    },
+    {
+      "path": "research/figures/historical-host-previews/crypto-input.png",
+      "size": 3599,
+      "sha256": "2a84a10c3aed045b18d470ef7429c2a7559304f445fc5e89685077b6149a0338"
+    },
+    {
+      "path": "research/figures/historical-host-previews/crypto-key.png",
+      "size": 3125,
+      "sha256": "a0f3300d141be085e5c2915ad242d63fd14d00f31541ce323af81da8b1f3b4aa"
+    },
+    {
+      "path": "research/figures/historical-host-previews/crypto-result.png",
+      "size": 3671,
+      "sha256": "f26c4d53a73adcbf957fb7e0081fb705564902f8168e1c1dfa56781e28a14bb1"
+    },
+    {
+      "path": "research/figures/historical-host-previews/gps-dashboard.png",
+      "size": 4172,
+      "sha256": "0595f7bb5b4950b6fa8bfd5a620edb81f240a11a7feee036a655c513cde64123"
+    },
+    {
+      "path": "research/figures/historical-host-previews/gps-lesson.png",
+      "size": 4150,
+      "sha256": "2d4198f9bebcb4487475fb4fae558bd95af10e51fdf5dbcb4d7cdd6bf1b9037e"
+    },
+    {
+      "path": "research/figures/historical-host-previews/home-wifi.png",
+      "size": 4286,
+      "sha256": "1d517e786cdf661221f11ce7b12d48c5add8f9bad41a3f5a0f01e8de4c9282a2"
+    },
+    {
+      "path": "research/figures/historical-host-previews/home.png",
+      "size": 4378,
+      "sha256": "254e6f51bf06d3020480a7cb14b9a4ed23d5414771c0771fef942bae853c5682"
+    },
+    {
+      "path": "research/figures/historical-host-previews/modules-crypto.png",
+      "size": 3731,
+      "sha256": "0eca62765609e217e3a7bc64c45e0e8ac89da113fcd39ff4f5efb2701e6bc724"
+    },
+    {
+      "path": "research/figures/historical-host-previews/modules-empty.png",
+      "size": 3491,
+      "sha256": "cb3d0c8b77e473119d2a07b3203c6e137c734bdeff3094b9f3595886aee4cbb2"
+    },
+    {
+      "path": "research/figures/historical-host-previews/modules-gps.png",
+      "size": 3849,
+      "sha256": "d570d4476a4df75aaeb1f560b3d1415b7209308fc2b5c76036746b513d7b4ab2"
+    },
+    {
+      "path": "research/figures/historical-host-previews/modules-ir.png",
+      "size": 3745,
+      "sha256": "aa1e9760ecd6c33ee3bcd53b6568c3eb5e8a78887be1427c8a9b4d1a70939a90"
+    },
+    {
+      "path": "research/figures/historical-host-previews/modules-wifi.png",
+      "size": 3649,
+      "sha256": "7da32f0535a21c7e86006f77dcffa6a8d565f48128bf9e26997ef7d688205c80"
+    },
+    {
+      "path": "research/figures/historical-host-previews/usb.png",
+      "size": 3419,
+      "sha256": "a412328ce3417a7405a584418032deb58d1446cbb7663df9a5f9225086edb0c8"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi-busy.png",
+      "size": 2649,
+      "sha256": "c534d6943c145cf16658c894071b1fbdc875910702650385b63c967a7d7b0de6"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi-detail.png",
+      "size": 3638,
+      "sha256": "0bc325451eac37167fbd224d0c6db46c71b33ce5ab3ae238f074224e90ad8e8c"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi-empty.png",
+      "size": 2545,
+      "sha256": "f2051ae2c37dfb19dda6108c88445138ba289c137a3d9246883342365e81f70d"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi-error.png",
+      "size": 2490,
+      "sha256": "6511460e6e9e4e6bc79f5ed61effd43f6e85da8096f09f8ddea8fd3136429615"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi-idle.png",
+      "size": 2547,
+      "sha256": "42b309245fb7c27e02d6a2c865c682d53f044e3c91731066e7fdb92140f65b53"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi-page2.png",
+      "size": 4084,
+      "sha256": "66731dfbbc7ccfef0ef19736c3bba104b59038c4790e552d9d1cde5dfdf1bebf"
+    },
+    {
+      "path": "research/figures/historical-host-previews/wifi.png",
+      "size": 3984,
+      "sha256": "1c6a3a654192f529598a004e584c3576c1b491df547c2c2e855411028e8a1c01"
+    },
+    {
+      "path": "research/figures/system-architecture.mmd",
+      "size": 497,
+      "sha256": "033c876312c1816302070f1936ea623d877ee631e5245e61cc9579e60d719f8d",
+      "normalized_sha256": "5867e8b57159e20095fb9130e7f773c8c5ae268e15695d228659a1de2f16f20b"
+    },
+    {
+      "path": "research/figures/system-architecture.png",
+      "size": 100472,
+      "sha256": "1722e9c8ebd99c13299e223ed443bdaa33e4e1cd6692bd0b32d8360f6070e0d6"
+    },
+    {
+      "path": "research/figures/system-architecture.svg",
+      "size": 3854,
+      "sha256": "4175def2a396f29797fc4ab6d3c45f38a66527ffec3243a495fef0e609b00bd8",
+      "normalized_sha256": "c8fda5be0a9acfef712d777389ca47ba30b728e0d5a6c46c0f5f7b648d98b84a"
+    },
+    {
+      "path": "research/history/repository-before-2026-10-12/Arduino_UNO_IR_Transmitter_Test/Arduino_UNO_IR_Transmitter_Test.ino",
+      "size": 1024,
+      "sha256": "55732b9bfa3d0420414fc8ef0c02c0860f8c27d8c216a96393b9f39f1b1a2e1f",
+      "normalized_sha256": "55732b9bfa3d0420414fc8ef0c02c0860f8c27d8c216a96393b9f39f1b1a2e1f"
+    },
+    {
+      "path": "research/history/repository-before-2026-10-12/ESP32_IR_Module_Test/ESP32_IR_Module_Test.ino",
+      "size": 2538,
+      "sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b",
+      "normalized_sha256": "104d5a9254149dd22cadde1090d9e3f112b94ad0f4228557beea9c62d5ee711b"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/browser-preview-editor-spec.md",
+      "size": 15142,
+      "sha256": "d95008f2ebefbf399e67b9c64458644f8c560d5838ba5561dd1d46ba7d2e5861",
+      "normalized_sha256": "d95008f2ebefbf399e67b9c64458644f8c560d5838ba5561dd1d46ba7d2e5861"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/crypto-module-programming.md",
+      "size": 2236,
+      "sha256": "f34fcc34ad5b0098b7d308d893957464ea072b10cd32beb2ae0cc1bf137e22bd",
+      "normalized_sha256": "f34fcc34ad5b0098b7d308d893957464ea072b10cd32beb2ae0cc1bf137e22bd"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/handoff/AI_FIRST_MESSAGE_KO.md",
+      "size": 1534,
+      "sha256": "8482a61c5e2c277dcd0aa4d9f82e96ea5608e87e68dc8746548afd29724ac352",
+      "normalized_sha256": "8482a61c5e2c277dcd0aa4d9f82e96ea5608e87e68dc8746548afd29724ac352"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/handoff/AI_SYSTEM_PROMPT_KO.md",
+      "size": 14673,
+      "sha256": "75f5479220427978e3a4af911ee04d194ee303d90b4914acd4efe3f704e69e6d",
+      "normalized_sha256": "75f5479220427978e3a4af911ee04d194ee303d90b4914acd4efe3f704e69e6d"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/handoff/BUILD_ENVIRONMENT.md",
+      "size": 2821,
+      "sha256": "55d9cba68be7d28058f5f6bd8275b7e6b70b8203bb00b459d22bf8aed136f670",
+      "normalized_sha256": "55d9cba68be7d28058f5f6bd8275b7e6b70b8203bb00b459d22bf8aed136f670"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/handoff/CURRENT_STATE.md",
+      "size": 6251,
+      "sha256": "e073c4c672e4aec3197a13623924e5487b37cca6446928b630a8d55e325e94f8",
+      "normalized_sha256": "e073c4c672e4aec3197a13623924e5487b37cca6446928b630a8d55e325e94f8"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/handoff/START_HERE.md",
+      "size": 3930,
+      "sha256": "c9d8dc3ccd6ac172f8f48d82687db2362e334796e8995c8820dfcf5ad996a14b",
+      "normalized_sha256": "c9d8dc3ccd6ac172f8f48d82687db2362e334796e8995c8820dfcf5ad996a14b"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/ir-module-programming.md",
+      "size": 2988,
+      "sha256": "aacf52fbc90fffaec9dfb4e27b7048b5ef84c592d858054fef0adf502f5c9d79",
+      "normalized_sha256": "aacf52fbc90fffaec9dfb4e27b7048b5ef84c592d858054fef0adf502f5c9d79"
+    },
+    {
+      "path": "research/history/workspace-legacy/docs/ui-redesign.md",
+      "size": 5448,
+      "sha256": "a7232a7ed2428cc9e94193d5edb0f628ed451512baf5a1f822f2aae677f39537",
+      "normalized_sha256": "a7232a7ed2428cc9e94193d5edb0f628ed451512baf5a1f822f2aae677f39537"
+    },
+    {
+      "path": "research/history/workspace-legacy/tests/ui_host.cpp",
+      "size": 10383,
+      "sha256": "1996c6e765bfc9d83a8bf64d1c3d65cfc51cce15bc5f194754f6be83c9f48bdd",
+      "normalized_sha256": "1996c6e765bfc9d83a8bf64d1c3d65cfc51cce15bc5f194754f6be83c9f48bdd"
+    },
+    {
+      "path": "research/tables/claim-ledger.csv",
+      "size": 2882,
+      "sha256": "215bbfb8d8e2964aea5c63f29c7c9388c9c093cdda9bc9ce8f53e5a0c6b94b23",
+      "normalized_sha256": "7c47fa9b1f1ac57a0a9e66325279e7d6394f39ff4eba9ee209c577bbd7227e42"
+    },
+    {
+      "path": "research/tables/experiment-template.csv",
+      "size": 210,
+      "sha256": "a371653138e8260973c9a888e0b3776603f148d7b198d5b9d1b80a279522e563",
+      "normalized_sha256": "062c77ccb7891abd8240b9149e67b562b27abc6324f25d23c54cde7475466c71"
+    },
+    {
+      "path": "research/tables/feature-matrix.csv",
+      "size": 1304,
+      "sha256": "f29ef5e2fd9fa20be0741589ac0c35a7a775c9d30dcc6ff8346ffb1a9a84ac38",
+      "normalized_sha256": "276922c15e62777b7ed2e0798b61d06664da99a12b822e79c71951406dc50ade"
+    },
+    {
+      "path": "research/tables/hardware-pin-map.csv",
+      "size": 740,
+      "sha256": "f5ee321637db82b86d2cd6c27d46e80a1d438bf89b560cb66c6010f55f3b9265",
+      "normalized_sha256": "bdb13b40a26764e9e052d0677cc571b2d69d2f780d2f09b6aac8dac4e240c67d"
+    },
+    {
+      "path": "research/tools/build_tables_and_figures.py",
+      "size": 10459,
+      "sha256": "56f771ba0b2dd26620d9ba0208586fabfc994e08320c8e78b48cf44da46a44ce",
+      "normalized_sha256": "56f771ba0b2dd26620d9ba0208586fabfc994e08320c8e78b48cf44da46a44ce"
+    },
+    {
+      "path": "research/tools/verify_archive.py",
+      "size": 3857,
+      "sha256": "00bae883243856229c43e5c03508f983d1c8a25f92a6c76bd23e9a66b95696ea",
+      "normalized_sha256": "00bae883243856229c43e5c03508f983d1c8a25f92a6c76bd23e9a66b95696ea"
+    },
+    {
+      "path": "research/validation/archive-verification.json",
+      "size": 528,
+      "sha256": "20ea2d06bb759800959a50d56ff5d45563d78bd55f7b6c3defb3656656342305",
+      "normalized_sha256": "bde47ec21389bc5ee034b2fed155a8a39a1fa578ed0a52113a758589c2279c17"
+    },
+    {
+      "path": "research/validation/cad-check-results.json",
+      "size": 859,
+      "sha256": "8d050694d19ecbe628fff28076125f5618ac27b946a1863f29edc67a87d2a81d",
+      "normalized_sha256": "8d050694d19ecbe628fff28076125f5618ac27b946a1863f29edc67a87d2a81d"
+    },
+    {
+      "path": "research/validation/check-results.json",
+      "size": 3653,
+      "sha256": "88f0d06199f1059a8cdc1aa677009d89a1db0593d93c0eb7a9a2aa2d404df3ed",
+      "normalized_sha256": "88f0d06199f1059a8cdc1aa677009d89a1db0593d93c0eb7a9a2aa2d404df3ed"
+    },
+    {
+      "path": "research/validation/coverage-audit.json",
+      "size": 2683,
+      "sha256": "e6a94cc6d6ffe891b08187c39b984bd6bf6e899dc2cf847ba8ad46367047b466",
+      "normalized_sha256": "e6a94cc6d6ffe891b08187c39b984bd6bf6e899dc2cf847ba8ad46367047b466"
+    },
+    {
+      "path": "research/validation/generated-assets.log",
+      "size": 95,
+      "sha256": "a7c8b5f2ac0c0da1f128cdc821682e62c5a06d5011091e9a4a28f8c7885214bb",
+      "normalized_sha256": "a7c8b5f2ac0c0da1f128cdc821682e62c5a06d5011091e9a4a28f8c7885214bb"
+    },
+    {
+      "path": "research/validation/kicad-drc.txt",
+      "size": 13150,
+      "sha256": "a41fdcf9d0f9435fd999e9fe7807a0bdef57df34ce662e7ed40f940461f7e6c3",
+      "normalized_sha256": "9ef1e0974c14fd5dba58a70f086b77a532f5dc29a89c103989242856de2104c1"
+    },
+    {
+      "path": "research/validation/kicad-erc.txt",
+      "size": 357,
+      "sha256": "df35a1af5b7288c5b1ead82bc0fe315f50757287719bab2145a23c7a3d3442bb",
+      "normalized_sha256": "fba05cf7821960d362c703d87f48e52ca72d41e0741a2a94d81b12551aaeb04d"
+    },
+    {
+      "path": "research/validation/node-preview.log",
+      "size": 2345,
+      "sha256": "4c1ea857355f8a22e305d2dc067f50b82f48715e219728f812e1ead574525a58",
+      "normalized_sha256": "4c1ea857355f8a22e305d2dc067f50b82f48715e219728f812e1ead574525a58"
+    },
+    {
+      "path": "research/validation/python-unit.log",
+      "size": 103,
+      "sha256": "86794120640779cb671ba5e0c86a20ba9e34a1c58d875f22e893ed52afef9026",
+      "normalized_sha256": "86794120640779cb671ba5e0c86a20ba9e34a1c58d875f22e893ed52afef9026"
+    },
+    {
+      "path": "research/validation/source-snapshot.json",
+      "size": 4694,
+      "sha256": "5112fd96da99be1f320224b9443e0688e8222ec4fa41aac6b478d67cfd34192d",
+      "normalized_sha256": "aa56e346f19fffa8ff12589a7828c8dde1f2b55eb0beed65d9b0fe1e0117a8ff"
     }
   ]
 }

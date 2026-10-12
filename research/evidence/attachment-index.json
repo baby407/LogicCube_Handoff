@@ -1,0 +1,82 @@
+[
+  {
+    "path": "research/evidence/logs/user-attachment-d76b8906-e445-4a82-b87e-f42809647739.txt",
+    "attachment_id": "d76b8906-e445-4a82-b87e-f42809647739",
+    "source_sha256": "e07feb3fe22c85faac995363bf0d3c2cb1dfd816d73f889048321f36df790645",
+    "archive_sha256": "ab1848ef701f6b2000bc651f3009e93e06b77c35cc6e19c6add5187040cee013",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "13e0e6043117fed9cdad11da913098ec3541e73c165989a45f5f235cabb58eed"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-d82bd49c-d62a-40f5-a747-abdee2c5e014.txt",
+    "attachment_id": "d82bd49c-d62a-40f5-a747-abdee2c5e014",
+    "source_sha256": "d078da9ac42059fda8b7232befce128993dd11f45ffbb5951616f287229e6b81",
+    "archive_sha256": "377cbf7a66ef041a60268ea12ad951ccdc0b8f11658f8e41e9e2ea07c1cde936",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "0ec6ccfa5a2efeb98f0412d9f257a8dbbb5b094e4adf938326a7e4e9106d418e"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-2fffeebe-cfa2-4bcc-82f9-09c88b51664f.txt",
+    "attachment_id": "2fffeebe-cfa2-4bcc-82f9-09c88b51664f",
+    "source_sha256": "17d94b21064457ebde69489f5bca0bef7a646b551da97878ea83bd0eee9611fd",
+    "archive_sha256": "6a2fe7e8deec2a6141834e6931d632a2d0d2a618530c9475c578b2ab52fa5001",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "71f8a39e87323d2189edc7ada8eb70fd29d4cebac5c02e4cdcb1c3f2d61c86d7"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-f9469c68-687a-4d7a-af25-ae39eb5c7885.txt",
+    "attachment_id": "f9469c68-687a-4d7a-af25-ae39eb5c7885",
+    "source_sha256": "fdcfd63183d05b8ca704214637dabf3a23234d1b2a53a58dd25af6c85d4938c1",
+    "archive_sha256": "50bc7475fbea41211ca04cd1ebb62ad90300861ab3403f7f0d221ab4c9407feb",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "7f5afd9b47f83b65d8d012f1b6397d43e9720bd75183a829491c90e63957e726"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-99c6b079-b666-45d7-8b00-f55d47b72ac0.txt",
+    "attachment_id": "99c6b079-b666-45d7-8b00-f55d47b72ac0",
+    "source_sha256": "39957d2d484e3c1f39f49ee15ae10eca4e307803a7d4753fb3d48ea0e63f5a9e",
+    "archive_sha256": "2c49426d3a120c3e96b3b55db270cb640422bd1ed2dc8889f60c87cbaec5599c",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "69a98e0514ebb95e13cc4697fa3e1bd328c32f94e0223e12a1a30b8f13ab977d"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-ac2f8c10-8c4a-44e4-98ea-1003712cbe65.txt",
+    "attachment_id": "ac2f8c10-8c4a-44e4-98ea-1003712cbe65",
+    "source_sha256": "39957d2d484e3c1f39f49ee15ae10eca4e307803a7d4753fb3d48ea0e63f5a9e",
+    "archive_sha256": "2c49426d3a120c3e96b3b55db270cb640422bd1ed2dc8889f60c87cbaec5599c",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "69a98e0514ebb95e13cc4697fa3e1bd328c32f94e0223e12a1a30b8f13ab977d"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-303cf373-ae2a-4678-afba-f47b44c4999d.txt",
+    "attachment_id": "303cf373-ae2a-4678-afba-f47b44c4999d",
+    "source_sha256": "71b6699dba35b66a0a80ea79211afa7bdcfa63ca953195e98af359a44287d55f",
+    "archive_sha256": "ebf48a651dca0e0610f7492032014482e6a66315448a9759cdaf4401422c3c1f",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "113566a507d8ee6df247688aa9b67faaddb112829e06706638fc8b912918674b"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-d1b20a8e-f90f-490a-93cb-a91a3ae7c40e.txt",
+    "attachment_id": "d1b20a8e-f90f-490a-93cb-a91a3ae7c40e",
+    "source_sha256": "b2892d786cbe5e43d75558cb756bdf6b58a916607e94e3c6aae27c77da8fbba7",
+    "archive_sha256": "b2892d786cbe5e43d75558cb756bdf6b58a916607e94e3c6aae27c77da8fbba7",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "d65cb5187a4462d26ef70dbc846e85305e32aeab4f2c057ddc8c578f67099249"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-e6567ed7-e133-4677-8e1a-90f392e6e41c.txt",
+    "attachment_id": "e6567ed7-e133-4677-8e1a-90f392e6e41c",
+    "source_sha256": "e789f53fe0a9cc7ac6717b198a30c1aac38b521d493a2dad0e40a39f9a7f7ccd",
+    "archive_sha256": "e789f53fe0a9cc7ac6717b198a30c1aac38b521d493a2dad0e40a39f9a7f7ccd",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "e12c52663b08c5799ac44649210347ca3b9a82614f884e59b30c0a30bc4371c2"
+  },
+  {
+    "path": "research/evidence/logs/user-attachment-bb73a64f-735e-4871-b2f2-6b13caa5a751.txt",
+    "attachment_id": "bb73a64f-735e-4871-b2f2-6b13caa5a751",
+    "source_sha256": "09267ce34f427523a88759acc3c67f77085918dabd58f02ddd036a8f74b25386",
+    "archive_sha256": "09267ce34f427523a88759acc3c67f77085918dabd58f02ddd036a8f74b25386",
+    "transform": "user home and device MAC redaction only; no result editing",
+    "normalized_sha256": "0f4f549ef310aa7bb9d13460e75b1c65b48420d64304391e22cd07c4a605bf89"
+  }
+]

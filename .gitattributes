@@ -1,0 +1,3 @@
+# Evidence keeps its original whitespace; it is data rather than edited code.
+research/evidence/logs/** -text -whitespace
+research/history/** -whitespace
