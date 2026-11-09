@@ -53,6 +53,7 @@
 #define WIFI_MODULE_ADDRESS 0x32
 #define WIFI_MODULE_COMMAND_BLINK_STATUS 0x01
 #define WIFI_MODULE_FLAG_READY 0x01
+#define BLE_MODULE_ADDRESS 0x33
 
 constexpr bool logicCubePinsUnique() {
   constexpr int pins[] = {BTN_UP, BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_OK,

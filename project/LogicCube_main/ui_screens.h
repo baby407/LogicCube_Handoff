@@ -1,5 +1,6 @@
   #pragma once
 #include "wifi_module_protocol.h"
+#include "ble_module_protocol.h"
 
 // The display primitives and Arduino String are supplied by the sketch.
 // This same file is compiled by tests/ui_host.cpp with a framebuffer backend.
@@ -12,7 +13,7 @@ enum ScreenState {
   SCREEN_CRYPTO_INPUT, SCREEN_CRYPTO_KEY, SCREEN_CRYPTO_RESULT, SCREEN_C5_WIFI_TOOLS, SCREEN_C5_NETWORK
 };
 enum ScanStage { SCAN_IDLE, SCAN_RUNNING, SCAN_READY, SCAN_FAILED };
-enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI };
+enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI, MODULE_BLE };
 enum ModuleActionStatus {
   MODULE_ACTION_NONE,
   MODULE_ACTION_TX_SENT,
@@ -62,6 +63,7 @@ struct RenderCache {
 ScreenState currentScreen = SCREEN_MAIN_MENU;
 ScreenState lastDrawnScreen = SCREEN_MAIN_MENU;
 ScreenState wifiScanReturnScreen = SCREEN_MAIN_MENU;
+ScreenState bleScanReturnScreen = SCREEN_MAIN_MENU;
 bool screenDrawn = false;
 bool needRedraw = true;
 RenderCache renderCache;
@@ -82,6 +84,8 @@ bool c5WebRunning = false;
 void requestC5Network(uint8_t op, const uint8_t *payload, uint16_t length);
 void runC5NetworkMenuAction(int index);
 ScanView bleScan;
+bool bleScanFromModule = false;
+uint8_t bleResultsPort = 0;
 ModuleView moduleView;
 ModuleView moduleSlots[2];
 uint8_t selectedModulePort = 0;
@@ -156,7 +160,7 @@ String homeEntryTitle(int entry) {
   if (entry < 2) {
     const ModuleKind kind = moduleSlots[entry].kind;
     return kind == MODULE_WIFI ? "WiFi" : kind == MODULE_IR ? "IR" :
-        kind == MODULE_CRYPTO ? "Crypto" : "Module";
+        kind == MODULE_CRYPTO ? "Crypto" : kind == MODULE_BLE ? "BLE Module" : "Module";
   }
   return entry == 2 ? "BLE Scan" : entry == 3 ? "USB HID Demo" : "Board Info";
 }
@@ -165,6 +169,7 @@ String homeEntryDescription(int entry) {
   if (entry < 2) {
     const ModuleView &module = moduleSlots[entry];
     if (module.kind == MODULE_WIFI) return "WiFi scan / results / access point";
+    if (module.kind == MODULE_BLE) return "Nearby BLE devices / name / address / RSSI";
     if (module.kind == MODULE_IR) return module.version >= 2 ? "Record / replay IR signals" : "IR receiver / transmitter test";
     if (module.kind == MODULE_CRYPTO) return "Encryption tools / key / verification";
     return "Open connected module tools";
@@ -192,6 +197,7 @@ bool requestCryptoDemo();
 bool clearCryptoModuleState();
 bool requestWiFiModuleBlink();
 void openC5WiFiTools();
+void openBLEModuleResults(bool startScan);
 void toggleC5WiFiAP();
 void selectModulePort(uint8_t port);
 bool executeCryptoLab();
@@ -350,6 +356,7 @@ String moduleDisplayName() {
   if (moduleView.kind == MODULE_IR) return "IR Module";
   if (moduleView.kind == MODULE_CRYPTO) return "Crypto Module";
   if (moduleView.kind == MODULE_WIFI) return "WiFi Module";
+  if (moduleView.kind == MODULE_BLE) return "BLE Module";
   return "Modules";
 }
 
@@ -357,6 +364,7 @@ const char *moduleOnlineBadge() {
   if (moduleView.kind == MODULE_IR) return "IR ONLINE";
   if (moduleView.kind == MODULE_CRYPTO) return "CRYPTO ONLINE";
   if (moduleView.kind == MODULE_WIFI) return "WIFI ONLINE";
+  if (moduleView.kind == MODULE_BLE) return "BLE ONLINE";
   return "AUTO DETECT";
 }
 
@@ -387,6 +395,14 @@ void drawHomeIconLine(int x0, int y0, int x1, int y1, uint16_t color) {
 void drawHomeIcon(int entry, int x, int y, uint16_t color, uint16_t bg) {
   if (entry < 2 && moduleSlots[entry].connected) {
     if (moduleSlots[entry].kind == MODULE_WIFI) { drawWifiMark(x - 2, y); return; }
+    if (moduleSlots[entry].kind == MODULE_BLE) {
+      drawHomeIconLine(x + 18, y, x + 18, y + 30, color);
+      drawHomeIconLine(x + 18, y, x + 29, y + 8, color);
+      drawHomeIconLine(x + 29, y + 8, x + 7, y + 24, color);
+      drawHomeIconLine(x + 7, y + 6, x + 29, y + 22, color);
+      drawHomeIconLine(x + 29, y + 22, x + 18, y + 30, color);
+      return;
+    }
     if (moduleSlots[entry].kind == MODULE_IR) {
       drawRect(x + 8, y, 20, 30, color);
       for (int row = 0; row < 2; ++row)
@@ -452,7 +468,8 @@ void drawHomeCard(int entry) {
     const ModuleView &module = moduleSlots[entry];
     const String detail = !connected ? "Connect a module" : module.kind == MODULE_WIFI ?
         (module.version >= LogicCubeWiFi::APVersion ? "2.4 / 5 GHz - AP" : "WiFi scan") :
-        module.kind == MODULE_IR ? "Record / Replay" : "Encryption tools";
+        module.kind == MODULE_IR ? "Record / Replay" :
+        module.kind == MODULE_BLE ? "Scan / RSSI / Address" : "Encryption tools";
     homeCardText(x, y + 94, detail, C_MUTED, bg, 1);
   } else homeCardText(x, y + 84, entry == 2 ? "Nearby devices" : entry == 3 ? "Keyboard demo" :
       entry == 4 ? "System status" : "Future features", C_MUTED, bg, 1);
@@ -528,7 +545,7 @@ void drawModuleScan(bool full) {
     drawText(24, 154, "LEFT GPIO1/2   RIGHT GPIO42/41", C_ACCENT, C_BG, 1);
     drawRect(24, 194, 432, 58, C_LINE);
     drawText(40, 211, "The menu updates automatically.", C_MUTED, C_BG, 1);
-    drawText(40, 231, "Supported: IR / Crypto / WiFi", C_MUTED, C_BG, 1);
+    drawText(40, 231, "Supported: IR / Crypto / WiFi / BLE", C_MUTED, C_BG, 1);
     drawBottomBar("LEFT Back", "Auto detecting", "");
   } else {
     drawBadge(24, 48, "CONNECTED", C_ACCENT, C_BG);
@@ -537,12 +554,12 @@ void drawModuleScan(bool full) {
     drawText(24, 76, moduleView.kind == MODULE_IR ? "IR Transceiver" :
              moduleView.kind == MODULE_CRYPTO ?
                (moduleView.version >= 2 ? "Crypto Selector" : "XTEA Demo Engine") :
-             "WiFi Feature Module",
+             moduleView.kind == MODULE_BLE ? "ESP32-C3 BLE Scanner" : "WiFi Feature Module",
              C_WHITE, C_BG, 2);
     drawText(24, 100,
              String(moduleView.kind == MODULE_IR ? "I2C 0x30   Protocol v" :
                     moduleView.kind == MODULE_CRYPTO ? "I2C 0x31   Protocol v" :
-                    "I2C 0x32   Protocol v") +
+                    moduleView.kind == MODULE_BLE ? "I2C 0x33   Protocol v" : "I2C 0x32   Protocol v") +
              String(moduleView.version), C_MUTED, C_BG, 1);
 
     drawRect(24, 120, 432, 46, C_LINE);
@@ -583,6 +600,11 @@ void drawModuleScan(bool full) {
         drawText(38, 148, (moduleView.flags & CRYPTO_MODULE_FLAG_RESULT_READY) ? tag : "TAG -- -- --",
                  C_MUTED, C_BG, 1);
       }
+    } else if (moduleView.kind == MODULE_BLE) {
+      drawText(38, 128, (moduleView.flags & LogicCubeBLE::Busy) ? "SCANNING" :
+        (moduleView.flags & LogicCubeBLE::Failed) ? "SCAN FAILED" : "BLE READY",
+        (moduleView.flags & LogicCubeBLE::Failed) ? C_DANGER : C_ACCENT, C_BG, 2);
+      drawText(38, 150, String("Saved devices: ") + String(moduleView.events), C_MUTED, C_BG, 1);
     } else if (moduleView.kind == MODULE_WIFI) {
       const bool ready = moduleView.flags & WIFI_MODULE_FLAG_READY;
       drawText(38, 134, (moduleView.flags & 0x02) ? "SCANNING" : ready ? "WIFI READY" : "NOT READY",
@@ -604,12 +626,12 @@ void drawModuleScan(bool full) {
                           moduleView.kind == MODULE_IR ? "Send IR Test" :
                           moduleView.kind == MODULE_CRYPTO ?
                             (moduleView.version >= 2 ? "Open Crypto Lab" : "Run Cipher Demo") :
-                            "Start WiFi Scan");
+                            moduleView.kind == MODULE_BLE ? "Start BLE Scan" : "Start WiFi Scan");
       drawModuleActionRow(1, 224,
                           moduleView.kind == MODULE_IR ? "Clear Activity" :
                           moduleView.kind == MODULE_CRYPTO ?
                             (moduleView.version >= 2 ? "Clear Change Count" : "Clear Results") :
-                            "View WiFi Results");
+                            moduleView.kind == MODULE_BLE ? "View BLE Results" : "View WiFi Results");
     }
 
     const char *message = moduleActionStatus == MODULE_ACTION_TX_SENT ? "IR test command sent." :
@@ -690,7 +712,8 @@ void drawScanRow(const ScanView &view, int index, bool wifi) {
 }
 
 void drawScanScreen(ScanView &view, bool wifi, bool full) {
-  if (full) beginScreen(wifi ? (wifiScanFromModule ? "C5 WiFi Scan" : "S3 WiFi Scan") : "BLE Scan");
+  if (full) beginScreen(wifi ? (wifiScanFromModule ? "C5 WiFi Scan" : "S3 WiFi Scan") :
+                       bleScanFromModule ? "C3 BLE Scan" : "S3 BLE Scan");
   const int page = view.selected / UiTheme::rowsPerPage;
   const bool newData = full || renderCache.revision != view.revision || renderCache.stage != view.stage;
   const bool newPage = newData || renderCache.page != page;
@@ -710,8 +733,9 @@ void drawScanScreen(ScanView &view, bool wifi, bool full) {
     if (wifi)
       drawText(UiTheme::margin, 60, String("Band: ") +
                (wifiScanFromModule ? LogicCubeWiFi::bandText(wifiResultsBand) : "2.4 GHz"), C_MUTED, C_BG, 1);
-    else if (view.stage == SCAN_READY && view.count > 0)
-      drawText(UiTheme::margin, 60, "UP/DOWN Select", C_MUTED, C_BG, 1);
+    else drawText(UiTheme::margin, 60, bleScanFromModule ?
+      (bleResultsPort == 0 ? "Source: LEFT BLE module" : "Source: RIGHT BLE module") :
+      "Source: main ESP32-S3", C_MUTED, C_BG, 1);
     const int h = 3 * UiTheme::listRowHeight + 2 * UiTheme::listRowGap;
     fillRect(UiTheme::margin, UiTheme::listTop, TFT_W - 2 * UiTheme::margin, h, C_BG);
     if (view.stage == SCAN_READY && view.count > 0) {
@@ -723,7 +747,8 @@ void drawScanScreen(ScanView &view, bool wifi, bool full) {
       drawText(28, 116, message, view.stage == SCAN_FAILED ? C_DANGER : C_WHITE, C_BG, 2);
       drawText(28, 152, view.stage == SCAN_RUNNING ?
           (wifi ? (wifiScanFromModule ? "C5 scan. Please wait." :
-                   "S3 2.4 GHz scan. Please wait.") : "BLE advertising scan: 4 seconds.") :
+                   "S3 2.4 GHz scan. Please wait.") :
+                   bleScanFromModule ? "C3 scan / transfer. Please wait." : "BLE advertising scan: 4 seconds.") :
           view.stage == SCAN_FAILED ? "Press OK to retry." :
           view.stage == SCAN_READY ? "Press OK to scan again." : "Results will appear here.", C_MUTED, C_BG, 1);
     }
@@ -733,7 +758,7 @@ void drawScanScreen(ScanView &view, bool wifi, bool full) {
     if (view.count > 0) drawScanRow(view, view.selected, wifi);
   }
   if (newData) {
-    if (view.stage == SCAN_RUNNING) drawBottomBar("", "Scanning... please wait", "");
+    if (view.stage == SCAN_RUNNING) drawBottomBar(!wifi && bleScanFromModule ? "LEFT Back" : "", "Scanning... please wait", "");
     else drawBottomBar("LEFT Back", view.count > 0 ? "RIGHT Detail" : "", "OK Scan");
   }
   renderCache.page = page;
@@ -1019,7 +1044,7 @@ int movedIndex(int value, int count) {
 }
 
 void handleScan(ScanView &view, bool wifi) {
-  if (keyLeft) { goToScreen(wifi ? wifiScanReturnScreen : SCREEN_MAIN_MENU); return; }
+  if (keyLeft) { goToScreen(wifi ? wifiScanReturnScreen : bleScanReturnScreen); return; }
   if (view.stage == SCAN_RUNNING) return;
   const int next = movedIndex(view.selected, view.count);
   if (next != view.selected) { view.selected = next; needRedraw = true; }
@@ -1050,7 +1075,10 @@ void handleCurrentScreen() {
         if (entry < 2) {
           selectModulePort(entry);
           goToScreen(SCREEN_MODULE_SCAN);
-        } else goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
+        } else {
+          if (entry == 2) bleScanReturnScreen = SCREEN_MAIN_MENU;
+          goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
+        }
       }
       break;
     }
@@ -1062,7 +1090,10 @@ void handleCurrentScreen() {
         if (entry < 2) {
           selectModulePort(entry);
           goToScreen(SCREEN_MODULE_SCAN);
-        } else goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
+        } else {
+          if (entry == 2) bleScanReturnScreen = SCREEN_MAIN_MENU;
+          goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
+        }
       }
       break;
     case SCREEN_MODULE_SCAN:
@@ -1106,6 +1137,8 @@ void handleCurrentScreen() {
               goToScreen(SCREEN_WIFI_SCAN);
               if (moduleActionIndex == 0) performWiFiScan();
             }
+          } else if (moduleView.kind == MODULE_BLE) {
+            openBLEModuleResults(moduleActionIndex == 0);
           }
         }
       }

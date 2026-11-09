@@ -1,0 +1,626 @@
+--- before/ble_module_control.h
++++ after/ble_module_control.h
+@@ -0,0 +1,180 @@
++#pragma once
++#include "ble_module_protocol.h"
++
++bool externalBLEActive = false, externalBLEReading = false;
++bool externalBLEStartRequested = false;
++uint8_t externalBLEPort = 0, externalBLECount = 0, externalBLEIndex = 0;
++uint8_t externalBLEChunk = 0, externalBLEGeneration = 0, externalBLEFailures = 0;
++unsigned long externalBLEStartedMs = 0, externalBLELastPollMs = 0;
++uint8_t externalBLERecord[LogicCubeBLE::RecordBytes] = {};
++
++bool readBLEPacketOnPort(uint8_t port, uint8_t command, uint8_t *packet) {
++  TwoWire &bus = port == 0 ? Wire : RightWire;
++  bus.beginTransmission(BLE_MODULE_ADDRESS);
++  bus.write(command);
++  if (bus.endTransmission() != 0) return false;
++  delay(5); // STOP lets the C3 Wire task consume the command before its read.
++  if (bus.requestFrom((uint8_t)BLE_MODULE_ADDRESS,
++                      (uint8_t)LogicCubeBLE::PacketBytes) != LogicCubeBLE::PacketBytes) {
++    while (bus.available()) bus.read();
++    return false;
++  }
++  for (uint8_t i = 0; i < LogicCubeBLE::PacketBytes; ++i) packet[i] = bus.read();
++  return LogicCubeBLE::valid(packet, LogicCubeBLE::PacketBytes);
++}
++
++void failExternalBLEScan(const char *reason) {
++  externalBLEActive = false;
++  bleScan.count = 0;
++  bleScan.total = 0;
++  finishScan(bleScan, false);
++  serialLog("BLE MODULE", reason);
++}
++
++void externalBLEPacketFailed(const char *reason) {
++  if (++externalBLEFailures >= 3) failExternalBLEScan(reason);
++}
++
++void startExternalBLEScan(uint8_t port, bool startRadioScan) {
++  if (externalBLEActive) return;
++  if (!moduleSlots[port].connected || moduleSlots[port].kind != MODULE_BLE) {
++    bleScanFromModule = true;
++    bleResultsPort = port;
++    failExternalBLEScan("BLE module is disconnected");
++    return;
++  }
++  if (!bleScanFromModule || bleResultsPort != port) screenDrawn = false;
++  bleScanFromModule = true;
++  bleResultsPort = port;
++  externalBLEPort = port;
++  externalBLEStartRequested = startRadioScan;
++  externalBLEReading = false;
++  externalBLECount = externalBLEIndex = externalBLEChunk = externalBLEFailures = 0;
++  externalBLEStartedMs = millis();
++  externalBLELastPollMs = millis();
++  beginScan(bleScan);
++  if (startRadioScan) {
++    TwoWire &bus = port == 0 ? Wire : RightWire;
++    bus.beginTransmission(BLE_MODULE_ADDRESS);
++    bus.write(LogicCubeBLE::StartScan);
++    if (bus.endTransmission() != 0) {
++      failExternalBLEScan("Scan command not acknowledged");
++      return;
++    }
++  }
++  externalBLEActive = true;
++  serialLog("BLE MODULE", startRadioScan ? "External C3 scan requested" : "Reading C3 saved results");
++}
++
++void openBLEModuleResults(bool startScan) {
++  if (externalBLEActive && externalBLEPort != selectedModulePort) {
++    serialLog("BLE MODULE", "Wait for the other port's BLE transfer");
++    return;
++  }
++  bleScanReturnScreen = SCREEN_MODULE_SCAN;
++  goToScreen(SCREEN_BLE_SCAN);
++  startExternalBLEScan(selectedModulePort, startScan);
++}
++
++bool startPreferredExternalBLEScan() {
++  if (externalBLEActive) return true;
++  if (bleScanReturnScreen == SCREEN_MODULE_SCAN && bleScanFromModule) {
++    startExternalBLEScan(bleResultsPort, true);
++    return true; // Never silently switch to the S3 radio for a module screen.
++  }
++  for (uint8_t i = 0; i < 2; ++i) {
++    const uint8_t port = i == 0 ? selectedModulePort : 1 - selectedModulePort;
++    if (moduleSlots[port].connected && moduleSlots[port].kind == MODULE_BLE) {
++      startExternalBLEScan(port, true);
++      return true;
++    }
++  }
++  return false;
++}
++
++void serviceExternalBLEScan() {
++  if (!externalBLEActive) return;
++  namespace P = LogicCubeBLE;
++  const ModuleView &module = moduleSlots[externalBLEPort];
++  if (!module.connected || module.kind != MODULE_BLE || module.version != P::Version) {
++    failExternalBLEScan("Module disconnected or firmware changed");
++    return;
++  }
++  if (millis() - externalBLEStartedMs > 25000) {
++    failExternalBLEScan("Scan/result transfer timed out");
++    return;
++  }
++  const unsigned long interval = externalBLEReading ? 30 : 200;
++  if (millis() - externalBLELastPollMs < interval) return;
++  externalBLELastPollMs = millis();
++  uint8_t packet[P::PacketBytes];
++  if (!externalBLEReading) {
++    if (!readBLEPacketOnPort(externalBLEPort, P::ReadStatus, packet) || !P::statusValid(packet)) {
++      externalBLEPacketFailed("Status read/checksum failed");
++      return;
++    }
++    externalBLEFailures = 0;
++    if (packet[3] & P::Failed) { failExternalBLEScan("C3 radio scan failed"); return; }
++    if (packet[3] & P::Busy) return;
++    if (!(packet[3] & P::Complete)) {
++      if (externalBLEStartRequested) {
++        if (millis() - externalBLEStartedMs > 2000)
++          failExternalBLEScan("C3 restarted or scan command was not accepted");
++        return;
++      }
++      externalBLEActive = false;
++      finishScan(bleScan, true); // An idle module has no volatile saved results.
++      return;
++    }
++    externalBLECount = packet[4];
++    externalBLEGeneration = packet[5];
++    bleScan.total = (uint16_t)packet[7] | ((uint16_t)packet[8] << 8);
++    if (bleScan.total < externalBLECount) { failExternalBLEScan("Invalid BLE result total"); return; }
++    externalBLEReading = true;
++    if (!externalBLECount) {
++      externalBLEActive = false;
++      finishScan(bleScan, true);
++    }
++    return;
++  }
++  const uint8_t command = P::FirstChunk + externalBLEIndex * P::RecordChunks + externalBLEChunk;
++  if (!readBLEPacketOnPort(externalBLEPort, command, packet) || packet[0] != 0x4C ||
++      packet[1] != 0x44 || packet[2] != P::Version || packet[3] != externalBLEGeneration ||
++      packet[4] != externalBLEIndex || packet[5] != externalBLEChunk) {
++    externalBLEPacketFailed("BLE result checksum/identity/generation failed");
++    return;
++  }
++  const uint8_t offset = externalBLEChunk * P::ChunkPayload;
++  const uint8_t remaining = P::RecordBytes - offset;
++  memcpy(externalBLERecord + offset, packet + 6,
++         remaining < P::ChunkPayload ? remaining : P::ChunkPayload);
++  if (++externalBLEChunk < P::RecordChunks) return;
++  externalBLEChunk = 0;
++  const int16_t rssi = (int16_t)((uint16_t)externalBLERecord[38] |
++                                          ((uint16_t)externalBLERecord[39] << 8));
++  if (!P::valid(externalBLERecord, P::RecordBytes) || externalBLERecord[41] > P::NameBytes ||
++      externalBLERecord[40] > 3 || rssi < -127 || rssi > 20) {
++    externalBLEPacketFailed("Invalid BLE record");
++    return;
++  }
++  externalBLEFailures = 0;
++  char name[P::NameBytes + 1] = {};
++  memcpy(name, externalBLERecord, externalBLERecord[41]);
++  ScanEntry &entry = bleScan.entries[externalBLEIndex];
++  entry.name = name[0] ? name : "<no name>";
++  char address[18];
++  snprintf(address, sizeof(address), "%02X:%02X:%02X:%02X:%02X:%02X",
++    externalBLERecord[32], externalBLERecord[33], externalBLERecord[34],
++    externalBLERecord[35], externalBLERecord[36], externalBLERecord[37]);
++  entry.address = address;
++  entry.rssi = rssi;
++  entry.channel = 0;
++  entry.security = "";
++  if (++externalBLEIndex == externalBLECount) {
++    bleScan.count = externalBLECount;
++    externalBLEActive = false;
++    finishScan(bleScan, true);
++    serialLog("BLE MODULE", String("Found ") + String(bleScan.total) +
++              "; stored " + String(bleScan.count));
++  }
++}
+--- before/ble_module_protocol.h
++++ after/ble_module_protocol.h
+@@ -0,0 +1,45 @@
++#pragma once
++#include <stddef.h>
++#include <stdint.h>
++
++namespace LogicCubeBLE {
++constexpr uint8_t Address = 0x33;
++constexpr uint8_t Version = 1;
++constexpr uint8_t PacketBytes = 32;
++constexpr uint8_t MaxResults = 20;
++constexpr uint8_t NameBytes = 32;
++constexpr uint8_t RecordBytes = 45;
++constexpr uint8_t ChunkPayload = 24;
++constexpr uint8_t RecordChunks = (RecordBytes + ChunkPayload - 1) / ChunkPayload;
++constexpr uint8_t Identity = 0x00, StartScan = 0x20, ReadStatus = 0x21, Clear = 0x22;
++constexpr uint8_t FirstChunk = 0x40;
++constexpr uint8_t Ready = 0x01, Busy = 0x02, Complete = 0x04, Failed = 0x08;
++enum Error : uint8_t { OK, RadioFailure, BusyError, InvalidCommand };
++// Status: L B version flags count generation error totalLE[2] ... CRC16LE[2].
++// Chunk: L D version generation index chunk payload[24] CRC16LE[2].
++// Record: name[32], address[6], RSSI int16LE, addressType, nameLength,
++// reserved, CRC16LE[2]. Results are frozen until StartScan/Clear.
++inline uint16_t crc16(const uint8_t *data, size_t size) {
++  uint16_t crc = 0xFFFF;
++  for (size_t i = 0; i < size; ++i) {
++    crc ^= (uint16_t)data[i] << 8;
++    for (uint8_t bit = 0; bit < 8; ++bit)
++      crc = (crc & 0x8000) ? (uint16_t)((crc << 1) ^ 0x1021) : (uint16_t)(crc << 1);
++  }
++  return crc;
++}
++inline void seal(uint8_t *data, size_t size) {
++  const uint16_t crc = crc16(data, size - 2);
++  data[size - 2] = (uint8_t)crc;
++  data[size - 1] = (uint8_t)(crc >> 8);
++}
++inline bool valid(const uint8_t *data, size_t size) {
++  return size >= 2 && crc16(data, size - 2) ==
++      ((uint16_t)data[size - 2] | ((uint16_t)data[size - 1] << 8));
++}
++inline bool statusValid(const uint8_t *packet) {
++  return packet[0] == 0x4C && packet[1] == 0x42 && packet[2] == Version &&
++      packet[4] <= MaxResults && valid(packet, PacketBytes);
++}
++static_assert(FirstChunk + MaxResults * RecordChunks < 0x80, "Chunk commands must not overlap");
++}
+--- before/hardware_config.h
++++ after/hardware_config.h
+@@ -53,6 +53,7 @@
+ #define WIFI_MODULE_ADDRESS 0x32
+ #define WIFI_MODULE_COMMAND_BLINK_STATUS 0x01
+ #define WIFI_MODULE_FLAG_READY 0x01
++#define BLE_MODULE_ADDRESS 0x33
+ 
+ constexpr bool logicCubePinsUnique() {
+   constexpr int pins[] = {BTN_UP, BTN_DOWN, BTN_LEFT, BTN_RIGHT, BTN_OK,
+--- before/LogicCube_main_Demo.ino
++++ after/LogicCube_main_Demo.ino
+@@ -60,11 +60,12 @@
+ #include "font5x7.h"
+ #include "crypto_engine.h"
+ #include "wifi_module_protocol.h"
++#include "ble_module_protocol.h"
+ 
+ #define PROJECT_NAME "LogicCube"
+ #define BOARD_NAME "ESP32-S3"
+ #define DISPLAY_NAME "ILI9488 SPI TFT"
+-#define FIRMWARE_VER "v5.4.0 Legacy WiFi Demo"
++#define FIRMWARE_VER "v5.5.0 Legacy WiFi + BLE Demo"
+ #define C_BG UiTheme::background
+ #define C_PANEL UiTheme::panel
+ #define C_PANEL_HI UiTheme::selected
+@@ -1218,6 +1219,12 @@
+ 
+ bool readModulePacket(TwoWire &bus, uint8_t address, uint8_t expectedType, uint8_t packetSize,
+                       ModuleView &detected) {
++  if (address == BLE_MODULE_ADDRESS) {
++    bus.beginTransmission(address);
++    bus.write(LogicCubeBLE::Identity);
++    if (bus.endTransmission() != 0) return false;
++    delay(5);
++  }
+   if (address == WIFI_MODULE_ADDRESS) {
+     // Match the working explicit probe: the native C5 driver prepares its
+     // response after an address-only transaction finishes with STOP.
+@@ -1231,11 +1238,12 @@
+     return false;
+   }
+ 
+-  const uint8_t magic0 = bus.read();
+-  const uint8_t magic1 = bus.read();
+-  const uint8_t version = bus.read();
+-  const uint8_t flags = bus.read();
+-  const uint8_t events = bus.read();
++  uint8_t packet[LogicCubeBLE::PacketBytes] = {};
++  if (packetSize > sizeof(packet)) { while (bus.available()) bus.read(); return false; }
++  for (uint8_t i = 0; i < packetSize; ++i) packet[i] = bus.read();
++  const uint8_t magic0 = packet[0], magic1 = packet[1], version = packet[2];
++  const uint8_t flags = packet[3], events = packet[4];
++  if (address == BLE_MODULE_ADDRESS && !LogicCubeBLE::statusValid(packet)) return false;
+   if (magic0 != 0x4C || magic1 != expectedType || version == 0) {
+     while (bus.available()) bus.read();
+     return false;
+@@ -1243,13 +1251,14 @@
+ 
+   detected.connected = true;
+   detected.kind = expectedType == 0x49 ? MODULE_IR :
+-                  expectedType == 0x43 ? MODULE_CRYPTO : MODULE_WIFI;
++                  expectedType == 0x43 ? MODULE_CRYPTO :
++                  expectedType == 0x42 ? MODULE_BLE : MODULE_WIFI;
+   detected.address = address;
+   detected.version = version;
+   detected.flags = flags;
+   detected.events = events;
+   for (uint8_t i = 0; i < 3; ++i)
+-    detected.resultTag[i] = bus.available() ? bus.read() : 0;
++    detected.resultTag[i] = 5 + i < packetSize ? packet[5 + i] : 0;
+   while (bus.available()) bus.read();
+   return true;
+ }
+@@ -1260,7 +1269,8 @@
+   // Once WiFi responds, no IR/Crypto reads are sent on this bus this cycle.
+   if (readModulePacket(bus, WIFI_MODULE_ADDRESS, 0x57, 5, detected)) return true;
+   if (readModulePacket(bus, IR_MODULE_ADDRESS, 0x49, 5, detected)) return true;
+-  return readModulePacket(bus, CRYPTO_MODULE_ADDRESS, 0x43, 8, detected);
++  if (readModulePacket(bus, CRYPTO_MODULE_ADDRESS, 0x43, 8, detected)) return true;
++  return readModulePacket(bus, BLE_MODULE_ADDRESS, 0x42, LogicCubeBLE::PacketBytes, detected);
+ }
+ 
+ void publishModuleState(const ModuleView &next) {
+@@ -1312,6 +1322,7 @@
+     const String message = !moduleView.connected ? "Module disconnected" :
+                            moduleView.kind == MODULE_IR ? "IR module connected at 0x30" :
+                            moduleView.kind == MODULE_CRYPTO ? "Crypto module connected at 0x31" :
++                           moduleView.kind == MODULE_BLE ? "BLE module connected at 0x33" :
+                            "WiFi module connected at 0x32";
+     serialLog("MODULE", String(moduleView.connected ?
+               (moduleView.port == 0 ? "LEFT: " : "RIGHT: ") : "") + message);
+@@ -1440,6 +1451,7 @@
+   const char *moduleName = !moduleView.connected ? "none" :
+                            moduleView.kind == MODULE_IR ? "IR" :
+                            moduleView.kind == MODULE_CRYPTO ? "crypto" :
++                           moduleView.kind == MODULE_BLE ? "BLE" :
+                            "WiFi";
+ 
+   Serial.printf("[DIAG] uptime_ms=%lu reset=%s(%d)\n",
+@@ -1723,6 +1735,8 @@
+   ++view.revision;
+   needRedraw = true;
+ }
++
++#include "ble_module_control.h"
+ 
+ bool c5ScanActive = false;
+ bool c5ReadingResults = false;
+@@ -1850,15 +1864,6 @@
+ void serviceC5WiFiAP() {
+   if (!c5APTracking || c5ScanActive || c5ScanStarting(c5APPort)) return;
+   const ModuleView &module = moduleSlots[c5APPort];
+-  if (isLegacyWiFiDemo(module)) {
+-    const uint8_t clients = wifiAPState == LogicCubeWiFi::APRunning ? WiFi.softAPgetStationNum() : 0;
+-    if (!wifiAPKnown || clients != wifiAPClients) needRedraw = true;
+-    wifiAPKnown = true;
+-    wifiAPClients = clients;
+-    return;
+-  }
+-  // Stop the local demo AP if its identity module was removed.
+-  if (!module.connected && (WiFi.getMode() == WIFI_AP || WiFi.getMode() == WIFI_AP_STA)) WiFi.softAPdisconnect(true);
+   if (!module.connected || module.kind != MODULE_WIFI || module.version < LogicCubeWiFi::APVersion) {
+     if (wifiAPKnown || c5APChanging) {
+       wifiAPKnown = false;
+@@ -2106,6 +2111,9 @@
+ }
+ 
+ void performBLEScan() {
++  if (startPreferredExternalBLEScan()) return;
++  if (bleScanFromModule) screenDrawn = false;
++  bleScanFromModule = false;
+   beginScan(bleScan);
+   serialLog("BLE", "Scan start");
+   static bool initialized = false;
+@@ -2289,7 +2297,7 @@
+   pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
+   pinMode(MODULE_SCL_PIN, INPUT_PULLUP);
+ 
+-  serialLog("MODULE", "Auto detection ready: IR/Crypto/WiFi I2C");
++  serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31 WiFi=0x32 BLE=0x33");
+   pinMode(RIGHT_MODULE_SDA_PIN, INPUT_PULLUP);
+   pinMode(RIGHT_MODULE_SCL_PIN, INPUT_PULLUP);
+   RightWire.begin(RIGHT_MODULE_SDA_PIN, RIGHT_MODULE_SCL_PIN);
+@@ -2403,6 +2411,7 @@
+   pollModuleBus();
+   pollRightModuleBus();
+   serviceC5WiFiScan();
++  serviceExternalBLEScan();
+   serviceC5WiFiAP();
+   serviceC5Network();
+ 
+--- before/ui_screens.h
++++ after/ui_screens.h
+@@ -1,5 +1,6 @@
+   #pragma once
+ #include "wifi_module_protocol.h"
++#include "ble_module_protocol.h"
+ 
+ // The display primitives and Arduino String are supplied by the sketch.
+ // This same file is compiled by tests/ui_host.cpp with a framebuffer backend.
+@@ -12,7 +13,7 @@
+   SCREEN_CRYPTO_INPUT, SCREEN_CRYPTO_KEY, SCREEN_CRYPTO_RESULT, SCREEN_C5_WIFI_TOOLS, SCREEN_C5_NETWORK
+ };
+ enum ScanStage { SCAN_IDLE, SCAN_RUNNING, SCAN_READY, SCAN_FAILED };
+-enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI };
++enum ModuleKind : uint8_t { MODULE_NONE, MODULE_IR, MODULE_CRYPTO, MODULE_WIFI, MODULE_BLE };
+ enum ModuleActionStatus {
+   MODULE_ACTION_NONE,
+   MODULE_ACTION_TX_SENT,
+@@ -62,6 +63,7 @@
+ ScreenState currentScreen = SCREEN_MAIN_MENU;
+ ScreenState lastDrawnScreen = SCREEN_MAIN_MENU;
+ ScreenState wifiScanReturnScreen = SCREEN_MAIN_MENU;
++ScreenState bleScanReturnScreen = SCREEN_MAIN_MENU;
+ bool screenDrawn = false;
+ bool needRedraw = true;
+ RenderCache renderCache;
+@@ -82,6 +84,8 @@
+ void requestC5Network(uint8_t op, const uint8_t *payload, uint16_t length);
+ void runC5NetworkMenuAction(int index);
+ ScanView bleScan;
++bool bleScanFromModule = false;
++uint8_t bleResultsPort = 0;
+ ModuleView moduleView;
+ ModuleView moduleSlots[2];
+ uint8_t selectedModulePort = 0;
+@@ -93,6 +97,7 @@
+   return module.connected && module.kind == MODULE_WIFI &&
+       (module.version >= LogicCubeWiFi::APVersion || isLegacyWiFiDemo(module));
+ }
++
+ bool batteryReadingValid = false;
+ uint16_t batteryMillivolts = 0;
+ uint8_t batteryPercent = 0;
+@@ -164,7 +169,7 @@
+   if (entry < 2) {
+     const ModuleKind kind = moduleSlots[entry].kind;
+     return kind == MODULE_WIFI ? "WiFi" : kind == MODULE_IR ? "IR" :
+-        kind == MODULE_CRYPTO ? "Crypto" : "Module";
++        kind == MODULE_CRYPTO ? "Crypto" : kind == MODULE_BLE ? "BLE Module" : "Module";
+   }
+   return entry == 2 ? "BLE Scan" : entry == 3 ? "USB HID Demo" : "Board Info";
+ }
+@@ -173,6 +178,7 @@
+   if (entry < 2) {
+     const ModuleView &module = moduleSlots[entry];
+     if (module.kind == MODULE_WIFI) return "WiFi scan / results / access point";
++    if (module.kind == MODULE_BLE) return "Nearby BLE devices / name / address / RSSI";
+     if (module.kind == MODULE_IR) return module.version >= 2 ? "Record / replay IR signals" : "IR receiver / transmitter test";
+     if (module.kind == MODULE_CRYPTO) return "Encryption tools / key / verification";
+     return "Open connected module tools";
+@@ -200,6 +206,7 @@
+ bool clearCryptoModuleState();
+ bool requestWiFiModuleBlink();
+ void openC5WiFiTools();
++void openBLEModuleResults(bool startScan);
+ void toggleC5WiFiAP();
+ void selectModulePort(uint8_t port);
+ bool executeCryptoLab();
+@@ -358,6 +365,7 @@
+   if (moduleView.kind == MODULE_IR) return "IR Module";
+   if (moduleView.kind == MODULE_CRYPTO) return "Crypto Module";
+   if (moduleView.kind == MODULE_WIFI) return "WiFi Module";
++  if (moduleView.kind == MODULE_BLE) return "BLE Module";
+   return "Modules";
+ }
+ 
+@@ -365,6 +373,7 @@
+   if (moduleView.kind == MODULE_IR) return "IR ONLINE";
+   if (moduleView.kind == MODULE_CRYPTO) return "CRYPTO ONLINE";
+   if (moduleView.kind == MODULE_WIFI) return "WIFI ONLINE";
++  if (moduleView.kind == MODULE_BLE) return "BLE ONLINE";
+   return "AUTO DETECT";
+ }
+ 
+@@ -395,6 +404,14 @@
+ void drawHomeIcon(int entry, int x, int y, uint16_t color, uint16_t bg) {
+   if (entry < 2 && moduleSlots[entry].connected) {
+     if (moduleSlots[entry].kind == MODULE_WIFI) { drawWifiMark(x - 2, y); return; }
++    if (moduleSlots[entry].kind == MODULE_BLE) {
++      drawHomeIconLine(x + 18, y, x + 18, y + 30, color);
++      drawHomeIconLine(x + 18, y, x + 29, y + 8, color);
++      drawHomeIconLine(x + 29, y + 8, x + 7, y + 24, color);
++      drawHomeIconLine(x + 7, y + 6, x + 29, y + 22, color);
++      drawHomeIconLine(x + 29, y + 22, x + 18, y + 30, color);
++      return;
++    }
+     if (moduleSlots[entry].kind == MODULE_IR) {
+       drawRect(x + 8, y, 20, 30, color);
+       for (int row = 0; row < 2; ++row)
+@@ -460,7 +477,8 @@
+     const ModuleView &module = moduleSlots[entry];
+     const String detail = !connected ? "Connect a module" : module.kind == MODULE_WIFI ?
+         (module.version >= LogicCubeWiFi::APVersion ? "2.4 / 5 GHz - AP" : "WiFi scan") :
+-        module.kind == MODULE_IR ? "Record / Replay" : "Encryption tools";
++        module.kind == MODULE_IR ? "Record / Replay" :
++        module.kind == MODULE_BLE ? "Scan / RSSI / Address" : "Encryption tools";
+     homeCardText(x, y + 94, detail, C_MUTED, bg, 1);
+   } else homeCardText(x, y + 84, entry == 2 ? "Nearby devices" : entry == 3 ? "Keyboard demo" :
+       entry == 4 ? "System status" : "Future features", C_MUTED, bg, 1);
+@@ -536,7 +554,7 @@
+     drawText(24, 154, "LEFT GPIO1/2   RIGHT GPIO42/41", C_ACCENT, C_BG, 1);
+     drawRect(24, 194, 432, 58, C_LINE);
+     drawText(40, 211, "The menu updates automatically.", C_MUTED, C_BG, 1);
+-    drawText(40, 231, "Supported: IR / Crypto / WiFi", C_MUTED, C_BG, 1);
++    drawText(40, 231, "Supported: IR / Crypto / WiFi / BLE", C_MUTED, C_BG, 1);
+     drawBottomBar("LEFT Back", "Auto detecting", "");
+   } else {
+     drawBadge(24, 48, "CONNECTED", C_ACCENT, C_BG);
+@@ -545,12 +563,12 @@
+     drawText(24, 76, moduleView.kind == MODULE_IR ? "IR Transceiver" :
+              moduleView.kind == MODULE_CRYPTO ?
+                (moduleView.version >= 2 ? "Crypto Selector" : "XTEA Demo Engine") :
+-             "WiFi Feature Module",
++             moduleView.kind == MODULE_BLE ? "ESP32-C3 BLE Scanner" : "WiFi Feature Module",
+              C_WHITE, C_BG, 2);
+     drawText(24, 100,
+              String(moduleView.kind == MODULE_IR ? "I2C 0x30   Protocol v" :
+                     moduleView.kind == MODULE_CRYPTO ? "I2C 0x31   Protocol v" :
+-                    "I2C 0x32   Protocol v") +
++                    moduleView.kind == MODULE_BLE ? "I2C 0x33   Protocol v" : "I2C 0x32   Protocol v") +
+              String(moduleView.version), C_MUTED, C_BG, 1);
+ 
+     drawRect(24, 120, 432, 46, C_LINE);
+@@ -591,6 +609,11 @@
+         drawText(38, 148, (moduleView.flags & CRYPTO_MODULE_FLAG_RESULT_READY) ? tag : "TAG -- -- --",
+                  C_MUTED, C_BG, 1);
+       }
++    } else if (moduleView.kind == MODULE_BLE) {
++      drawText(38, 128, (moduleView.flags & LogicCubeBLE::Busy) ? "SCANNING" :
++        (moduleView.flags & LogicCubeBLE::Failed) ? "SCAN FAILED" : "BLE READY",
++        (moduleView.flags & LogicCubeBLE::Failed) ? C_DANGER : C_ACCENT, C_BG, 2);
++      drawText(38, 150, String("Saved devices: ") + String(moduleView.events), C_MUTED, C_BG, 1);
+     } else if (moduleView.kind == MODULE_WIFI) {
+       const bool ready = moduleView.flags & WIFI_MODULE_FLAG_READY;
+       drawText(38, 134, (moduleView.flags & 0x02) ? "SCANNING" : ready ? "WIFI READY" : "NOT READY",
+@@ -612,12 +635,12 @@
+                           moduleView.kind == MODULE_IR ? "Send IR Test" :
+                           moduleView.kind == MODULE_CRYPTO ?
+                             (moduleView.version >= 2 ? "Open Crypto Lab" : "Run Cipher Demo") :
+-                            "Start WiFi Scan");
++                            moduleView.kind == MODULE_BLE ? "Start BLE Scan" : "Start WiFi Scan");
+       drawModuleActionRow(1, 224,
+                           moduleView.kind == MODULE_IR ? "Clear Activity" :
+                           moduleView.kind == MODULE_CRYPTO ?
+                             (moduleView.version >= 2 ? "Clear Change Count" : "Clear Results") :
+-                            "View WiFi Results");
++                            moduleView.kind == MODULE_BLE ? "View BLE Results" : "View WiFi Results");
+     }
+ 
+     const char *message = moduleActionStatus == MODULE_ACTION_TX_SENT ? "IR test command sent." :
+@@ -698,7 +721,8 @@
+ }
+ 
+ void drawScanScreen(ScanView &view, bool wifi, bool full) {
+-  if (full) beginScreen(wifi ? (wifiScanFromModule ? "C5 WiFi Scan" : "S3 WiFi Scan") : "BLE Scan");
++  if (full) beginScreen(wifi ? (wifiScanFromModule ? "C5 WiFi Scan" : "S3 WiFi Scan") :
++                       bleScanFromModule ? "C3 BLE Scan" : "S3 BLE Scan");
+   const int page = view.selected / UiTheme::rowsPerPage;
+   const bool newData = full || renderCache.revision != view.revision || renderCache.stage != view.stage;
+   const bool newPage = newData || renderCache.page != page;
+@@ -718,8 +742,9 @@
+     if (wifi)
+       drawText(UiTheme::margin, 60, String("Band: ") +
+                (wifiScanFromModule ? LogicCubeWiFi::bandText(wifiResultsBand) : "2.4 GHz"), C_MUTED, C_BG, 1);
+-    else if (view.stage == SCAN_READY && view.count > 0)
+-      drawText(UiTheme::margin, 60, "UP/DOWN Select", C_MUTED, C_BG, 1);
++    else drawText(UiTheme::margin, 60, bleScanFromModule ?
++      (bleResultsPort == 0 ? "Source: LEFT BLE module" : "Source: RIGHT BLE module") :
++      "Source: main ESP32-S3", C_MUTED, C_BG, 1);
+     const int h = 3 * UiTheme::listRowHeight + 2 * UiTheme::listRowGap;
+     fillRect(UiTheme::margin, UiTheme::listTop, TFT_W - 2 * UiTheme::margin, h, C_BG);
+     if (view.stage == SCAN_READY && view.count > 0) {
+@@ -731,7 +756,8 @@
+       drawText(28, 116, message, view.stage == SCAN_FAILED ? C_DANGER : C_WHITE, C_BG, 2);
+       drawText(28, 152, view.stage == SCAN_RUNNING ?
+           (wifi ? (wifiScanFromModule ? "C5 scan. Please wait." :
+-                   "S3 2.4 GHz scan. Please wait.") : "BLE advertising scan: 4 seconds.") :
++                   "S3 2.4 GHz scan. Please wait.") :
++                   bleScanFromModule ? "C3 scan / transfer. Please wait." : "BLE advertising scan: 4 seconds.") :
+           view.stage == SCAN_FAILED ? "Press OK to retry." :
+           view.stage == SCAN_READY ? "Press OK to scan again." : "Results will appear here.", C_MUTED, C_BG, 1);
+     }
+@@ -741,7 +767,7 @@
+     if (view.count > 0) drawScanRow(view, view.selected, wifi);
+   }
+   if (newData) {
+-    if (view.stage == SCAN_RUNNING) drawBottomBar("", "Scanning... please wait", "");
++    if (view.stage == SCAN_RUNNING) drawBottomBar(!wifi && bleScanFromModule ? "LEFT Back" : "", "Scanning... please wait", "");
+     else drawBottomBar("LEFT Back", view.count > 0 ? "RIGHT Detail" : "", "OK Scan");
+   }
+   renderCache.page = page;
+@@ -1027,7 +1053,7 @@
+ }
+ 
+ void handleScan(ScanView &view, bool wifi) {
+-  if (keyLeft) { goToScreen(wifi ? wifiScanReturnScreen : SCREEN_MAIN_MENU); return; }
++  if (keyLeft) { goToScreen(wifi ? wifiScanReturnScreen : bleScanReturnScreen); return; }
+   if (view.stage == SCAN_RUNNING) return;
+   const int next = movedIndex(view.selected, view.count);
+   if (next != view.selected) { view.selected = next; needRedraw = true; }
+@@ -1058,7 +1084,10 @@
+         if (entry < 2) {
+           selectModulePort(entry);
+           goToScreen(SCREEN_MODULE_SCAN);
+-        } else goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
++        } else {
++          if (entry == 2) bleScanReturnScreen = SCREEN_MAIN_MENU;
++          goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
++        }
+       }
+       break;
+     }
+@@ -1070,7 +1099,10 @@
+         if (entry < 2) {
+           selectModulePort(entry);
+           goToScreen(SCREEN_MODULE_SCAN);
+-        } else goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
++        } else {
++          if (entry == 2) bleScanReturnScreen = SCREEN_MAIN_MENU;
++          goToScreen(entry == 2 ? SCREEN_BLE_SCAN : entry == 3 ? SCREEN_BADUSB : SCREEN_BOARD_INFO);
++        }
+       }
+       break;
+     case SCREEN_MODULE_SCAN:
+@@ -1114,6 +1146,8 @@
+               goToScreen(SCREEN_WIFI_SCAN);
+               if (moduleActionIndex == 0) performWiFiScan();
+             }
++          } else if (moduleView.kind == MODULE_BLE) {
++            openBLEModuleResults(moduleActionIndex == 0);
+           }
+         }
+       }

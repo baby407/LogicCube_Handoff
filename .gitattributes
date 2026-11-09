@@ -1,3 +1,9 @@
 # Evidence keeps its original whitespace; it is data rather than edited code.
 research/evidence/logs/** -text -whitespace
 research/history/** -whitespace
+
+# November evidence: keep UART output, patch context and historical source bytes.
+project/output/**/*.log -text -whitespace
+project/output/demo-ble/demo-ble.patch -text -whitespace
+project/output/demo-ble/source-before/** -text -whitespace
+research/history/source-snapshot-2026-10-12/** -text -whitespace

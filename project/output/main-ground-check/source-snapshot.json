@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-06",
+  "source_files_sha256": {
+    "c5_network_control.h": "15534240246bdea1c106041d2383b6716d6eb6158c1f1a8f325707894fa6b129",
+    "crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+    "hardware_config.h": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec",
+    "LogicCube_main.ino": "263f836e1f399497e2d0ff4e31a44c90e729f7cfb42f2b3af283cfe62b25f4ff",
+    "ui_screens.h": "7c134a6b04d104540f711dab01a976bc35b2b492dd0c03a9d1b4dc850250ab71",
+    "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+    "wifi_module_protocol.h": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
+  },
+  "requested_change": "Restore existing main application after battery LCD diagnostic; no main source edits."
+}

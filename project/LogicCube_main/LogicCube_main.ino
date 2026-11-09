@@ -48,8 +48,10 @@
 // A = LEFT / BACK
 // D = RIGHT
 // E = OK
-// Right pogo SDA=GPIO42, SCL=GPIO41. For upload and logs through USB-TTL,
-// select USB CDC On Boot = Disabled. Both pogo buses work in either USB mode.
+// Right pogo SDA=GPIO42, SCL=GPIO41.
+// Native USB serial + HID: USB Mode = USB-OTG (TinyUSB),
+// USB CDC On Boot = Enabled. For UART0 logs through USB-TTL instead,
+// select USB CDC On Boot = Disabled. Both pogo buses work in either mode.
 // =====================================================
 
 
@@ -58,11 +60,12 @@
 #include "font5x7.h"
 #include "crypto_engine.h"
 #include "wifi_module_protocol.h"
+#include "ble_module_protocol.h"
 
 #define PROJECT_NAME "LogicCube"
 #define BOARD_NAME "ESP32-S3"
 #define DISPLAY_NAME "ILI9488 SPI TFT"
-#define FIRMWARE_VER "v5.4.0 C5 Network Services"
+#define FIRMWARE_VER "v5.5.0 External BLE"
 #define C_BG UiTheme::background
 #define C_PANEL UiTheme::panel
 #define C_PANEL_HI UiTheme::selected
@@ -89,6 +92,8 @@ void finishScan(ScanView &view, bool success);
 void serviceC5WiFiScan();
 bool c5ScanStarting(uint8_t port);
 void serviceC5WiFiAP();
+void serviceExternalBLEScan();
+void openBLEModuleResults(bool startScan);
 void printDiagnostics();
 void printI2cProbe();
 void scheduleDisplayRecovery(const char *reason);
@@ -1216,6 +1221,12 @@ void serviceDeferredDisplayRecovery() {
 
 bool readModulePacket(TwoWire &bus, uint8_t address, uint8_t expectedType, uint8_t packetSize,
                       ModuleView &detected) {
+  if (address == BLE_MODULE_ADDRESS) {
+    bus.beginTransmission(address);
+    bus.write(LogicCubeBLE::Identity);
+    if (bus.endTransmission() != 0) return false;
+    delay(5);
+  }
   if (address == WIFI_MODULE_ADDRESS) {
     // Match the working explicit probe: the native C5 driver prepares its
     // response after an address-only transaction finishes with STOP.
@@ -1229,11 +1240,12 @@ bool readModulePacket(TwoWire &bus, uint8_t address, uint8_t expectedType, uint8
     return false;
   }
 
-  const uint8_t magic0 = bus.read();
-  const uint8_t magic1 = bus.read();
-  const uint8_t version = bus.read();
-  const uint8_t flags = bus.read();
-  const uint8_t events = bus.read();
+  uint8_t packet[LogicCubeBLE::PacketBytes] = {};
+  if (packetSize > sizeof(packet)) { while (bus.available()) bus.read(); return false; }
+  for (uint8_t i = 0; i < packetSize; ++i) packet[i] = bus.read();
+  const uint8_t magic0 = packet[0], magic1 = packet[1], version = packet[2];
+  const uint8_t flags = packet[3], events = packet[4];
+  if (address == BLE_MODULE_ADDRESS && !LogicCubeBLE::statusValid(packet)) return false;
   if (magic0 != 0x4C || magic1 != expectedType || version == 0) {
     while (bus.available()) bus.read();
     return false;
@@ -1241,13 +1253,14 @@ bool readModulePacket(TwoWire &bus, uint8_t address, uint8_t expectedType, uint8
 
   detected.connected = true;
   detected.kind = expectedType == 0x49 ? MODULE_IR :
-                  expectedType == 0x43 ? MODULE_CRYPTO : MODULE_WIFI;
+                  expectedType == 0x43 ? MODULE_CRYPTO :
+                  expectedType == 0x42 ? MODULE_BLE : MODULE_WIFI;
   detected.address = address;
   detected.version = version;
   detected.flags = flags;
   detected.events = events;
   for (uint8_t i = 0; i < 3; ++i)
-    detected.resultTag[i] = bus.available() ? bus.read() : 0;
+    detected.resultTag[i] = 5 + i < packetSize ? packet[5 + i] : 0;
   while (bus.available()) bus.read();
   return true;
 }
@@ -1258,7 +1271,8 @@ bool detectKnownModule(TwoWire &bus, ModuleView &detected) {
   // Once WiFi responds, no IR/Crypto reads are sent on this bus this cycle.
   if (readModulePacket(bus, WIFI_MODULE_ADDRESS, 0x57, 5, detected)) return true;
   if (readModulePacket(bus, IR_MODULE_ADDRESS, 0x49, 5, detected)) return true;
-  return readModulePacket(bus, CRYPTO_MODULE_ADDRESS, 0x43, 8, detected);
+  if (readModulePacket(bus, CRYPTO_MODULE_ADDRESS, 0x43, 8, detected)) return true;
+  return readModulePacket(bus, BLE_MODULE_ADDRESS, 0x42, LogicCubeBLE::PacketBytes, detected);
 }
 
 void publishModuleState(const ModuleView &next) {
@@ -1310,6 +1324,7 @@ void publishModuleState(const ModuleView &next) {
     const String message = !moduleView.connected ? "Module disconnected" :
                            moduleView.kind == MODULE_IR ? "IR module connected at 0x30" :
                            moduleView.kind == MODULE_CRYPTO ? "Crypto module connected at 0x31" :
+                           moduleView.kind == MODULE_BLE ? "BLE module connected at 0x33" :
                            "WiFi module connected at 0x32";
     serialLog("MODULE", String(moduleView.connected ?
               (moduleView.port == 0 ? "LEFT: " : "RIGHT: ") : "") + message);
@@ -1438,6 +1453,7 @@ void printDiagnostics() {
   const char *moduleName = !moduleView.connected ? "none" :
                            moduleView.kind == MODULE_IR ? "IR" :
                            moduleView.kind == MODULE_CRYPTO ? "crypto" :
+                           moduleView.kind == MODULE_BLE ? "BLE" :
                            "WiFi";
 
   Serial.printf("[DIAG] uptime_ms=%lu reset=%s(%d)\n",
@@ -1721,6 +1737,8 @@ void finishScan(ScanView &view, bool success) {
   ++view.revision;
   needRedraw = true;
 }
+
+#include "ble_module_control.h"
 
 bool c5ScanActive = false;
 bool c5ReadingResults = false;
@@ -2060,6 +2078,9 @@ void performWiFiScan() {
 }
 
 void performBLEScan() {
+  if (startPreferredExternalBLEScan()) return;
+  if (bleScanFromModule) screenDrawn = false;
+  bleScanFromModule = false;
   beginScan(bleScan);
   serialLog("BLE", "Scan start");
   static bool initialized = false;
@@ -2243,7 +2264,7 @@ void setup() {
   pinMode(MODULE_SDA_PIN, INPUT_PULLUP);
   pinMode(MODULE_SCL_PIN, INPUT_PULLUP);
 
-  serialLog("MODULE", "Auto detection ready: IR/Crypto/WiFi I2C");
+  serialLog("MODULE", "Auto detection ready: IR=0x30 Crypto=0x31 WiFi=0x32 BLE=0x33");
   pinMode(RIGHT_MODULE_SDA_PIN, INPUT_PULLUP);
   pinMode(RIGHT_MODULE_SCL_PIN, INPUT_PULLUP);
   RightWire.begin(RIGHT_MODULE_SDA_PIN, RIGHT_MODULE_SCL_PIN);
@@ -2357,6 +2378,7 @@ void loop() {
   pollModuleBus();
   pollRightModuleBus();
   serviceC5WiFiScan();
+  serviceExternalBLEScan();
   serviceC5WiFiAP();
   serviceC5Network();
 

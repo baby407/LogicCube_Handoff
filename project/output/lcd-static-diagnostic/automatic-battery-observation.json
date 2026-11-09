@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-06",
+  "source": "user report after automatic diagnostic upload",
+  "firmware": "automatic quiet 30s / updating 30s / quiet",
+  "handling": "User was instructed not to touch buttons or board during automatic test",
+  "observed_result": "White square blinked during automatic updates, then full panel turned white.",
+  "conclusion": "Manual button actuation/board handling is not required to reproduce failure. Failure is associated with LCD updates.",
+  "not_established": [
+    "Electrical root cause",
+    "MCU continued execution after panel turns white",
+    "Power/reset/SPI waveform integrity"
+  ],
+  "next_isolation": "Keep firmware and power source unchanged; compare after adding one short direct ground connection between existing ESP32 GND and LCD GND, with all power disconnected during wiring."
+}

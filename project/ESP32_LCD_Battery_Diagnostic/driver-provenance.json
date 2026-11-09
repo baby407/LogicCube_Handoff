@@ -1,0 +1,26 @@
+{
+  "source": "LogicCube_main/LogicCube_main.ino",
+  "source_sha256": "263f836e1f399497e2d0ff4e31a44c90e729f7cfb42f2b3af283cfe62b25f4ff",
+  "copied_functions": [
+    "spiWrite",
+    "spiWriteBuffer",
+    "writeCommand",
+    "writeData",
+    "writeData16",
+    "lcdReset",
+    "ili9488Init",
+    "setAddressWindow",
+    "rgb565To888",
+    "fillRect",
+    "fillScreen",
+    "drawChar"
+  ],
+  "initial_spi_hz": 8000000,
+  "manual_retry_spi_hz": [
+    1000000,
+    8000000
+  ],
+  "scope": "temporary LCD-only diagnostic, no claim of isolating electrical cause without measurements",
+  "main_firmware_modified": false,
+  "board_uploaded": false
+}

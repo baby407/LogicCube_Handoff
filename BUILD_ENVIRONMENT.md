@@ -1,3 +1,15 @@
+# 2026-11-09 현재 검증 환경
+
+- Arduino-ESP32 **3.3.12**. 아래3.3.8 기록은 과거 환경이다.
+- S3 일반/데모: `esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,FlashSize=16M,PSRAM=opi` (TinyUSB, UART0/TTL 로그, N16R8, 기존 기본 파티션).
+- C3: `esp32:esp32:esp32c3:CDCOnBoot=default,FlashSize=4M` (DevKitM-1 USB-UART).
+- 두 보드 모두115200 일반 업로드. C3 업로드 중 포고핀4개를 모두 분리한다.
+- Windows 출력은 ASCII 임시 경로를 사용한다. 바이너리/캐시는 저장소에 포함하지 않고 검증 JSON에 해시를 보존한다.
+- `project/`에서 `python tools/test_ble_module.py`, `python tools/test_ble_module.py --sketch-dir LogicCube_main_Demo`로 실제 전송/식별 코드와 렌더러의 호스트 검사를 재실행한다. Python/Pillow 및 호스트g++가 필요하다.
+- [최신 갱신 기록](UPDATES_2026_11_09_KO.md)의 컴파일 수치는11월7일 검사 기록이며, 이번 저장소 갱신에서 장치를 새로 업로드한 것은 아니다.
+
+---
+
 # 개발·검증 환경 안내
 
 ## 원래 작업 환경

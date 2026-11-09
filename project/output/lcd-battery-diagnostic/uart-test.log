@@ -1,0 +1,22 @@
+--- Initial 8MHz ---
+[LCD-DIAG] uptime_ms=175275 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=176275 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=177275 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=178275 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=179275 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=180275 spi_hz=8000000 heap=344184
+[LCD-DIAG] init start spi_hz=1000000
+[LCD-DIAG] draw commands complete spi_hz=1000000
+--- 1MHz heartbeat after redraw ---
+[LCD-DIAG] uptime_ms=187412 spi_hz=1000000 heap=344184
+[LCD-DIAG] uptime_ms=188418 spi_hz=1000000 heap=344184
+[LCD-DIAG] uptime_ms=189424 spi_hz=1000000 heap=344184
+[LCD-DIAG] uptime_ms=190430 spi_hz=1000000 heap=344184
+[LCD-DIAG] init start spi_hz=8000000
+[LCD-DIAG] draw commands complete spi_hz=8000000
+[LCD-DIAG] uptime_ms=191989 spi_hz=8000000 heap=344184
+--- 8MHz heartbeat after redraw ---
+[LCD-DIAG] uptime_ms=192990 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=193990 spi_hz=8000000 heap=344184
+[LCD-DIAG] uptime_ms=194990 spi_hz=8000000 heap=344184
+

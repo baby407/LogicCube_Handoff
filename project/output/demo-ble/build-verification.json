@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-07",
+  "firmware": "v5.5.0 Legacy WiFi + BLE Demo",
+  "sketch": "C:\\Users\\yjs10\\OneDrive\\문서\\Arduino\\LogicCube_main_Demo\\LogicCube_main_Demo.ino",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,FlashSize=16M,PSRAM=opi",
+  "core": "3.3.12",
+  "compile": "PASS",
+  "flash_bytes": 1279527,
+  "flash_limit": 1310720,
+  "global_ram_bytes": 90808,
+  "ram_limit": 327680,
+  "build_directory": "C:\\Users\\yjs10\\.codex\\tmp\\logiccube-main-ground-check-20261106",
+  "verified_image_archive": "output/demo-ble/images",
+  "image_sha256": "eea8fcbf8f78d03e715ef4829f3ac0e0ace9f1f926f621327da3b8f70c3463a0",
+  "source_files_sha256": {
+    "ble_module_control.h": "ef260232d84edb31d4ced25cea9b13a98ca5a1917ee1499f7518e62c163e34f8",
+    "ble_module_protocol.h": "152bb667f0c3353b699091cbbd862a27a1ab9e7e75262eb53388e6fef0a11d67",
+    "c5_network_control.h": "cb184b876a63249d8273c57c931153f62b6ef4de64198a81b9ae1293e72b194c",
+    "crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+    "hardware_config.h": "82d3d90a9a549ff649b98bc957fa319995320558955f3e5ce5058b90147c5313",
+    "LogicCube_main_Demo.ino": "c3edf6d4bc44abf046702313014ccf6c096718a5a95c806a85f75ad3bf310d94",
+    "ui_screens.h": "b8d180785b048730fbaeca2f48086dd4c461edfb01d66b1b68e12a91fb1a273a",
+    "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+    "wifi_module_protocol.h": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
+  },
+  "compiled_header_contents_match": true,
+  "header_comparison_note": "Ignored only Arduino CLI generated first-line #line source location directive and newline representation.",
+  "host_tests": {
+    "transport": "PASS",
+    "renderer": "PASS",
+    "sketch": "C:\\Users\\yjs10\\OneDrive\\문서\\Arduino\\LogicCube_main_Demo",
+    "demo_legacy_wifi_ui": "PASS",
+    "scope": "Host peer model and real firmware renderer; physical C3/S3 I2C and BLE radio not tested."
+  },
+  "preservation": {
+    "main_source_unchanged": true,
+    "legacy_function_bodies_unchanged": {
+      "toggleC5WiFiAP": true,
+      "serviceC5WiFiAP": true,
+      "performWiFiScan": true
+    },
+    "legacy_wifi_panel_unchanged": true,
+    "unchanged_headers": {
+      "c5_network_control.h": true,
+      "crypto_engine.h": true,
+      "font5x7.h": true,
+      "ui_theme.h": true,
+      "wifi_module_protocol.h": true
+    },
+    "ble_headers_match_standard_main": {
+      "ble_module_protocol.h": true,
+      "ble_module_control.h": true
+    }
+  },
+  "standard_main_unchanged": true,
+  "c3_firmware_unchanged": true,
+  "uploaded": false,
+  "hardware_tested": false
+}

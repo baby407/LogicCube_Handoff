@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06",
+  "source": "user report",
+  "change": "Added a short direct ESP32 GND to LCD GND wire; existing wiring retained",
+  "test": "Battery-only automatic quiet/update/quiet diagnostic",
+  "result": "PASS reported by user",
+  "observed": "All phases passed; white square stopped changing and remained visible at end",
+  "expected_final_state": "Automatic updates stop after 30 seconds and leave the final frame unchanged",
+  "interpretation": "Additional ground connection resolved the observed failure in this diagnostic trial. This supports ground-path/signal-reference involvement but does not identify a unique solder joint or establish all main firmware workloads as tested.",
+  "main_firmware_test": "pending"
+}

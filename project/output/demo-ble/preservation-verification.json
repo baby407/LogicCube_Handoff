@@ -1,0 +1,20 @@
+{
+  "main_source_unchanged": true,
+  "legacy_function_bodies_unchanged": {
+    "toggleC5WiFiAP": true,
+    "serviceC5WiFiAP": true,
+    "performWiFiScan": true
+  },
+  "legacy_wifi_panel_unchanged": true,
+  "unchanged_headers": {
+    "c5_network_control.h": true,
+    "crypto_engine.h": true,
+    "font5x7.h": true,
+    "ui_theme.h": true,
+    "wifi_module_protocol.h": true
+  },
+  "ble_headers_match_standard_main": {
+    "ble_module_protocol.h": true,
+    "ble_module_control.h": true
+  }
+}

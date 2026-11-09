@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-05",
+  "source": "user supplied photo and statement",
+  "reported_supply": "battery only",
+  "visible_result": "white backlit LCD; no diagnostic bars or text visible",
+  "usb_result": "user previously confirmed three color bars and updating uptime",
+  "ok_1mhz_retry_result": "Transient recovery only: after center button press, black fill and title/color bars appear; text is incomplete and the panel returns to white by approximately 8.2 seconds into the video.",
+  "cpu_execution_on_battery": "Confirmed during manual retry by diagnostic title, SPI 1 MHz label, and RGB rendering; continued execution after white-screen return not established.",
+  "cause": "Not isolated. Lower SPI speed plus LCD reset does not sustain operation. Video alone cannot distinguish panel power/reset/signal corruption from MCU reset.",
+  "video_source": "C:\\Users\\yjs10\\Videos\\KakaoTalk_20261105_235320209.mp4",
+  "video_duration_seconds": 14.667,
+  "transition_contact_sheet": "output/lcd-battery-diagnostic/video-235320/transition.jpg"
+}

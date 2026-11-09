@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "port": "COM8",
+  "diagnostic_responses": 2,
+  "uptime_monotonic": true,
+  "down_acknowledgements": 2,
+  "up_acknowledgements": 2,
+  "software_screen_drawn_no_pending_recovery": true,
+  "fatal_error_seen": false,
+  "scope": "USB-powered UART diagnostics and menu selection/redraw execution only; physical LCD image and battery-only main operation require user observation."
+}

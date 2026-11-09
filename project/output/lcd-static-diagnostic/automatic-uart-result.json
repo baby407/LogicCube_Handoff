@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "port": "COM8",
+  "initial_quiet": true,
+  "automatic_update_start": true,
+  "update_heartbeat": true,
+  "automatic_update_stop": true,
+  "stopped_update_count_stable": true,
+  "scope": "USB-powered UART automatic phase sequence and software execution only. Battery-only panel result requires user observation."
+}

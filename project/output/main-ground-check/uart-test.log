@@ -1,0 +1,17 @@
+[DIAG] uptime_ms=56784 reset=power-on(1)
+[DIAG] flash=16777216 psram=8388608 free_heap=218948
+[DIAG] battery_valid=1 measured_mv=3956 filtered_mv=3958 display_mv=3960 percent=70
+[DIAG] i2c_sda=1 i2c_scl=1 module=none address=0x30 misses=0
+[DIAG] right_sda=1 right_scl=1 connected=0 kind=0 misses=0 selected=0
+[DIAG] display_pending=0 recovery_armed=1 screen_drawn=1
+[INPUT] DOWN serial
+[INPUT] DOWN serial
+[INPUT] UP serial
+[INPUT] UP serial
+[DIAG] uptime_ms=63752 reset=power-on(1)
+[DIAG] flash=16777216 psram=8388608 free_heap=218948
+[DIAG] battery_valid=1 measured_mv=3956 filtered_mv=3958 display_mv=3960 percent=70
+[DIAG] i2c_sda=1 i2c_scl=1 module=none address=0x30 misses=0
+[DIAG] right_sda=1 right_scl=1 connected=0 kind=0 misses=0 selected=0
+[DIAG] display_pending=0 recovery_armed=1 screen_drawn=1
+

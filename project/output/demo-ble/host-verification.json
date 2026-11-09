@@ -1,0 +1,7 @@
+{
+  "transport": "PASS",
+  "renderer": "PASS",
+  "sketch": "C:\\Users\\yjs10\\OneDrive\\\ubb38\uc11c\\Arduino\\LogicCube_Handoff\\project\\LogicCube_main_Demo",
+  "demo_legacy_wifi_ui": "PASS",
+  "scope": "Host peer model and real firmware renderer; physical C3/S3 I2C and BLE radio not tested."
+}

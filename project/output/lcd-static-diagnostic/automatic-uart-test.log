@@ -1,0 +1,86 @@
+[LCD-STATIC] uptime_ms=35779 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] mode=UPDATING
+[LCD-STATIC] AUTO phase=1
+[LCD-STATIC] uptime_ms=36779 mode=UPDATING updates=0 heap=344264
+[LCD-STATIC] uptime_ms=37808 mode=UPDATING updates=1 heap=344264
+[LCD-STATIC] uptime_ms=38817 mode=UPDATING updates=2 heap=344264
+[LCD-STATIC] uptime_ms=39826 mode=UPDATING updates=3 heap=344264
+[LCD-STATIC] uptime_ms=40835 mode=UPDATING updates=4 heap=344264
+[LCD-STATIC] uptime_ms=41844 mode=UPDATING updates=5 heap=344264
+[LCD-STATIC] uptime_ms=42853 mode=UPDATING updates=6 heap=344264
+[LCD-STATIC] uptime_ms=43862 mode=UPDATING updates=7 heap=344264
+[LCD-STATIC] uptime_ms=44871 mode=UPDATING updates=8 heap=344264
+[LCD-STATIC] uptime_ms=45880 mode=UPDATING updates=9 heap=344264
+[LCD-STATIC] uptime_ms=46889 mode=UPDATING updates=10 heap=344264
+[LCD-STATIC] drawing at 1MHz
+[LCD-STATIC] QUIET: RGB commands complete; LCD writes stopped
+[LCD-STATIC] AUTO: quiet 30s, updating 30s, then quiet indefinitely
+[LCD-STATIC] uptime_ms=52455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=53455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=54455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=55455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=56455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=57455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=58455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=59455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=60455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=61455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=62455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=63455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=64455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=65455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=66455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=67455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=68455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=69455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=70455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=71455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=72455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=73455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=74455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=75455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=76455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=77455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=78455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=79455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=80455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] uptime_ms=81455 mode=QUIET updates=0 heap=344264
+[LCD-STATIC] mode=UPDATING
+[LCD-STATIC] AUTO phase=1
+[LCD-STATIC] uptime_ms=82455 mode=UPDATING updates=0 heap=344264
+[LCD-STATIC] uptime_ms=83484 mode=UPDATING updates=1 heap=344264
+[LCD-STATIC] uptime_ms=84493 mode=UPDATING updates=2 heap=344264
+[LCD-STATIC] uptime_ms=85502 mode=UPDATING updates=3 heap=344264
+[LCD-STATIC] uptime_ms=86511 mode=UPDATING updates=4 heap=344264
+[LCD-STATIC] uptime_ms=87520 mode=UPDATING updates=5 heap=344264
+[LCD-STATIC] uptime_ms=88529 mode=UPDATING updates=6 heap=344264
+[LCD-STATIC] uptime_ms=89538 mode=UPDATING updates=7 heap=344264
+[LCD-STATIC] uptime_ms=90547 mode=UPDATING updates=8 heap=344264
+[LCD-STATIC] uptime_ms=91556 mode=UPDATING updates=9 heap=344264
+[LCD-STATIC] uptime_ms=92565 mode=UPDATING updates=10 heap=344264
+[LCD-STATIC] uptime_ms=93574 mode=UPDATING updates=11 heap=344264
+[LCD-STATIC] uptime_ms=94583 mode=UPDATING updates=12 heap=344264
+[LCD-STATIC] uptime_ms=95592 mode=UPDATING updates=13 heap=344264
+[LCD-STATIC] uptime_ms=96601 mode=UPDATING updates=14 heap=344264
+[LCD-STATIC] uptime_ms=97610 mode=UPDATING updates=15 heap=344264
+[LCD-STATIC] uptime_ms=98619 mode=UPDATING updates=16 heap=344264
+[LCD-STATIC] uptime_ms=99628 mode=UPDATING updates=17 heap=344264
+[LCD-STATIC] uptime_ms=100637 mode=UPDATING updates=18 heap=344264
+[LCD-STATIC] uptime_ms=101646 mode=UPDATING updates=19 heap=344264
+[LCD-STATIC] uptime_ms=102655 mode=UPDATING updates=20 heap=344264
+[LCD-STATIC] uptime_ms=103664 mode=UPDATING updates=21 heap=344264
+[LCD-STATIC] uptime_ms=104673 mode=UPDATING updates=22 heap=344264
+[LCD-STATIC] uptime_ms=105682 mode=UPDATING updates=23 heap=344264
+[LCD-STATIC] uptime_ms=106691 mode=UPDATING updates=24 heap=344264
+[LCD-STATIC] uptime_ms=107700 mode=UPDATING updates=25 heap=344264
+[LCD-STATIC] uptime_ms=108709 mode=UPDATING updates=26 heap=344264
+[LCD-STATIC] uptime_ms=109718 mode=UPDATING updates=27 heap=344264
+[LCD-STATIC] uptime_ms=110727 mode=UPDATING updates=28 heap=344264
+[LCD-STATIC] uptime_ms=111736 mode=UPDATING updates=29 heap=344264
+[LCD-STATIC] mode=QUIET
+[LCD-STATIC] AUTO phase=2
+[LCD-STATIC] uptime_ms=112736 mode=QUIET updates=29 heap=344264
+[LCD-STATIC] uptime_ms=113736 mode=QUIET updates=29 heap=344264
+[LCD-STATIC] uptime_ms=114736 mode=QUIET updates=29 heap=344264
+[LCD-STATIC] uptime_ms=115736 mode=QUIET updates=29 heap=344264
+

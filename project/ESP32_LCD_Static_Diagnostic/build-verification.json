@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-06",
+  "revision": "automatic quiet/update/quiet sequence",
+  "compile": "PASS",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=default,FlashSize=16M,PSRAM=opi",
+  "core": "3.3.12",
+  "build_directory": "C:\\Users\\yjs10\\.codex\\tmp\\logiccube-lcd-static-20261106",
+  "flash_bytes": 314348,
+  "global_ram_bytes": 23096,
+  "uploaded": true,
+  "upload_port": "COM8",
+  "flash_hash_verified": true,
+  "sketch_sha256": "e9b711cc42b0e547e971af892b92538d0ae4b0a32840a9e6db07b4c4945ddbb2",
+  "image_sha256": "c8a9f16593533998faea09e0c1780ba01ff8d764327fa9dd4e38f2ecc9fcfd41",
+  "main_unchanged": true,
+  "main_sha256": "263f836e1f399497e2d0ff4e31a44c90e729f7cfb42f2b3af283cfe62b25f4ff",
+  "usb_uart_test": {
+    "result": "PASS",
+    "port": "COM8",
+    "initial_quiet": true,
+    "automatic_update_start": true,
+    "update_heartbeat": true,
+    "automatic_update_stop": true,
+    "stopped_update_count_stable": true,
+    "scope": "USB-powered UART automatic phase sequence and software execution only. Battery-only panel result requires user observation."
+  },
+  "battery_only_test": "PASS reported by user after adding short ESP32 GND to LCD GND connection; automatic update then static square.",
+  "prior_manual_battery_test": "output/lcd-static-diagnostic/manual-test-observation.json",
+  "battery_observation": "output/lcd-static-diagnostic/automatic-battery-observation.json",
+  "ground_jumper_observation": "output/lcd-static-diagnostic/ground-jumper-battery-observation.json"
+}

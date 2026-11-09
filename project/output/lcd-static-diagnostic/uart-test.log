@@ -1,0 +1,31 @@
+[LCD-STATIC] uptime_ms=43768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=44768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=45768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=46768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=47768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=48768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=49768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=50768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=51768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=52768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=53768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=54768 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] drawing at 1MHz
+[LCD-STATIC] QUIET: RGB commands complete; LCD writes stopped
+[LCD-STATIC] uptime_ms=60563 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=61572 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=62572 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=63572 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=64572 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] uptime_ms=65572 mode=QUIET updates=0 heap=344272
+[LCD-STATIC] mode=UPDATING
+[LCD-STATIC] uptime_ms=66572 mode=UPDATING updates=0 heap=344272
+[LCD-STATIC] uptime_ms=67581 mode=UPDATING updates=1 heap=344272
+[LCD-STATIC] uptime_ms=68590 mode=UPDATING updates=2 heap=344272
+[LCD-STATIC] uptime_ms=69599 mode=UPDATING updates=3 heap=344272
+[LCD-STATIC] mode=QUIET
+[LCD-STATIC] uptime_ms=70608 mode=QUIET updates=4 heap=344272
+[LCD-STATIC] uptime_ms=71608 mode=QUIET updates=4 heap=344272
+[LCD-STATIC] uptime_ms=72608 mode=QUIET updates=4 heap=344272
+[LCD-STATIC] uptime_ms=73608 mode=QUIET updates=4 heap=344272
+

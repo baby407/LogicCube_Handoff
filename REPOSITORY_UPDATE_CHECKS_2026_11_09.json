@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-09",
+  "result": "PASS",
+  "recorded_compile_source_hashes_checked": 22,
+  "ble_protocol_headers_match": true,
+  "markdown_local_links_checked": 87,
+  "main_host_rerun": "PASS",
+  "demo_host_rerun": "PASS including legacy WiFi UI",
+  "historical_archive_verifier": "PASS (17 source hashes; 8 archived main source locations)",
+  "device_uploaded_in_this_update": false,
+  "full_board_compile_rerun_in_this_update": false,
+  "test_harness_fix": "BLE framebuffer backend separated from historical GPS UI adapters; initial duplicate/GPS stub failures corrected and both variants rerun successfully.",
+  "errors": [],
+  "whitespace_check": "PASS; original UART, patch-context and historical source whitespace preserved by explicit .gitattributes rules.",
+  "current_manifest_working_tree_hashes_verified": true
+}

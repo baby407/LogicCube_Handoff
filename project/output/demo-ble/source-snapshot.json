@@ -1,0 +1,25 @@
+{
+  "main_files": {
+    "ble_module_control.h": "ef260232d84edb31d4ced25cea9b13a98ca5a1917ee1499f7518e62c163e34f8",
+    "ble_module_protocol.h": "152bb667f0c3353b699091cbbd862a27a1ab9e7e75262eb53388e6fef0a11d67",
+    "c5_network_control.h": "15534240246bdea1c106041d2383b6716d6eb6158c1f1a8f325707894fa6b129",
+    "crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+    "hardware_config.h": "82d3d90a9a549ff649b98bc957fa319995320558955f3e5ce5058b90147c5313",
+    "LogicCube_main.ino": "0ff212c3e8e70f7268790058eefa379900c577282dc979d147ca1fdff971cf22",
+    "ui_screens.h": "39f3f1f30b0d0348dfac0a93e71a1735b5dc42853e9b61f6b3d6b2069b176d77",
+    "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+    "wifi_module_protocol.h": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
+  },
+  "demo_before": {
+    "c5_network_control.h": "cb184b876a63249d8273c57c931153f62b6ef4de64198a81b9ae1293e72b194c",
+    "crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+    "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+    "hardware_config.h": "f6f5ccf27fc241a52d315d4df6be29f4fc06d39283167ff6bc5f869778dcbbec",
+    "LogicCube_main_Demo.ino": "c3db7a80bf90ed7783c7fd44059c5780140ef0b38483772cdebe8b757dfb0b71",
+    "README.md": "6465cb6491c6ea20b0eb14cfe242234a24f4e69f19b56fbae3c12a0a4294d91e",
+    "ui_screens.h": "44556b0904455a76b771a495713bf00b4ff0271dfb3872267b5611e2a712c1cb",
+    "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+    "wifi_module_protocol.h": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
+  }
+}

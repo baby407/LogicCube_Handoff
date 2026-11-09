@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-07",
+  "target": "ESP32-C3-DevKitM-1",
+  "fqbn": "esp32:esp32:esp32c3:CDCOnBoot=default,FlashSize=4M",
+  "core": "3.3.12",
+  "compile": "PASS",
+  "flash_bytes": 649525,
+  "flash_limit": 1310720,
+  "global_ram_bytes": 20140,
+  "build_directory": "C:\\Users\\yjs10\\.codex\\tmp\\logiccube-ble-c3-20261107",
+  "uploaded": false,
+  "hardware_tested": false,
+  "sketch_sha256": "70fa5e7eb6f592d3b4db158e5c88ad256bb4473a786ceac931bce2a59d1cb39c",
+  "protocol_sha256": "152bb667f0c3353b699091cbbd862a27a1ab9e7e75262eb53388e6fef0a11d67",
+  "image_sha256": "f2e666d1986843fda335a411868c4a9e52b53b95504a1891e744563ea5596efa"
+}

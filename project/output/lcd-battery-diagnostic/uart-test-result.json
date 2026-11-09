@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-05T23:44:30.3434730+09:00",
+  "port": "COM8",
+  "baud": 115200,
+  "result": "PASS",
+  "heartbeat_count": 14,
+  "uptime_monotonic": true,
+  "retry_1mhz_acknowledged": true,
+  "restore_8mhz_acknowledged": true,
+  "heartbeat_1mhz_count": 4,
+  "heartbeat_8mhz_count": 10,
+  "min_heap": 344184.0,
+  "max_heap": 344184.0,
+  "scope": "UART heartbeat and software LCD initialization/draw execution only; panel pixels and SPI waveforms are not read back.",
+  "battery_only_test": "NOT PERFORMED: USB cable remains connected; user must disconnect it for the battery test."
+}

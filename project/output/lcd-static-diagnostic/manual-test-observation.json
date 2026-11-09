@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06",
+  "source": "user report",
+  "firmware": "initial static diagnostic (manual LEFT trigger)",
+  "battery_quiet_rgb": "Maintained more than 30 seconds",
+  "battery_updating": "White square blinked, then full panel became white",
+  "manual_ok_retry": "Green/blue bars appeared; red missing",
+  "manual_left_retry": "White square blinked again",
+  "interpretation": "Display update/handling is associated with failure. Manual button actuation also moves perfboard/wiring, so motion vs SPI update is not isolated. No individual electrical cause confirmed.",
+  "user_dc_measurements": "User reports requested LCD VCC, ESP32 3V3 and LCD RST checks normal; no oscilloscope capture."
+}

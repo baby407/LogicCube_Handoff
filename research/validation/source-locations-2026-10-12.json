@@ -1,0 +1,15 @@
+{
+  "archive_date": "2026-10-12",
+  "preserved_on": "2026-11-09",
+  "purpose": "Original v5.4.0 bytes for the immutable October source-snapshot hash ledger; project/ now contains newer sources.",
+  "locations": {
+    "project/LogicCube_main/c5_network_control.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/c5_network_control.h",
+    "project/LogicCube_main/crypto_engine.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/crypto_engine.h",
+    "project/LogicCube_main/font5x7.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/font5x7.h",
+    "project/LogicCube_main/hardware_config.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/hardware_config.h",
+    "project/LogicCube_main/LogicCube_main.ino": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/LogicCube_main.ino",
+    "project/LogicCube_main/ui_screens.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/ui_screens.h",
+    "project/LogicCube_main/ui_theme.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/ui_theme.h",
+    "project/LogicCube_main/wifi_module_protocol.h": "research/history/source-snapshot-2026-10-12/project/LogicCube_main/wifi_module_protocol.h"
+  }
+}

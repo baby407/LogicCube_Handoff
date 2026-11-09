@@ -6,7 +6,7 @@
 
 # LogicCube 회로도 모음
 
-2026-11-05 추가: [11-ble-module.md](11-ble-module.md) — ESP32-C3-DevKitM-1, 외부 LED 없는 BLE 모듈 기본 배선도. SDA=GPIO4/SCL=GPIO5, 주소0x33은 구현 예정이며 전원OFF 상태 연결을 먼저 시험하는 미검증 설계안이다.
+2026-11-05 추가: [11-ble-module.md](11-ble-module.md) — ESP32-C3-DevKitM-1, 외부 LED 없는 BLE 모듈 기본 배선도. SDA=GPIO4/SCL=GPIO5, 주소0x33 펌웨어와 일반/데모 메인 처리를2026-11-07 추가했다. 컴파일/호스트 검증과 실물 검증은 별개이며, 전원OFF 연결부터 시험한다.
 
 LogicCube의 실제 제작 회로만 모아 둔 폴더다. 모든 핀 번호는 IC 위의 홈 또는 점을 위로 놓고 본 **ATtiny85 실제 핀 번호**를 기준으로 한다.
 

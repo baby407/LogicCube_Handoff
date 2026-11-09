@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-07",
+  "main": {
+    "target": "ESP32-S3 N16R8",
+    "version": "v5.5.0 External BLE",
+    "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,FlashSize=16M,PSRAM=opi",
+    "core": "3.3.12",
+    "compile": "PASS",
+    "flash_bytes": 1277431,
+    "flash_limit": 1310720,
+    "global_ram_bytes": 90808,
+    "build_directory": "C:\\Users\\yjs10\\.codex\\tmp\\logiccube-main-ground-check-20261106",
+    "uploaded": false,
+    "hardware_tested": false,
+    "source_files_sha256": {
+      "ble_module_control.h": "ef260232d84edb31d4ced25cea9b13a98ca5a1917ee1499f7518e62c163e34f8",
+      "ble_module_protocol.h": "152bb667f0c3353b699091cbbd862a27a1ab9e7e75262eb53388e6fef0a11d67",
+      "c5_network_control.h": "15534240246bdea1c106041d2383b6716d6eb6158c1f1a8f325707894fa6b129",
+      "crypto_engine.h": "05b3682fe3c0df25a0037e48f6c79f3226024214dd548f5c349788f5d7b6d824",
+      "font5x7.h": "2c2b0b83b5467e46cbd431cfd5049986efd5ba297acaa78c42b193ae264a4626",
+      "hardware_config.h": "82d3d90a9a549ff649b98bc957fa319995320558955f3e5ce5058b90147c5313",
+      "LogicCube_main.ino": "0ff212c3e8e70f7268790058eefa379900c577282dc979d147ca1fdff971cf22",
+      "ui_screens.h": "39f3f1f30b0d0348dfac0a93e71a1735b5dc42853e9b61f6b3d6b2069b176d77",
+      "ui_theme.h": "5720e9863d1975071953eae324f84dd7351bc70efcb3b65555bf3ad33326e1e9",
+      "wifi_module_protocol.h": "0f68e5df83bb6e956a517041861a3596df9925976416c423029d2443cd469c47"
+    },
+    "image_sha256": "a81908e5e4367d0adcd17a84964896e2c6e60702a4aee8fd32faee74d259aef8",
+    "build_directory_note": "Compiler working directory subsequently reused for the demo variant. Verified standard-main images remain archived in output/ble-module/main."
+  },
+  "c3": {
+    "date": "2026-11-07",
+    "target": "ESP32-C3-DevKitM-1",
+    "fqbn": "esp32:esp32:esp32c3:CDCOnBoot=default,FlashSize=4M",
+    "core": "3.3.12",
+    "compile": "PASS",
+    "flash_bytes": 649525,
+    "flash_limit": 1310720,
+    "global_ram_bytes": 20140,
+    "build_directory": "C:\\Users\\yjs10\\.codex\\tmp\\logiccube-ble-c3-20261107",
+    "uploaded": false,
+    "hardware_tested": false,
+    "sketch_sha256": "70fa5e7eb6f592d3b4db158e5c88ad256bb4473a786ceac931bce2a59d1cb39c",
+    "protocol_sha256": "152bb667f0c3353b699091cbbd862a27a1ab9e7e75262eb53388e6fef0a11d67",
+    "image_sha256": "f2e666d1986843fda335a411868c4a9e52b53b95504a1891e744563ea5596efa"
+  },
+  "host_tests": {
+    "transport": "PASS",
+    "renderer": "PASS",
+    "scope": "Host peer model and real firmware renderer; physical C3/S3 I2C and BLE radio not tested."
+  },
+  "matching_protocol_headers": true,
+  "physical_tests": "NOT PERFORMED: no new BLE firmware was uploaded to C3 or main S3 in this task.",
+  "images_directory": "output/ble-module/{c3,main}"
+}

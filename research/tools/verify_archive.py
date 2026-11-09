@@ -1,6 +1,10 @@
 """Check paper archive links, source hashes, required artifacts and test scope."""
 from pathlib import Path
-import hashlib,json,re
+from datetime import date
+import argparse,hashlib,json,re
+parser=argparse.ArgumentParser()
+parser.add_argument('--verified-on',type=date.fromisoformat,default=date.today())
+args=parser.parse_args()
 REPO=Path(__file__).resolve().parents[2]
 R=REPO/'research'
 errors=[];checks=[]
@@ -17,10 +21,17 @@ for name in required:
  if not (R/name).is_file():errors.append('Missing '+name)
 checks.append({'name':'required deliverables','count':len(required)})
 snapshot=json.loads((R/'validation/source-snapshot.json').read_text(encoding='utf8'))
+locations_file=R/'validation/source-locations-2026-10-12.json'
+locations=json.loads(locations_file.read_text(encoding='utf8'))['locations'] if locations_file.exists() else {}
 for name,meta in snapshot['files'].items():
- p=REPO/name
+ # Preserve October hashes when project/ intentionally advances to newer code.
+ p=(REPO/locations.get(name,name)).resolve()
+ if not p.is_relative_to(REPO.resolve()):
+  errors.append('Source archive path escapes repository: '+name)
+  continue
  if not matches(p,meta):errors.append('Source changed: '+name)
 checks.append({'name':'source snapshot hashes','count':len(snapshot['files'])})
+checks.append({'name':'historical source locations','count':len(locations)})
 for row in json.loads((R/'evidence/collection-index.json').read_text(encoding='utf8')):
  p=REPO/row['path']
  if not matches(p,row):errors.append('Collected artifact changed: '+row['path'])
@@ -43,7 +54,7 @@ results=json.loads((R/'validation/check-results.json').read_text(encoding='utf8'
 for result in results['checks']:
  if result.get('exit_code')!=0:errors.append('Check failed '+result['name'])
 if results.get('latest_firmware_compiled') or results.get('device_uploaded'):errors.append('Archive must not claim new firmware/device verification')
-report={'date':'2026-10-12','result':'PASS' if not errors else 'FAIL','checks':checks,'source_version':snapshot['main_version'],'errors':errors,'limitations':['No new board compile/upload/device tests','PCB not fabrication-ready','Historical raw user text partially encoding-damaged','See unavailable-originals.json for two missing temporary photos']}
+report={'date':'2026-10-12','verified_on':args.verified_on.isoformat(),'scope':'Historical October archive and preserved source bytes; newer build/device evidence is documented separately in UPDATES_2026_11_09_KO.md.','result':'PASS' if not errors else 'FAIL','checks':checks,'source_version':snapshot['main_version'],'errors':errors,'limitations':['No new board compile/upload/device tests in the October archive scope','PCB not fabrication-ready','Historical raw user text partially encoding-damaged','See unavailable-originals.json for two missing temporary photos']}
 (R/'validation/archive-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(json.dumps(report,ensure_ascii=False,indent=2))
 raise SystemExit(bool(errors))

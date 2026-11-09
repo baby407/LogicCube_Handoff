@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-06",
+  "compile": "PASS",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=default,FlashSize=16M,PSRAM=opi",
+  "core": "3.3.12",
+  "build_directory": "C:\\Users\\yjs10\\.codex\\tmp\\logiccube-lcd-static-20261106",
+  "flash_bytes": 314100,
+  "global_ram_bytes": 23088,
+  "uploaded": true,
+  "upload_port": "COM8",
+  "flash_hash_verified": true,
+  "sketch_sha256": "a32260a69085f6075453a7c69ca9a9f8b57bb192a58f095aa14d97dc5a53de39",
+  "image_sha256": "efce3e182e212a8d37625eb52914d2fc08027588e7887b5dc3fde2b45ca101f3",
+  "driver_matches_previous_diagnostic": true,
+  "main_sha256": "263f836e1f399497e2d0ff4e31a44c90e729f7cfb42f2b3af283cfe62b25f4ff",
+  "main_unchanged": true,
+  "usb_uart_test": {
+    "result": "PASS",
+    "port": "COM8",
+    "quiet_heartbeat": true,
+    "updating_heartbeat": true,
+    "stopped_update_count_stable": true,
+    "scope": "USB-powered UART state transitions and software draw execution; panel display and battery-only behavior require user observation."
+  },
+  "panel_visual_test": "User: RGB held >30s on battery, then white after manual LEFT update; OK retry omitted red.",
+  "battery_only_test": "FAIL during manually triggered updates; motion vs traffic not separated.",
+  "artifact_note": "These build/upload hashes refer to the original manual test image. Automatic phase revision requires separate verification."
+}

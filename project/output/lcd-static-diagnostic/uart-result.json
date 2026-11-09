@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "port": "COM8",
+  "quiet_heartbeat": true,
+  "updating_heartbeat": true,
+  "stopped_update_count_stable": true,
+  "scope": "USB-powered UART state transitions and software draw execution; panel display and battery-only behavior require user observation."
+}
