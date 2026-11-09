@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-10-12",
+  "generated_at": "2026-11-05",
   "scope": "All tracked and pending non-ignored repository files except CURRENT_MANIFEST.json and .git metadata. sha256 hashes raw working-tree bytes; normalized_sha256 additionally hashes UTF-8 text with LF line endings.",
-  "file_count": 310,
+  "file_count": 316,
   "files": [
     {
       "path": ".gitattributes",
@@ -503,6 +503,12 @@
       "normalized_sha256": "328d79962dddc806b53fb57a4866c002f6a2406d0366ff90432a611b5be9b1da"
     },
     {
+      "path": "project/circuit-diagrams/11-ble-module.md",
+      "size": 6138,
+      "sha256": "66ea0ef79bf23da6917ae8329eb369fb848e8d07658911889d43e75f0c907291",
+      "normalized_sha256": "66ea0ef79bf23da6917ae8329eb369fb848e8d07658911889d43e75f0c907291"
+    },
+    {
       "path": "project/circuit-diagrams/Netlist_Schematic1_Main_Physical_Switch_2026-09-10.tel",
       "size": 1385,
       "sha256": "d21841f3d6a42a3c455a9997c49580ccd3652d482e50b16c997c75a38f25517b",
@@ -516,9 +522,20 @@
     },
     {
       "path": "project/circuit-diagrams/README.md",
-      "size": 3791,
-      "sha256": "7f23600226fd20ac6568a8e3e1d4f674efb148e434efe46c419acde5359934c0",
-      "normalized_sha256": "7f74f3fc9370240343a7b57684d94755860c7e02389394519bb6a5e07f1d4747"
+      "size": 4050,
+      "sha256": "7fd1b4e5ae4e802e0a8ee8dffaa551d83c7d6e0dac81176d5c7e2c5cf17320e1",
+      "normalized_sha256": "ea7f45dbeec64166b3def1f350ce376c91863cfe1f3e26b258028b3395257edb"
+    },
+    {
+      "path": "project/design/ble-module-pogo-schematic.png",
+      "size": 149945,
+      "sha256": "b3637d812858cc3e26437b6cd10754acb14a1de829ba681b1c67464eaea57af7"
+    },
+    {
+      "path": "project/design/ble-module-pogo-schematic.svg",
+      "size": 5058,
+      "sha256": "fdbab18794825a274c4927cbc3cc5d01a22025c30bc03ce0a67787e76ff1184d",
+      "normalized_sha256": "b4bcebd762b9b26b080e3d7e208c92e4ca9224c87e338e9edc5a37eeb73109fb"
     },
     {
       "path": "project/design/ir-module-pogo-schematic.png",
@@ -547,6 +564,12 @@
       "size": 10123,
       "sha256": "f4fdac8a266e9886bbbcc7a74a583618b9de7f47fce31d8ab1e45d3c465fc639",
       "normalized_sha256": "d016fc7f60f75747d5be126189d5c92e3a18281ee06568014699c515f9c0cdc4"
+    },
+    {
+      "path": "project/docs/ble-module-pogo-wiring.md",
+      "size": 6138,
+      "sha256": "66ea0ef79bf23da6917ae8329eb369fb848e8d07658911889d43e75f0c907291",
+      "normalized_sha256": "66ea0ef79bf23da6917ae8329eb369fb848e8d07658911889d43e75f0c907291"
     },
     {
       "path": "project/docs/browser-preview-editor-spec.md",
@@ -1077,6 +1100,12 @@
       "normalized_sha256": "d134489bd4032f5cbc924f6cc947aeb0721704f31b8aefc35edcfa560320c52b"
     },
     {
+      "path": "project/tools/draw_ble_module_schematic.py",
+      "size": 4454,
+      "sha256": "b88a7131838314f636dc7f42b8cfce8f130c4f1e5f1683459c5a61026ef6130c",
+      "normalized_sha256": "b88a7131838314f636dc7f42b8cfce8f130c4f1e5f1683459c5a61026ef6130c"
+    },
+    {
       "path": "project/tools/export_preview_assets.py",
       "size": 1858,
       "sha256": "168a5a837941e96a2ec36b6b71e4df63f4926d45927753a5828877700b0da0d5",
@@ -1099,6 +1128,12 @@
       "size": 6542,
       "sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0",
       "normalized_sha256": "a24e4e3652ee8a0cbe49dd602b9587064c24c06a8b0c3dd5a838c6971fe3b7b0"
+    },
+    {
+      "path": "project/tools/render_ble_module_schematic.cjs",
+      "size": 797,
+      "sha256": "17f6cc404191d056b2f73cde07a464d945522687c58c4ee302f1d4e08a81e8fc",
+      "normalized_sha256": "17f6cc404191d056b2f73cde07a464d945522687c58c4ee302f1d4e08a81e8fc"
     },
     {
       "path": "project/tools/test_ui.py",
